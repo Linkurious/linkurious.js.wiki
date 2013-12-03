@@ -77,6 +77,7 @@ For people who might want to implement graph algorithms (clustering, graph-speci
 
 **addMethod(*string*, *function*)**
  * This static method adds a method that will be bound to the futurly created graph instances. Since these methods will be bound to their scope when the instances are created, it does not use the prototype. The reason is to make those methods catchable to keep eventual custom indexes up to date with custom bindings (see the `attach` and `addIndex` methods). And because of that, **methods have to be added before instances are created to make them available**.
+ * Only the methods are accessible from outside the `sigma.classes.graph` instances, but every method is executed in a scope that has access to **the methods**, the **built-in indexes** (described later) and **the custom indexes**.
  * The first parameter is the name of the function, and the second parameter is the function. Here is an example:
 
 ````javascript
@@ -132,3 +133,41 @@ console.log(myGraph.getNodesCount()); // outputs 0
 myGraph.addNode({ id: '1' }).addNode({ id: '2' });
 console.log(myGraph.getNodesCount()); // outputs 2
 ````
+
+## Private attributes
+
+To ensure the indexes are never broken, they are only accessible in the scope of the methods. Here is an exhaustive list of the built-in indexes:
+
+**nodesArray : array**
+ * The array of nodes, sorted by date of arrival (ie the first added node is the first node in the array).
+
+**edgesArray : array**
+ * The array of edges, sorted by date of arrival (ie the first added edge is the first edge in the array).
+
+**nodesIndex : object**
+ * The object of the nodes indexed by their IDs.
+
+**edgesIndex : object**
+ * The object of the edges indexed by their IDs.
+
+**inNeighborsCount : object**
+ * An object containing for each node (IDs are the object's keys) the number of incoming edges.
+
+**outNeighborsCount : object**
+ * An object containing for each node (IDs are the object's keys) the number of outgoing edges.
+
+**allNeighborsCount : object**
+ * An object containing for each node (IDs are the object's keys) the number of edges connected to the node.
+
+**inNeighborsIndex : object**
+ * An object containing for each node (associated to its ID) an object containing for each of its incoming neighbors an object indexing the edges connecting the two nodes by their IDs.
+ * Basically, if an edge `e1` connects `n1` to `n2`, then `inNeighborsIndex[n2][n1][e1]` will reference the edge, but `inNeighborsIndex[n1][n2]` will be null. And if `n1` and `n2` are not connected, then `inNeighborsIndex[n1][n2]` and `inNeighborsIndex[n2][n1]` will both be null.
+
+**outNeighborsIndex : object**
+ * An object containing for each node (associated to its ID) an object containing for each of its outgoing neighbors an object indexing the edges connecting the two nodes by their IDs.
+ * Basically, if an edge `e1` connects `n1` to `n2`, then `outNeighborsIndex[n1][n2][e1]` will reference the edge, but `outNeighborsIndex[n2][n1]` will be null. And if `n1` and `n2` are not connected, then `outNeighborsIndex[n1][n2]` and `outNeighborsIndex[n2][n1]` will both be null.
+
+**allNeighborsIndex : object**
+ * An object containing for each node (associated to its ID) an object containing for each of its neighbors an object indexing the edges connecting the two nodes by their IDs.
+ * Basically, if an edge `e1` connects `n1` to `n2`, then `allNeighborsIndex[n1][n2][e1]` and `allNeighborsIndex[n2][n1][e1]` will reference the edge. But if `n1` and `n2` are not connected, then `allNeighborsIndex[n1][n2]` and `allNeighborsIndex[n2][n1]` will both be null.
+
