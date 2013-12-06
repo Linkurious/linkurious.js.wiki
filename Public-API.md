@@ -44,4 +44,10 @@ Here is an exhaustive list of the **parameters that are recognized in the config
    * An object containing an array of nodes and an array of edges, to avoid having to add them by hand later. Also, if and only if a graph is given through the configuration object, the method `refresh` of the sigma instance will be called directly from the controller, to keep you from having to call it by youself. The object will be entered in the graph through the method `read` of `sigma.classes.graph`. Check the [graph documentation](Graph-API.md) for more information.
 
  * **settings** : *object*
-   * An object containing instance specific settings that will override the default ones defined in the object `sigma.settings`. Check the [settings documentation](Settings.md) for more information.
+   * An object containing settings that will override the default ones defined in the object `sigma.settings`, but only for **this instance**. Check the [settings documentation](Settings.md) for more information.
+
+## Public methods
+
+Once the sigma instance is constructed, it will provide several methods to manipulate cameras and renderers, as well as to force rendering of data processing.
+
+TODO
