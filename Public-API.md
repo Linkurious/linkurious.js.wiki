@@ -48,6 +48,36 @@ Here is an exhaustive list of the **parameters that are recognized in the config
 
 ## Public methods
 
-Once the sigma instance is constructed, it will provide several methods to manipulate cameras and renderers, as well as to force rendering of data processing.
+Once the sigma instance is constructed, it will provide several methods to manipulate cameras and renderers, as well as to force rendering of data processing. First of all, it inheritates from the classes `sigma.classes.dispatcher` and `sigma.classes.configurable` (documentation [here](Settings.md)).
 
-TODO
+#### Cameras and renderers manipulation
+
+ * **addCamera( ?*string* )** : *camera*
+   * This methods will instanciate and reference a new camera. Basically, it will bind the render methods to the camera's events, and initialize some objects required to deal with the camera.
+   * If no `id` is specified, then an automatic `id` will be generated.
+ * **killCamera( *string|camera* )** : *sigma*
+   * This method kills a camera, and every renderer attached to it. It is possible to call this method with a camera or its `id`.
+   * It returns the sigma instance.
+ * **addRenderer( ?*object* )** : *renderer*
+   * This methods will instanciate and reference a new renderer. The argument can be the constructor or its name in the `sigma.renderers` package (`"canvas"` or `"webgl"`, for instance). If no type is specified, then `sigma.renderers.def` will be used instead.
+   * If no `id` is specified, then an automatic id will be generated.
+ * **killRenderer( *string|camera* )** : *sigma*
+   * This method unreferences and kills a renderer. If the renderer has a `kill` method, then it will be called.
+   * It returns the sigma instance.
+ * **kill()**
+   * This method calls the `kill` method of each module that has one, and destroys any reference from the instance.
+
+#### Rendering methods
+
+ * **renderCamera( *camera*, ?*boolean* )** : *sigma*
+   * This method calls the `render` method of each renderer that is bound to the specified camera. To improve the performances, if this method is called too often, the number of effective renderings is limitated to one per frame, unless the second argument is truthy.
+   * It has been initially designed to render only one camera when the user drags the graph or zoom in the graph, there should not be many cases where you might use it by yourself from outside sigma.
+   * It returns the sigma instance.
+ * **render()** : *sigma*
+   * This method calls the `render` method of each renderer.
+   * It has been initially designed to render every renderers from inside sigma, but it actually should not be used from outside most og the time.
+   * It returns the sigma instance.
+ * **refresh()** : *sigma*
+   * This method calls the `render` method of each renderer, with the same arguments, but will also check if the renderer has a `process` method, and call it if it exists.
+   * **This is the method to call if you have changed anything in the graph**. And it is very important: For instance, any modification in the graph (even the most little, like one color or one label) will be observed in the WebGL renderer only after the `refresh` method has been called.
+   * It returns the sigma instance.
