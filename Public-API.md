@@ -69,13 +69,17 @@ Once the sigma instance is constructed, it will provide several methods to manip
 
 #### Rendering methods
 
+The following methods deal with actual rendering. They are the methods used inside or outside sigma to order the renderers to render the graph.
+
+These methods are multiple, since the complexity of sigma requires some different way to render for different usages.
+
  * **renderCamera( *camera*, ?*boolean* )** : *sigma*
    * This method calls the `render` method of each renderer that is bound to the specified camera. To improve the performances, if this method is called too often, the number of effective renderings is limitated to one per frame, unless the second argument is truthy.
    * It has been initially designed to render only one camera when the user drags the graph or zoom in the graph, there should not be many cases where you might use it by yourself from outside sigma.
    * It returns the sigma instance.
  * **render()** : *sigma*
    * This method calls the `render` method of each renderer.
-   * It has been initially designed to render every renderers from inside sigma, but it actually should not be used from outside most og the time.
+   * It has been initially designed to render every renderers from inside sigma, but it actually should not be used from outside most of the time.
    * It returns the sigma instance.
  * **refresh()** : *sigma*
    * This method calls the `render` method of each renderer, with the same arguments, but will also check if the renderer has a `process` method, and call it if it exists.
