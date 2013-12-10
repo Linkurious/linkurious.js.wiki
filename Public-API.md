@@ -53,7 +53,7 @@ Once the sigma instance is constructed, it will provide several methods to manip
 #### Cameras and renderers manipulation
 
  * **addCamera( ?*string* )** : *camera*
-   * This methods will instanciate and reference a new camera. Basically, it will bind the render methods to the camera's events, and initialize some objects required to deal with the camera.
+   * This methods will instanciate and reference a new camera. Basically, it will bind the render methods to the camera's events, and initialize the camera's own quadtree to find which nodes are on screen and some objects required to deal with the camera
    * If no `id` is specified, then an automatic `id` will be generated.
  * **killCamera( *string|camera* )** : *sigma*
    * This method kills a camera, and every renderer attached to it. It is possible to call this method with a camera or its `id`.
