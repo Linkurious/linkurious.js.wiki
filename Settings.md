@@ -82,6 +82,10 @@ Here is an exhaustive list of every settings that are recognized by default by t
 
 ### Renderers settings
 
+Note: To change the background of sigma, you have to change the CSS rules of the container. Since the different layers are transparent (except of the drawn elements), the background of the container is the actual background of your display.
+
+For everything else, here are the available settings:
+
  * **defaultLabelColor**
    * type: *string*
    * default value: `"#000"`

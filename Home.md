@@ -1,6 +1,14 @@
 sigma wiki
 ==========
 
+## Important note
+
+**This wiki is the documentation for the version 1.0.0 of sigma, which hasn't been released yet. The reason can be seen [here](). So, it is adviced not to use this version in production yet, or at least to be aware that the API or the settings naming might change soon.**
+
+**However, if you use it, your feedbacks are welcome!**
+
+---
+
 Sigma is a JavaScript library to display graphs. It has been designed as an engine that you can customize and use to develop highly interactive Web applications that show graph visualizations. Here is a short list of the most important features:
 
  * **Custom rendering**: You can use the [Canvas](http://en.wikipedia.org/wiki/Canvas_element) or [WebGL](http://en.wikipedia.org/wiki/WebGL) built-in renderers, or even write your own. And the built-in renderers also provide a lot of ways to already customize the rendering.
@@ -50,9 +58,7 @@ In most cases, you will just need to instanciate sigma with one camera and one c
       y: 0,
       size: 1,
       color: 'blue'
-    });
-
-    s.graph.addNode({
+    }).addNode({
       // Main attributes:
       id: 'n1',
       label: 'World !',
@@ -61,10 +67,9 @@ In most cases, you will just need to instanciate sigma with one camera and one c
       y: 1,
       size: 1,
       color: 'green'
-    });
-
-    s.graph.addEdge({
+    }).addEdge({
       id: 'e0',
+      // Reference extremities:
       source: 'n0',
       target: 'n1'
     });
@@ -74,5 +79,16 @@ In most cases, you will just need to instanciate sigma with one camera and one c
   </script>
 </body>
 </html>
+````
+
+Anytime, it is easy to customize how sigma renders your graph by overriding some settings. The available settings, their default values and what they do is described [here](Settings.md).
+
+For instance, here is how to draw the edges with a specific color instead of the color of their source:
+
+````javascript
+s.settings({
+  edgeColor: 'default',
+  defaultEdgeColor: 'grey'
+});
 ````
 
