@@ -6,17 +6,17 @@ Basically, sigma must be initialized with a **configuration object** as argument
 
  * If no parameter is given to the constructor, the instance will be created without any renderer or camera. It will just instanciate the graph, and other modules will have to be instanciated through the public methods, like `addRenderer` for instance:
 
-````javascript
+```javascript
 var s = new sigma();
 s.addRenderer({
   type: 'canvas',
   container: 'my-container-id'
 });
-````
+```
 
  * In most of the cases, sigma will simply be used with the default renderer. Then, since the only required parameter is the **DOM container**, there are some simpler way to call the constructor. The four following calls do the exact same things:
 
-````javascript
+```javascript
 var s1 = new sigma('my-container-id');
 var s2 = new sigma(document.getElementById('my-container-id'));
 var s3 = new sigma({
@@ -27,7 +27,7 @@ var s4 = new sigma({
     container: document.getElementById('my-container-id')
   }]
 });
-````
+```
 
 Here is an exhaustive list of the **parameters that are recognized in the configuration object**:
 

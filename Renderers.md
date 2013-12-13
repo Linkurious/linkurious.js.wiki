@@ -36,7 +36,7 @@ So, if you want to develop a custom nodes renderer, for instance one that displa
 
 Here is how the new nodes renderer's code would look like:
 
-````javascript
+```javascript
 sigma.canvas.nodes.square = function(node, context, settings) {
   var prefix = settings('prefix') || '',
       size = node[prefix + 'size'];
@@ -53,7 +53,7 @@ sigma.canvas.nodes.square = function(node, context, settings) {
   context.closePath();
   context.fill();
 };
-````
+```
 
 At this point, if the previous script has been loaded into your application, any node with the `"square"` value for its `type` attribute would be displayed with this renderer, so as a square.
 
@@ -81,7 +81,7 @@ Sigma also provides a default renderer `sigma.renderers.def`, that detects if th
 
 If you want to specifically use the Canvas renderer when instanciating sigma, you must describe precisely the renderers (check the [core API documentation](Public-API)). Here is an example:
 
-````javascript
+```javascript
 var s = new sigma({
   renderers: [
     {
@@ -90,7 +90,7 @@ var s = new sigma({
     }
   ]
 });
-````
+```
 
 ## Building a custom renderer
 

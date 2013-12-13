@@ -40,7 +40,7 @@
  * This method reads an object and adds the nodes and edges, through the proper methods `addNode` and `addEdge`. It then returns the graph.
  * Here is an example:
 
-````javascript
+```javascript
 var myGraph = new graph();
 myGraph.read({
   nodes: [
@@ -60,7 +60,7 @@ console.log(
   myGraph.nodes().length,
   myGraph.edges().length
 ); // outputs 2 1
-````
+```
 
 **clear()** : *graph*
  * This method empties the nodes and edges arrays, as well as the different indexes, and then returns the graph. It is faster than removing by hand `dropNode` and `dropEdge`, since it basically just "reset" the graph.
@@ -77,20 +77,20 @@ For people who might want to implement graph algorithms (clustering, graph-speci
  * Only the methods are accessible from outside the `sigma.classes.graph` instances, but every method is executed in a scope that has access to **the methods**, the **built-in indexes** (described later) and **the custom indexes**.
  * The first parameter is the name of the function, and the second parameter is the function. Here is an example:
 
-````javascript
+```javascript
 sigma.classes.graph.addMethod('getNodesCount', function() {
   return this.nodesArray.length;
 });
 
 var myGraph = new sigma.classes.graph();
 console.log(myGraph.getNodesCount()); // outputs 0
-````
+```
 
 **attach( methodName : *string*, key : *string*, *function*)**
  * This static method binds a function to a method. Anytime the specified method is called, the bound function is called right after, with the same arguments and in the same scope. To attach a function to the graph constructor, use `"constructor"` as the method name (first argument). To ensure a function is not bound several times to the same method, a unique key (second argument) must identify the function. And if the key is already present an error will be thrown.
  * The main idea is to have a clean way to keep custom indexes up to date, for instance:
 
-````javascript
+```javascript
 var timesAddNodeCalled = 0;
 sigma.classes.graph.attach('addNode', 'timesAddNodeCalledInc', function() {
   timesAddNodeCalled++;
@@ -101,13 +101,13 @@ console.log(timesAddNodeCalled); // outputs 0
 
 myGraph.addNode({ id: '1' }).addNode({ id: '2' });
 console.log(timesAddNodeCalled); // outputs 2
-````
+```
 
 **addIndex(*string*, *object*)**
  * This static method will add a custom index. It takes as arguments the name of the index and an object containing all the different functions to bind to the methods, these methods name used as the keys in the object. It is of course possible to bind functions to any method, added with `addMethod` or by yourself.
  * Here is a basic example, that creates an index to keep the number of nodes in the current graph. It also adds a method to provide a getter on that new index:
 
-````javascript
+```javascript
 sigma.classes.graph.addIndex('nodesCount', {
   constructor: function() {
     this.nodesCount = 0;
@@ -129,7 +129,7 @@ console.log(myGraph.getNodesCount()); // outputs 0
 
 myGraph.addNode({ id: '1' }).addNode({ id: '2' });
 console.log(myGraph.getNodesCount()); // outputs 2
-````
+```
 
 ## Private attributes
 

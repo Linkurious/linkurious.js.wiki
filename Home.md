@@ -4,7 +4,7 @@
 
 **However, if you use it, your feedbacks are welcome!**
 
----
+## Introduction
 
 Sigma is a JavaScript library to display graphs. It has been designed as an engine that you can customize and use to develop highly interactive Web applications that show graph visualizations. Here is a short list of the most important features:
 
@@ -22,7 +22,7 @@ Also, it is possible to bind any instance of sigma to one or more **cameras** an
 
 In most cases, you will just need to instanciate sigma with one camera and one controller. And sigma provides simple ways to be initialized for the most common usages. Here is a basic example:
 
-````html
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -76,15 +76,15 @@ In most cases, you will just need to instanciate sigma with one camera and one c
   </script>
 </body>
 </html>
-````
+```
 
 Anytime, it is easy to customize how sigma renders your graph by overriding some settings. The available settings, their default values and what they do is described [here](Settings).
 
 For instance, here is how to draw the edges with a specific color instead of the color of their source:
 
-````javascript
+```javascript
 s.settings({
   edgeColor: 'default',
   defaultEdgeColor: 'grey'
 });
-````
+```

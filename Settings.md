@@ -23,39 +23,39 @@ And all the objects to search in can be dynamically changed, so this function ne
 Here are some examples to make it simpler to understand:
 
 #### Instanciation
-````javascript
+```javascript
 var settings = new sigma.classes.configurable({
   param1: 'abc',
   param2: 42
 });
-````
+```
 
 #### Retrieve a value
-````javascript
+```javascript
 console.log(settings('param1')); // ouputs 'abc'
 console.log(settings('param2')); // ouputs 42
 console.log(settings('param3')); // ouputs undefined
-````
+```
 
 #### Retrieve a value through other objects
-````javascript
+```javascript
 console.log(settings({ param2: 'def' }, 'param1')); // ouputs 'abc'
 console.log(settings({ param2: 'def' }, 'param2')); // ouputs 'def'
 console.log(settings({ param2: 'def' }, 'param3')); // ouputs undefined
-````
+```
 
 #### Embed other objects
-````javascript
+```javascript
 var embed = settings.embedObjects({ param2: 'def' });
 console.log(embed('param1')); // ouputs 'abc'
 console.log(embed('param2')); // ouputs 'def'
 console.log(embed('param3')); // ouputs undefined
-````
+```
 
 It is also noticeable that the function returned by the `embedObjects` is a new configurable `instance`, which provides as well the possibility to pass objects before the key, and the `embedObjects` method. You can check the sourcecode to know more about it.
 
 #### Instanciation
-````javascript
+```javascript
 var multiSettings = new sigma.classes.configurable(
   {
     param1: 'abc',
@@ -71,7 +71,7 @@ console.log(multiSettings('param1')); // ouputs 'abc'
 console.log(multiSettings('param2')); // ouputs 123
 console.log(multiSettings('param3')); // ouputs 456
 console.log(multiSettings('param4')); // ouputs undefined
-````
+```
 
 ## Available settings list
 
