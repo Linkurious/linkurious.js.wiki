@@ -1,5 +1,4 @@
 sigma wiki
-==========
 
 ## Important note
 
@@ -91,4 +90,3 @@ s.settings({
   defaultEdgeColor: 'grey'
 });
 ````
-
