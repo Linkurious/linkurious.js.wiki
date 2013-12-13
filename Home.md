@@ -16,7 +16,7 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
 
 ## Overview
 
-Any instance of sigma is basically a **[graph model](Graph-API)** and a **[controller](Public-API)**. The graph model is the part of sigma that helps manipulating the data, and the controller provides some useful methods to interface the rendering process, the data and your application.
+Any instance of sigma is basically a **[graph model](wiki/Graph-API)** and a **[controller](wiki/Public-API)**. The graph model is the part of sigma that helps manipulating the data, and the controller provides some useful methods to interface the rendering process, the data and your application.
 
 Also, it is possible to bind any instance of sigma to one or more **cameras** and **renderers**. The renderers are the components that actually **render the graph**. The cameras work exactly as in video games, they are the components that make possible to move in the graph with your mouse or the zoom in with your mouse wheel, for instance. Each renderer works with one and exactly one camera, but it is possible to bind several renderers to the same camera.
 
@@ -54,7 +54,7 @@ In most cases, you will just need to instanciate sigma with one camera and one c
       x: 0,
       y: 0,
       size: 1,
-      color: 'blue'
+      color: '#f00'
     }).addNode({
       // Main attributes:
       id: 'n1',
@@ -63,7 +63,7 @@ In most cases, you will just need to instanciate sigma with one camera and one c
       x: 1,
       y: 1,
       size: 1,
-      color: 'green'
+      color: '#00f'
     }).addEdge({
       id: 'e0',
       // Reference extremities:
@@ -78,7 +78,7 @@ In most cases, you will just need to instanciate sigma with one camera and one c
 </html>
 ```
 
-Anytime, it is easy to customize how sigma renders your graph by overriding some settings. The available settings, their default values and what they do is described [here](Settings).
+Anytime, it is easy to customize how sigma renders your graph by overriding some settings. The available settings, their default values and what they do is described [here](wiki/Settings).
 
 For instance, here is how to draw the edges with a specific color instead of the color of their source:
 
