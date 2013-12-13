@@ -101,4 +101,4 @@ As said earlier, it is possible to plug your own custom renderers to sigma. Basi
 
 Also, it is possible to add a `process` method, if the renderer needs to "prepare" for rendering. For instance, an SVG renderer might spawn DOM elements on the `process` step, and just update their properties on the `render` step. Also, as seen earlier, the WebGL renderer regenerates its typed arrays when the graph has been modified in its `process` method.
 
-So, basically, here
+Check the existing renderers source code to know more.
