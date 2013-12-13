@@ -1,7 +1,4 @@
-sigma.classes.graph
-===================
-
-This class implements sigma's graph model. It is also usable as a standalone to deal with graph data in your applications. When the JavaScript file is loaded, if the `sigma` object is defined in the global scope, then the graph will be referenced at `sigma.classes.graph`. But if `sigma` is undefined, then the graph will simply be exported as `graph`.
+`sigma.classes.graph` implements sigma's graph model. It is also usable as a standalone to deal with graph data in your applications. When the JavaScript file is loaded, if the `sigma` object is defined in the global scope, then the graph will be referenced at `sigma.classes.graph`. But if `sigma` is undefined, then the graph will simply be exported as `graph`.
 
 ## Public methods
 

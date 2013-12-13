@@ -1,6 +1,3 @@
-Renderers
-=========
-
 Sigma is no more a all-in graph renderer based on the Canvas DOM element, but now a controller, that can be bound to some renderers.
 
 Currently, in the trunk, sigma provides two different renderers:
@@ -82,7 +79,7 @@ If you need to know more about how it works, the best thing to do is to go read 
 
 Sigma also provides a default renderer `sigma.renderers.def`, that detects if the browser supports WebGL, references the WebGL renderer if yes, or the Canvas renderer else.
 
-If you want to specifically use the Canvas renderer when instanciating sigma, you must describe precisely the renderers (check the [core API documentation](Public-API.md)). Here is an example:
+If you want to specifically use the Canvas renderer when instanciating sigma, you must describe precisely the renderers (check the [core API documentation](wiki/Public-API)). Here is an example:
 
 ````javascript
 var s = new sigma({

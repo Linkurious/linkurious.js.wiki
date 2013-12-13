@@ -1,6 +1,3 @@
-Settings management
-===================
-
 ## How settings work in sigma
 
 Sigma is a very complex library, made of several different interconnected components. And customizing sigma in nice ways often requires to change how some of these components work by changing their configuration. And this requires a pretty precise way to deal with settings.

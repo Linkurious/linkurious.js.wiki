@@ -1,6 +1,3 @@
-Sigma's public API
-==================
-
 The object `sigma` is at the same time the constructor and the package containing every sigma related objects, classes and functions.
 
 ## Constructor
@@ -41,14 +38,14 @@ Here is an exhaustive list of the **parameters that are recognized in the config
    * An array containing objects describing renderers.
 
  * **graph** : *object*
-   * An object containing an array of nodes and an array of edges, to avoid having to add them by hand later. Also, if and only if a graph is given through the configuration object, the method `refresh` of the sigma instance will be called directly from the controller, to keep you from having to call it by youself. The object will be entered in the graph through the method `read` of `sigma.classes.graph`. Check the [graph documentation](Graph-API.md) for more information.
+   * An object containing an array of nodes and an array of edges, to avoid having to add them by hand later. Also, if and only if a graph is given through the configuration object, the method `refresh` of the sigma instance will be called directly from the controller, to keep you from having to call it by youself. The object will be entered in the graph through the method `read` of `sigma.classes.graph`. Check the [graph documentation](wiki/Graph-API) for more information.
 
  * **settings** : *object*
-   * An object containing settings that will override the default ones defined in the object `sigma.settings`, but only for **this instance**. Check the [settings documentation](Settings.md) for more information.
+   * An object containing settings that will override the default ones defined in the object `sigma.settings`, but only for **this instance**. Check the [settings documentation](wiki/Settings) for more information.
 
 ## Public methods
 
-Once the sigma instance is constructed, it will provide several methods to manipulate cameras and renderers, as well as to force rendering of data processing. First of all, it inheritates from the classes `sigma.classes.dispatcher` and `sigma.classes.configurable` (documentation [here](Settings.md)).
+Once the sigma instance is constructed, it will provide several methods to manipulate cameras and renderers, as well as to force rendering of data processing. First of all, it inheritates from the classes `sigma.classes.dispatcher` and `sigma.classes.configurable` (documentation [here](wiki/Settings)).
 
 #### Cameras and renderers manipulation
 

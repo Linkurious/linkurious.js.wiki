@@ -1,8 +1,6 @@
-sigma wiki
-
 ## Important note
 
-**This wiki is the documentation for the version 1.0.0 of sigma, which hasn't been released yet. The reason can be seen [here](). So, it is adviced not to use this version in production yet, or at least to be aware that the API or the settings naming might change soon.**
+**This wiki is the documentation for the version 1.0.0 of sigma, which hasn't been released yet. The reason can be seen [here](#TODO). So, it is adviced not to use this version in production yet, or at least to be aware that the API or the settings naming might change soon.**
 
 **However, if you use it, your feedbacks are welcome!**
 
@@ -18,7 +16,7 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
 
 ## Overview
 
-Any instance of sigma is basically a **[graph model](Graph-API.md)** and a **[controller](Public-API.md)**. The graph model is the part of sigma that helps manipulating the data, and the controller provides some useful methods to interface the rendering process, the data and your application.
+Any instance of sigma is basically a **[graph model](wiki/Graph-API)** and a **[controller](wiki/Public-API)**. The graph model is the part of sigma that helps manipulating the data, and the controller provides some useful methods to interface the rendering process, the data and your application.
 
 Also, it is possible to bind any instance of sigma to one or more **cameras** and **renderers**. The renderers are the components that actually **render the graph**. The cameras work exactly as in video games, they are the components that make possible to move in the graph with your mouse or the zoom in with your mouse wheel, for instance. Each renderer works with one and exactly one camera, but it is possible to bind several renderers to the same camera.
 
@@ -80,7 +78,7 @@ In most cases, you will just need to instanciate sigma with one camera and one c
 </html>
 ````
 
-Anytime, it is easy to customize how sigma renders your graph by overriding some settings. The available settings, their default values and what they do is described [here](Settings.md).
+Anytime, it is easy to customize how sigma renders your graph by overriding some settings. The available settings, their default values and what they do is described [here](wiki/Settings).
 
 For instance, here is how to draw the edges with a specific color instead of the color of their source:
 
