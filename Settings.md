@@ -77,6 +77,17 @@ console.log(multiSettings('param4')); // ouputs undefined
 
 Here is an exhaustive list of every settings that are recognized by default by the different sigma's components:
 
+### Graph settings
+
+ * **clone**
+   * Indicates if the data have to be cloned in methods to add nodes or edges.
+   * type: *boolean*
+   * default value: `true`
+ * **immutable**
+   * Indicates if nodes "id" values and edges "id", "source" and "target" values must be set as immutable.
+   * type: *boolean*
+   * default value: `true`
+
 ### Renderers settings
 
 Note: To change the background of sigma, you have to change the CSS rules of the container. Since the different layers are transparent (except of the drawn elements), the background of the container is the actual background of your display.
