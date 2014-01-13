@@ -87,4 +87,7 @@ s.settings({
   edgeColor: 'default',
   defaultEdgeColor: 'grey'
 });
+
+// Refresh the graph to see the changes:
+s.refresh();
 ```
