@@ -323,6 +323,18 @@ The following settings determine the size of the smallest and the biggest node /
    * Determines whether the "rescale" middleware has to be called automatically for each camera on refresh.
    * type: *boolean*
    * default value: `true`
+ * **enableCamera**
+   * If set to `false`, the camera method `goTo` will basically do nothing.
+   * type: *boolean*
+   * default value: `true`
+ * **enableHovering**
+   * If set to `false`, the nodes cannot be hovered.
+   * type: *boolean*
+   * default value: `true`
+ * **rescaleIgnoreSize**
+   * If set to `true`, the rescale middleware will ignore node sizes to determine the graphs boundings.
+   * type: *boolean*
+   * default value: `false`
  * **skipErrors**
    * Determines if the core has to try to catch errors on rendering.
    * type: *boolean*
