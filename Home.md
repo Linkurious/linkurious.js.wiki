@@ -14,6 +14,23 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
  * **Extendable**: It is easy to develop plugins or simple snippets to augment sigma's features. Some are already available in the main repository to read some popular graph file formats, or to run complex layout algorithms, for instance.
  * **Compatibility**: Sigma runs on all modern browsers that support [Canvas](http://caniuse.com/canvas), and works faster on browser with [WebGL support](http://caniuse.com/webgl).
 
+## Getting started
+
+Sigma provides many code examples to show you what it can do and how to use it. To manipulate these examples, you need first to **clone the repository**:
+
+```
+git clone -b draft-v1.0.0 git@github.com:jacomyal/sigma.js.git
+```
+
+Once the repository cloned, since some examples have to load external data files, you need to access them through a local server. One of the easiest solutions in Linux and MacOS is to use the python `SimpleHTTPServer` module:
+
+```
+cd sigma.js
+python -m SimpleHTTPServer
+```
+
+Then you can access the examples list at the URL [http://localhost:8000/examples](http://localhost:8000/examples).
+
 ## Overview
 
 Any instance of sigma is basically a **[graph model](wiki/Graph-API)** and a **[controller](wiki/Public-API)**. The graph model is the part of sigma that helps manipulating the data, and the controller provides some useful methods to interface the rendering process, the data and your application.
