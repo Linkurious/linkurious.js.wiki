@@ -75,7 +75,9 @@ console.log(multiSettings('param4')); // ouputs undefined
 
 ## Available settings list
 
-Here is an exhaustive list of every settings that are recognized by default by the different sigma's components:
+The default settings are stored in the `sigma.settings` object. In the code source, every default values are grouped in the `sigma.settings.js` file. If a plugin requires some default settings values, it is possible to add them directly in the `sigma.settings` object, without modifying the related core file.
+
+Here is an exhaustive list of every settings that are recognized by default by the different sigma's core components:
 
 ### Graph settings
 
@@ -87,6 +89,10 @@ Here is an exhaustive list of every settings that are recognized by default by t
    * Indicates if nodes "id" values and edges "id", "source" and "target" values must be set as immutable.
    * type: *boolean*
    * default value: `true`
+ * **verbose**
+   * Indicates if sigma can log its errors and warnings.
+   * type: *boolean*
+   * default value: `false`
 
 ### Renderers settings
 
