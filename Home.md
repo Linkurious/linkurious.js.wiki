@@ -1,9 +1,3 @@
-## Important note
-
-**This wiki is the documentation for the version 1.0.0 of sigma, which hasn't been released yet. The reason can be seen [here](#TODO). So, it is adviced not to use this version in production yet, or at least to be aware that the API or the settings naming might change soon.**
-
-**However, if you use it, your feedbacks are welcome!**
-
 ## Introduction
 
 Sigma is a JavaScript library to display graphs. It has been designed as an engine that you can customize and use to develop highly interactive Web applications that show graph visualizations. Here is a short list of the most important features:
