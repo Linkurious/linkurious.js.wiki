@@ -13,7 +13,7 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
 Sigma provides many code examples to show you what it can do and how to use it. To manipulate these examples, you need first to **clone the repository**:
 
 ```
-git clone -b draft-v1.0.0 git@github.com:jacomyal/sigma.js.git
+git clone -b v1.0.0 git@github.com:jacomyal/sigma.js.git
 ```
 
 Once the repository cloned, since some examples have to load external data files, you need to access them through a local server. One of the easiest solutions in Linux and MacOS is to use the python `SimpleHTTPServer` module:
