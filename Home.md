@@ -10,20 +10,22 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
 
 ## Getting started
 
-Sigma provides many code examples to show you what it can do and how to use it. To manipulate these examples, you need first to **clone the repository**:
+To get sigma's code locally, you first need to clone the repository and install development dependencies. Ensure that [node.js](http://nodejs.org/) is already installed on our computer.
 
-```
-git clone -b v1.0.0 git@github.com:jacomyal/sigma.js.git
-```
-
-Once the repository cloned, since some examples have to load external data files, you need to access them through a local server. One of the easiest solutions in Linux and MacOS is to use the python `SimpleHTTPServer` module:
-
-```
-cd sigma.js
-python -m SimpleHTTPServer
+```bash
+$ git clone git@github.com:jacomyal/sigma.js.git
+$ cd sigma.js
+$ npm install
 ```
 
-Then you can access the examples list at the URL [http://localhost:8000/examples](http://localhost:8000/examples).
+Sigma provides many code examples to show you what it can do and how to use it. Some of these examples load external data files, and you need to access them through a local server to see the examples working. You can use `npm start` to start a node.js based local HTTP server, included in the developmennt dependencies:
+
+```bash
+$ cd sigma.js
+$ npm start
+```
+
+Then, you will have access to the examples list at [http://localhost:8000/examples](http://localhost:8000/examples).
 
 ## Overview
 
