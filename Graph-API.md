@@ -5,19 +5,19 @@
 **nodes()** : *array*
 **nodes( *string* )** : *object*
 **nodes( *array* )** : *array*
- * This methods is used to retrieve nodes from the graph. If no argument is given, then an array containing references to every nodes will be returned. The method can also be called with the ID of an node to only retrieve the related node, or an array of IDs to obtain an array of the specified nodes.
+ * This methods is used to retrieve nodes from the graph. If no argument is given, then an array containing references to every node will be returned. The method can also be called with the ID of an node to only retrieve the related node, or an array of IDs to obtain an array of the specified nodes.
 
 **edges()** : *array*
 **edges( *string* )** : *object*
 **edges( *array* )** : *array*
- * This methods is used to retrieve edges from the graph. If no argument is given, then an array containing references to every edges will be returned. The method can also be called with the ID of an edge to only retrieve the related edge, or an array of IDs to obtain an array of the specified edges.
+ * This methods is used to retrieve edges from the graph. If no argument is given, then an array containing references to every edge will be returned. The method can also be called with the ID of an edge to only retrieve the related edge, or an array of IDs to obtain an array of the specified edges.
 
 **addNode( *object* )** : *graph*
- * This method adds a node to the graph. The node must be an object, with a string under the key `id`. Except for this, it is possible to add any other attribute, that will be preserved all along the manipulations. If the graph option `clone` has a truthy value, the node will be cloned when added to the graph. Also, if the graph option `immutable` has a truthy value, its `id` will be defined as immutable.
+ * This method adds a node to the graph. The node must be an object, with a string under the key `id`. Except for this, it is possible to add any other attribute that will be preserved along all manipulations. If the graph option `clone` has the value 'true', the node will be cloned when added to the graph. Also, if the graph option `immutable` has the value 'true', its `id` will be defined as immutable.
  * The method returns the graph instance.
 
 **addEdge( *object* )** : *graph*
- * This method adds an edge to the graph. The edge must be an object, with a string under the key `id`, and strings under the keys `source` and `target` that are existing node IDs. Except for this, it is possible to add any other attribute, that will be preserved all along the manipulations. If the graph option `clone` has a truthy value, the edge will be cloned when added to the graph. Also, if the graph option `immutable` has a truthy value, its `id`, `source` and `target` will be defined as immutable.
+ * This method adds an edge to the graph. The edge must be an object, with a string under the key `id`, and strings under the keys `source` and `target` that are existing node IDs. Except for this, it is possible to add any other attribute that will be preserved along all manipulations. If the graph option `clone` has the value 'true', the edge will be cloned when added to the graph. Also, if the graph option `immutable` has the value 'true', its `id`, `source` and `target` will be defined as immutable.
  * The method returns the graph instance.
 
 **dropNode( *string* )** : *graph*
@@ -73,7 +73,7 @@ console.log(
 For people who might want to implement graph algorithms (clustering, graph-specific metrics, etc...), `sigma.classes.graph` provides some static methods to help keeping custom indexes in the graph up to date through every method calls. Also, it is possible to add methods to help getting the indexes or just help manipulating the graphs.
 
 **addMethod(*string*, *function*)**
- * This static method adds a method that will be bound to the futurly created graph instances. Since these methods will be bound to their scope when the instances are created, it does not use the prototype. The reason is to make those methods catchable to keep eventual custom indexes up to date with custom bindings (see the `attach` and `addIndex` methods). And because of that, **methods have to be added before instances are created to make them available**.
+ * This static method adds a method that will be bound to the newly created graph instances. Since these methods will be bound to their scope when the instances are created, it does not use the prototype. The reason is to make those methods catchable to keep eventual custom indexes up to date with custom bindings (see the `attach` and `addIndex` methods). And because of that, **methods have to be added before instances are created to make them available**.
  * Only the methods are accessible from outside the `sigma.classes.graph` instances, but every method is executed in a scope that has access to **the methods**, the **built-in indexes** (described later) and **the custom indexes**.
  * The first parameter is the name of the function, and the second parameter is the function. Here is an example:
 
