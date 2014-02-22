@@ -10,7 +10,7 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
 
 ## Getting started
 
-To get sigma's code locally, you first need to clone the repository and install development dependencies. Ensure that [node.js](http://nodejs.org/) is already installed on your computer.
+To get sigma's code locally, you first need to clone the repository and install development dependencies. Ensure that [node.js](http://nodejs.org/) is already installed on our computer.
 
 ```bash
 $ git clone git@github.com:jacomyal/sigma.js.git
