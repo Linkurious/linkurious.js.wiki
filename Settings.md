@@ -262,6 +262,10 @@ The following settings determine the size of the smallest and the biggest node /
    * Use it to enable or disable the mouse support.
    * type: *boolean*
    * default value: `true`
+ * **doubleClickEnabled**
+   * Use it to enable or disable the zoom on double-click.
+   * type: *boolean*
+   * default value: `true`
  * **eventsEnabled**
    * Defined whether the internal events such as "clickNode" can be used.
    * type: *boolean*
