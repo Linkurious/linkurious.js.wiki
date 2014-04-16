@@ -67,11 +67,12 @@ The nodes and edges renderers are respectively stored in the packages `sigma.web
 
 Here is the precise description of the whole rendering process with WebGL:
 
- 1 When the `refresh` method of the sigma instance is called, it will call WebGL renderer's `process` method.
- 2 This method will generate for each nodes renderer a typed array describing each node with the related type, through the nodes renderer own `addNode` function. Each renderer requires its own typed array because it has its own format, that is recognized only by its own shaders. The same process is applied to edges.
- 3 Then, the `refresh` method of the WebGL renderer will be called.
- 4 Each nodes renderer will have its own `render` method called with the related typed array. The same process will be applied to edges.
- 5 For the labels, the quadtree will tell which nodes must be displayed.
+
+ 1. When the `refresh` method of the sigma instance is called, it will call WebGL renderer's `process` method.
+ 2.  This method will generate for each nodes renderer a typed array describing each node with the related type, through the nodes renderer own `addNode` function. Each renderer requires its own typed array because it has its own format, that is recognized only by its own shaders. The same process is applied to edges.
+ 3.  Then, the `refresh` method of the WebGL renderer will be called.
+ 4.  Each nodes renderer will have its own `render` method called with the related typed array. The same process will be applied to edges.
+ 5.  For the labels, the quadtree will tell which nodes must be displayed.
 
 If you need to know more about how it works, the best thing to do is to go read the code. But be conscious that **it is way more painful to get started with WebGL than with Canvas**.
 
