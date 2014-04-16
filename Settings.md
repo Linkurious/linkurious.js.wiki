@@ -22,7 +22,7 @@ And all the objects to search in can be dynamically changed, so this function ne
 
 Here are some examples to make it simpler to understand:
 
-#### Instanciation
+#### Instantiation
 ```javascript
 var settings = new sigma.classes.configurable({
   param1: 'abc',
@@ -54,7 +54,7 @@ console.log(embed('param3')); // ouputs undefined
 
 It is also noticeable that the function returned by the `embedObjects` is a new configurable `instance`, which provides as well the possibility to pass objects before the key, and the `embedObjects` method. You can check the sourcecode to know more about it.
 
-#### Instanciation
+#### Instantiation
 ```javascript
 var multiSettings = new sigma.classes.configurable(
   {
