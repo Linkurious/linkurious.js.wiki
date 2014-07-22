@@ -9,9 +9,9 @@ Currently, in the trunk, sigma provides two different renderers:
 
 When the user orders to display a graph, here is what happens to the nodes coordinates:
 
- 1 The `sigma.middlewares.rescale` function will make the graph fit into the screen.
- 2 Each camera will apply its position to each node.
- 3 Each renderer will take the coordinates of its bound camera to render the nodes.
+ 1. The `sigma.middlewares.rescale` function will make the graph fit into the screen.
+ 2. Each camera will apply its position to each node.
+ 3. Each renderer will take the coordinates of its bound camera to render the nodes.
 
 With the Canvas renderer, to keep all these steps independants from each other, every of these routines takes a **prefix** as input and sets the coordinates with a new output. This makes possible to have multiple cameras running at the same time in the same sigma instance.
 
