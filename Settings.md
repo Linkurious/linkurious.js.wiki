@@ -354,7 +354,7 @@ The following settings determine the size of the smallest and the biggest node /
 
 The power degrees applied to the nodes / edges size relatively to the zooming level. Basically:
  * `onScreenR = Math.pow(zoom, nodesPowRatio) * R`
- * `onScreenT = Math.pow(zoom, edgesPowRatio) * T`
+ * `onScreenT = T / Math.pow(zoom, edgesPowRatio)`
 
  * **nodesPowRatio**
    * type: *number*
