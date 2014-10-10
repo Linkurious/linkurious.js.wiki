@@ -250,11 +250,11 @@ A simple way to make sigma's manipulation way more fluid is to batch edges rende
    * default value: `false`
  * **canvasEdgesBatchSize**
    * The number of edges to draw per batch in the Canvas renderer when the setting **"batchEdgesDrawing"** is true.
-   * type: false
+   * type: *number*
    * default value: `500`
  * **webglEdgesBatchSize**
    * The number of edges to draw per batch in the WebGL renderer when the setting **"batchEdgesDrawing"** is true.
-   * type: false
+   * type: *number*
    * default value: `1000`
 
 ### Rescale settings
