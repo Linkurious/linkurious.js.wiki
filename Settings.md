@@ -100,6 +100,12 @@ Note: To change the background of sigma, you have to change the CSS rules of the
 
 For everything else, here are the available settings:
 
+ * **defaultNodeType**
+   * type: *string*
+   * default value: `"def"`
+ * **defaultEdgeType**
+   * type: *string*
+   * default value: `"def"`
  * **defaultLabelColor**
    * type: *string*
    * default value: `"#000"`
@@ -116,6 +122,10 @@ For everything else, here are the available settings:
    * Indicates how to choose the edges color. Available values: `"source"`, `"target"`, `"default"`
    * type: *string*
    * default value: `"source"`
+ * **minArrowSize**
+   * Defines the minimal edge's arrow display size.
+   * type: *number*
+   * default value: `0`
  * **font**
    * type: *string*
    * default value: `"arial"`
@@ -190,6 +200,28 @@ The following settings are dedicated to customize the appearance of hovered node
  * **defaultLabelHoverColor**
    * type: *string*
    * default value: `"#000"`
+ * **singleHover**
+   * If true, then only one node can be hovered at a time.
+   * type: *boolean*
+   * default value: `false`
+
+The following settings are dedicated to customize the appearance of hovered edges:
+
+ * **edgeHoverColor**
+   * Indicates how to choose the edges hover color. Available values: `"edge"`, `"default"`
+   * type: *string*
+   * default value: `"edge"`
+ * **edgeHoverSizeRatio**
+   * The size multiplicator of hovered edges.
+   * type: *number*
+   * default value: `1`
+ * **defaultEdgeHoverColor**
+   * type: *string*
+   * default value: `"#000"`
+ * **edgeHoverExtremities**
+   * Indicates if the edge extremities must be hovered when the edge is hovered.
+   * type: *boolean*
+   * default value: `false`
 
 The following flags make possible to keep edges, labels and / or nodes to be drawn:
 
@@ -260,6 +292,10 @@ The following settings determine the size of the smallest and the biggest node /
    * default value: `true`
  * **mouseEnabled**
    * Use it to enable or disable the mouse support.
+   * type: *boolean*
+   * default value: `true`
+ * **mouseWheelEnabled**
+   * Use it to enable or disable the mouse wheel support.
    * type: *boolean*
    * default value: `true`
  * **doubleClickEnabled**
@@ -341,6 +377,14 @@ The following settings determine the size of the smallest and the biggest node /
    * If set to `false`, the nodes cannot be hovered.
    * type: *boolean*
    * default value: `true`
+ * **enableEdgeHovering**
+   * If set to `true`, the edges can be hovered.
+   * type: *boolean*
+   * default value: `false`
+ * **edgeHoverPrecision**
+   * The size of the area around the edges to activate hovering.
+   * type: *number*
+   * default value: `5`
  * **rescaleIgnoreSize**
    * If set to `true`, the rescale middleware will ignore node sizes to determine the graphs boundings.
    * type: *boolean*
