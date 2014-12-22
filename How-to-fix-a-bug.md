@@ -1,0 +1,28 @@
+First, always create new issues when you report new bugs.
+
+Where to provide a fix depends on where the source code is located.
+
+### I want to patch `src/`
+
+1. Create a new branch from `master`.
+- Create a PR to [jacomyal/sigma.js](/jacomyal/sigma.js).
+- Eventually create a PR to [Linkurious/sigma.js](/Linkurious/sigma.js) to integrate the fix quickly (**NOT RECOMMENDED**).
+- Delete the new branch once the PR is merged into [jacomyal/sigma.js](/jacomyal/sigma.js).
+- Close the related issue.
+
+### I want to patch a plugin available in jacomyal/sigma.js
+
+1. Create a new branch from `master`.
+- Create a PR to [jacomyal/sigma.js](/jacomyal/sigma.js).
+- Eventually create a PR to [Linkurious/sigma.js](/Linkurious/sigma.js) to integrate the fix quickly.
+- Delete the new branch once the PR is merged into [jacomyal/sigma.js](/jacomyal/sigma.js).
+- Close the related issue.
+
+### I want to patch a plugin available in Linkurious/sigma.js only
+
+1. Code in the plugin branch.
+- Run `grunt test && grunt build`, make sure everything goes well.
+- Merge into the `linkurious-version` branch.
+- Close the related issue.
+
+Notice that you should **never** fix `linkurious-version` directly.
