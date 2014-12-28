@@ -18,7 +18,7 @@ A plugin is usually made of a source code, an example, and some unit tests as fo
 
 Add the plugin to the Sigma build task by adding the plugin name to Gruntfile.js `plugins` variable. The plugin will be built the next time you run `grunt build`.
 
-:warning: Ensure to have a `'use strict'` statement at the beginning of the plugin. Otherwise, when compiled with other strict mode plugins, the whole minification will output parse errors and the file will be ignored by browsers.
+:warning: Ensure to add the `'use strict'` statement at the beginning of the plugin. Otherwise, when compiled with other strict mode plugins, the whole minification will output parse errors and the file will be ignored by browsers if non-strict statements are used.
 
 ## Test
 
