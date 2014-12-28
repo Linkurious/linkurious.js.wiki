@@ -22,7 +22,11 @@ Add the plugin to the Sigma build task by adding the plugin name to Gruntfile.js
 
 ## Test
 
-TODO
+Sigma.js and its plugins are tested using the [QUnit.js](https://qunitjs.com) framework.
+
+1. Create `test/unit.plugins.myPlugin.js` and write your tests here.
+- Edit `test/unit.html` to add `<script src="unit.plugins.myPlugin.js"></script>` to the body.
+- Run `grunt test` or open `test/unit.html` in a browser to run all the tests.
 
 ## Namespace
 
