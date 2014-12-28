@@ -1,3 +1,5 @@
+**This repository is the Linkurious version of Sigma**.
+
 ## Introduction
 
 Sigma is a JavaScript library to display graphs. It has been designed as an engine that you can customize and use to develop highly interactive Web applications that show graph visualizations. Here is a short list of the most important features:
@@ -13,7 +15,7 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
 To get sigma's code locally, you first need to clone the repository and install development dependencies. Ensure that [node.js](http://nodejs.org/) is already installed on your computer.
 
 ```bash
-$ git clone https://github.com/jacomyal/sigma.js.git
+$ git clone https://github.com/Linkurious/sigma.js.git
 $ cd sigma.js
 $ npm install
 ```
