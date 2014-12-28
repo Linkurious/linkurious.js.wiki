@@ -1,4 +1,4 @@
-## Sigma.js official
+## Sigma official
 * [[Home]]
 * [[Public API|Public-API]]
 * [[Graph API|Graph-API]]
