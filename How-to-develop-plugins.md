@@ -1,4 +1,26 @@
-Sigma is extensible by plugins. Some are already available in the main repository to read some popular graph file formats, or to run complex layout algorithms, for instance.
+Sigma is extensible by plugins. Some plugins are already available in the main repository to read some popular graph file formats, or to run complex layout algorithms, for instance.
+
+## Directory structure
+
+A plugin is usually made of a source code, an example, and some unit tests as follows:
+
+- `examples/plugin-myPlugin.html`
+- `plugins/sigma.plugins.myPlugin/sigma.plugins.myPlugin.js`
+- `test/unit.plugins.myPlugin.js`
+
+## Getting started
+
+1. Create a new git branch from the `master` branch.
+- Go to the `plugins/` directory.
+- Create a new directory following the namespace convention (see below).
+
+## Build
+
+Add the plugin to the Sigma build task by adding the plugin name to Gruntfile.js `plugins` variable. The plugin will be built the next time you run `grunt build`.
+
+## Test
+
+TODO
 
 ## Namespace
 
