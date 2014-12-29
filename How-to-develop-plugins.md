@@ -13,7 +13,9 @@ A plugin is usually made of a source code, an example, and some unit tests as fo
 1. Create a new git branch from the `master` branch.
 - Go to the `plugins/` directory.
 - Create a new directory following the namespace convention (see below).
-- Create a new JS file inside this directory named e.g. `sigma.plugins.myPlugin.js` (follow the same convention as above).
+- Create the main JS file inside this directory named e.g. `sigma.plugins.myPlugin.js` (follow the same convention as above). Name the other files the way you want.
+- Add a README.md file, e.g. [plugins/activeState/README.md](https://github.com/Linkurious/sigma.js/blob/linkurious-version/plugins/sigma.plugins.activeState/README.md).
+- Add a LICENSE file (see below).
 
 ## Example
 
@@ -37,6 +39,10 @@ Sigma.js and its plugins are tested using the [QUnit.js](https://qunitjs.com) fr
 1. Create `test/unit.plugins.myPlugin.js` and write your tests here.
 - Edit `test/unit.html` to add `<script src="unit.plugins.myPlugin.js"></script>` to the body.
 - Run `grunt test` or open `test/unit.html` in a browser to run all the tests.
+
+## License
+
+The Linkurious team allows two plugin licenses: [MIT](https://github.com/Linkurious/sigma.js/blob/linkurious-version/plugins/sigma.exporters.gexf/LICENSE) and [GNU GPLv3](https://github.com/Linkurious/sigma.js/blob/linkurious-version/plugins/sigma.plugins.activeState/LICENSE). Only Linkurious employees and contractors hired for plugin development are allowed to submit a plugin under the GNU GPLv3 license.
 
 ## Namespace
 
