@@ -22,7 +22,8 @@ Where to provide a fix depends on where the source code is located.
 
 1. Edit the soure code in the plugin branch, e.g. [plugin/filter](https://github.com/Linkurious/sigma.js/tree/plugin/filter).
 - Run `grunt test && grunt build`, make sure everything goes well.
-- Merge into the `linkurious-version` branch.
+- Commit and push changes to the remote branch.
+- Merge the branch into the `linkurious-version` branch.
 - Close the related issue.
 
 Notice that you should **never** fix `linkurious-version` directly.
