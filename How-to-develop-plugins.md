@@ -13,6 +13,16 @@ A plugin is usually made of a source code, an example, and some unit tests as fo
 1. Create a new git branch from the `master` branch.
 - Go to the `plugins/` directory.
 - Create a new directory following the namespace convention (see below).
+- Create a new JS file inside this directory named e.g. `sigma.plugins.myPlugin.js` (follow the same convention as above).
+
+## Example
+
+Add an HTML5 example to demonstrate the use of your plugin as follows:
+
+1. Go to the `examples/` directory.
+- Create a new html file named e.g. `plugin-myPlugin.html`. You may start by duplicating the basic.html example.
+- Add the plugin files below the `<!-- END SIGMA IMPORTS -->` line.
+- Initialize the plugin inside the `<script>` tag. We recommend to declare variables in the **global** scope for developers to play with its methods in the browser console.
 
 ## Build
 
