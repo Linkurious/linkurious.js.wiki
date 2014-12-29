@@ -20,7 +20,7 @@ Where to provide a fix depends on where the source code is located.
 
 ### I want to patch a plugin available in Linkurious/sigma.js only
 
-1. Code in the plugin branch.
+1. Edit the soure code in the plugin branch, e.g. [plugin/filter](https://github.com/Linkurious/sigma.js/tree/plugin/filter).
 - Run `grunt test && grunt build`, make sure everything goes well.
 - Merge into the `linkurious-version` branch.
 - Close the related issue.
