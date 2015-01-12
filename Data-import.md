@@ -1,1 +1,1 @@
-Load data using the [JSON parser](sigma.parsers.json.md)\* or [GEXF parser](sigma.parsers.gexf.md)\*.
+Load data using the [JSON parser](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.parsers.json)\* or [GEXF parser](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.parsers.gexf)\*.
