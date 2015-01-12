@@ -11,6 +11,7 @@
 * [[Image export]]
 
 ## Features
+* [[Algorithms]]
 * [[Filters]]
 * [[Layouts]]
 * [[Locate]]
