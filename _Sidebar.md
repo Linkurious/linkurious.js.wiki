@@ -12,6 +12,7 @@
 
 ## Features
 * [[Algorithms]]
+* [[Design]]
 * [[Filters]]
 * [[Layouts]]
 * [[Locate]]
