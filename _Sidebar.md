@@ -11,5 +11,6 @@
 * [[Performance]]
 
 ## Others
+* [[Settings by Linkurious]]
 * [[Events list]]
 * [[Dev tips]]
