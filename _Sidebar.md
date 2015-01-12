@@ -8,7 +8,8 @@
 ## Guidelines
 * [[How to fix bugs]]
 * [[How to develop plugins]]
-* [[Dev tips]]
+* [[Performance]]
 
 ## Others
 * [[Events list]]
+* [[Dev tips]]
