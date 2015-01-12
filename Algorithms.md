@@ -1,0 +1,1 @@
+Compute [HITS statistics](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.statistics.HITS) (Authority and Hub measures) for each node of the graph.
