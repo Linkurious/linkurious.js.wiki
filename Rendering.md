@@ -1,0 +1,3 @@
+Renderers gives shape to nodes and edges. First, get familiar with the [rendering system](Renderers). You may develop your own renderers, or use the [custom node renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) and [custom edge renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes)  provided by the toolkit. 
+
+Renderers also display nodes labels (i.e. texts) and edges labels. [Node label renderers](Settings) is provided by the core, [edge label renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.edgeLabels) are provided by a plugin.
