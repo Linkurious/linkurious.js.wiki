@@ -12,11 +12,11 @@
 
 ## Features
 * [[Algorithms]]
-* [[Design]]
 * [[Filters]]
 * [[Layouts]]
 * [[Locate]]
 * [[Rendering]]
+* [[Styling]]
 * [[Tooltips]]
 * [[User interaction]]
 
