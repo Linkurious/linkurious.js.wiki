@@ -1,0 +1,1 @@
+Tooltips are displayed when an event is fired from the visualization either on stage, node, or edge. [Learn more](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.tooltips).
