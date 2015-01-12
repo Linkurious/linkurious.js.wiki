@@ -1,0 +1,1 @@
+Many visual variables are available through the [renderers](Rendering). Manage style configurations and color palettes with the [designer](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.designer) plugin.
