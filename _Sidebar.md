@@ -5,6 +5,19 @@
 * [[Renderers]]
 * [[Settings]]
 
+## I/O
+* [[Data import]]
+* [[Data export]]
+* [[Image export]]
+
+## Features
+* [[Filters]]
+* [[Layouts]]
+* [[Locate]]
+* [[Rendering]]
+* [[Tooltips]]
+* [[User interaction]]
+
 ## Guidelines
 * [[How to fix bugs]]
 * [[How to develop plugins]]
