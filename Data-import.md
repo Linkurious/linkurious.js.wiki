@@ -1,0 +1,1 @@
+Load data using the [JSON parser](sigma.parsers.json.md)\* or [GEXF parser](sigma.parsers.gexf.md)\*.
