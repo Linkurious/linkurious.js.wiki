@@ -13,6 +13,7 @@
 ## Features
 * [[Algorithms]]
 * [[Filters]]
+* [[Full-screen]]
 * [[Layouts]]
 * [[Locate]]
 * [[Rendering]]
