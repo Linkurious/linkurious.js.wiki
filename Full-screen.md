@@ -1,0 +1,1 @@
+Enter the full-screen mode using the related [plugin](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.fullScreen).
