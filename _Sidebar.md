@@ -14,6 +14,7 @@
 * [[Algorithms]]
 * [[Filters]]
 * [[Full-screen]]
+* [[Glyphs]]
 * [[Layouts]]
 * [[Locate]]
 * [[Rendering]]
