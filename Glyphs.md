@@ -3,7 +3,7 @@ Glyphs may be rendered at four possible positions above the nodes on screen: `to
 #### Example 1
 ![Glyphs1](https://github.com/Linkurious/sigma.js/wiki/media/glyphs1.png)
 
-#### Example 1
+#### Example 2
 ![Glyphs2](https://github.com/Linkurious/sigma.js/wiki/media/glyphs2.png)
 
 #### Example with icons
