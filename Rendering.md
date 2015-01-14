@@ -2,4 +2,4 @@ Renderers gives shape to nodes and edges. First, get familiar with the [renderin
 
 Renderers also display nodes labels (i.e. texts) and edges labels. [Node label renderers](Settings) is provided by the core, [edge label renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.edgeLabels) are provided by a plugin.
 
-Some plugins provide new renderers, such as the [halo plugin](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.halo) and the [glyphs plugin](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.glyphs).
+Some plugins provide new renderers, such as the [[halo]] plugin] and the [[glyphs]] plugin.
