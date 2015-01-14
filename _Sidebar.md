@@ -15,6 +15,7 @@
 * [[Filters]]
 * [[Full-screen]]
 * [[Glyphs]]
+* [[Halo]]
 * [[Layouts]]
 * [[Locate]]
 * [[Rendering]]
