@@ -45,7 +45,12 @@ Self-loops are supported:
 
 ![Self Loops](https://github.com/Linkurious/sigma.js/wiki/media/self-loop.png)
 
-More shapes are provided by the [`sigma.renderers.customEdgeShapes`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes) plugin.
+More shapes are provided by the [`sigma.renderers.customEdgeShapes`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes) plugin: `dashed`, `dotted`, `parallel`, `tapered`:
+
+![dashed](https://github.com/Linkurious/sigma.js/wiki/media/dashed.png)
+![dotted](https://github.com/Linkurious/sigma.js/wiki/media/dotted.png)
+![parallel](https://github.com/Linkurious/sigma.js/wiki/media/parallel.png)
+![tapered](https://github.com/Linkurious/sigma.js/wiki/media/tapered.png)
 
 #### Colors
 
