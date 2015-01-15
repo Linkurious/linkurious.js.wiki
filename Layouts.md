@@ -1,4 +1,6 @@
-Layouts position nodes in the visualisation space. The force-based layout called [ForceAtlas2](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.layout.forceAtlas2) is available as a web worker for very fast computation. Linkurious has added the options to run on background and to stop automatically when an optimal nodes position is reached.
+Layouts position nodes in the visualisation space. The force-based layout called **ForceAtlas2** is available as a web worker for very fast computation. Linkurious has added the options to run on background and to stop automatically when an optimal nodes position is reached.
+
+[Learn the API here.](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.layout.forceAtlas2)
 
 #### Toy example
 
