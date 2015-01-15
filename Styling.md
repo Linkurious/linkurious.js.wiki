@@ -5,9 +5,11 @@ Many visual variables are available through the [renderers](Rendering). Manage s
 
 #### Shapes
 
+Set the `type` key of nodes to assign shapes. Sigma provides the `circle` shapes. More shapes are provided by the [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin.
+
 #### Colors
 
-Set `node.color` with an hexadecimal value to set the color of a node.
+Set the `color` key of nodes with an hexadecimal, rgb or rgba string to set the color of a node.
 
 #### Pie charts
 
@@ -43,8 +45,8 @@ Self-loops are supported:
 
 ![Self Loops](https://github.com/Linkurious/sigma.js/wiki/media/self-loop.png)
 
-More shapes are provided by the [`sigma.renderers.customShapes`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customShapes) plugin.
+More shapes are provided by the [`sigma.renderers.customEdgeShapes`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes) plugin.
 
 #### Colors
 
-Set `edge.color` with an hexadecimal value to set the color of a edge.
+Set the `color` key of edges with an hexadecimal, rgb or rgba string to set the color of an edge.
