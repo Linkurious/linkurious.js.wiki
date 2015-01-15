@@ -30,6 +30,12 @@ See the [example file](https://github.com/Linkurious/sigma.js/blob/linkurious-ve
 
 #### Icons
 
+Adjust the **level of details** according to the size of nodes to display icons when zooming in.
+
+#### Images
+
+Adjust the **level of details** according to the size of nodes to display images when zooming in.
+
 ### Edges
 
 #### Shapes
