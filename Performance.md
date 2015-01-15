@@ -30,7 +30,7 @@ Deactivating the hovering features will disable the spatial indexing by the quad
    * type: *boolean*
    * default value: `false`
 
-You may deactivate labels, and use [[tooltips]] to display information on demand instead:
+You may deactivate labels:
 
  * **drawLabels**
    * Determines wether or not the labels should be drawn.
