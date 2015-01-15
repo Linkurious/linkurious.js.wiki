@@ -7,6 +7,13 @@ Many visual variables are available through the [renderers](Rendering). Manage s
 
 Set the `type` key of nodes to assign shapes. Sigma provides the `circle` shapes. More shapes are provided by the [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin.
 
+![Circle](https://github.com/Linkurious/sigma.js/wiki/media/node-circle.png)
+![cross](https://github.com/Linkurious/sigma.js/wiki/media/node-cross.png)
+![equilateral](https://github.com/Linkurious/sigma.js/wiki/media/node-equilateral.png)
+![square](https://github.com/Linkurious/sigma.js/wiki/media/node-square.png)
+![diamond](https://github.com/Linkurious/sigma.js/wiki/media/node-diamond.png)
+![star](https://github.com/Linkurious/sigma.js/wiki/media/node-star.png)
+
 #### Colors
 
 Set the `color` key of nodes with an hexadecimal, rgb or rgba string to set the color of a node.
