@@ -4,9 +4,9 @@ Zoom in and out by scrolling or double-click. Pan by dragging the stage. Hover o
 
 Select and deselect single nodes and edges. Hold the <kbd>spacebar</kbd> key to select [multiple nodes and edges](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.select). You may also select multiple nodes with the [lasso tool](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.lasso).
 
-Drag nodes using the mouse. [Learn more](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.dragNodes).
+[Drag nodes](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.dragNodes) using the mouse.
 
-Bind any key combinations, and control the camera zoom and position with the keyboard. [Learn more](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.keyboard).
+Bind any key combinations, and control the camera zoom and position with the [keyboard](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.keyboard).
 
 #### Lasso select plugin examples
 ![Lasso](https://github.com/Linkurious/sigma.js/wiki/media/lasso.gif)
