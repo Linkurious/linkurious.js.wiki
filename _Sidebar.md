@@ -23,12 +23,12 @@
 * [[User interaction]]
 
 ## Guidelines
+* [[Performance]]
 * [[How to fix bugs]]
 * [[How to develop plugins]]
-* [[Performance]]
+* [[How to load with require.js]]
 
 ## Others
 * [[Settings by Linkurious]]
 * [[Events list]]
-* [[Load with require.js]]
 * [[Dev tips]]
