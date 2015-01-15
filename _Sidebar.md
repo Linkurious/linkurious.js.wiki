@@ -18,7 +18,6 @@
 * [[Halo]]
 * [[Layouts]]
 * [[Locate]]
-* [[Rendering]]
 * [[Styling]]
 * [[Tooltips]]
 * [[User interaction]]
