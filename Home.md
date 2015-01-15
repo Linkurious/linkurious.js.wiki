@@ -7,7 +7,7 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
  * **Custom rendering**: You can use the [Canvas](http://en.wikipedia.org/wiki/Canvas_element) or [WebGL](http://en.wikipedia.org/wiki/WebGL) built-in renderers, or even write your own. And the built-in renderers also provide a lot of ways to already customize the rendering.
  * **Interactivity oriented**: You can catch when the users clicks or rolls the mouse over a node. You can catch when the user drags the graph or zoom in, and always know the position of the graph relatively to the screen. And much more.
  * **Powerful graph model**: Sigma is just a rendering engine, but you might want to do more, like running your own graph algorithms. For that, sigma's graph model is customizable, and you can add your own custom indexes on the data.
- * **Extendable**: It is easy to develop plugins or simple snippets to augment sigma's features. Some are already available in the main repository to read some popular graph file formats, or to run complex layout algorithms, for instance.
+ * **Extendable**: It is easy to develop plugins or simple snippets to extend sigma's features. For example, a plugin to read some popular graph file formats, or a plugin to run complex layout algorithms, are already available in the main repository.
  * **Compatibility**: Sigma runs on all modern browsers that support [Canvas](http://caniuse.com/canvas), and works faster on browser with [WebGL support](http://caniuse.com/webgl).
 
 ## Getting started
@@ -94,7 +94,7 @@ In most cases, you will just need to instantiate sigma with one camera and one c
 </html>
 ```
 
-Anytime, it is easy to customize how sigma renders your graph by overriding some settings. The available settings, their default values and what they do is described [here](wiki/Settings).
+At any point, it is easy to customize how sigma renders your graph by overriding some settings. The available settings, their default values and what they do is described [here](wiki/Settings).
 
 For instance, here is how to draw the edges with a specific color instead of the color of their source:
 
