@@ -1,3 +1,7 @@
+### Browser performance
+
+We have observed in general that linkurious.js runs faster on Chrome 23+, Chromium 23+ and Internet Explorer 10+.
+
 ### Settings
 
 A simple way to make sigma's manipulation way more fluid is to batch edges rendering. Also, keeping edges to be rendered when the scene is moved or dragged. The following settings are dedicated to deal with these questions:
