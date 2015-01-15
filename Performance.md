@@ -56,7 +56,7 @@ Finally, you may deactivate edge drawing on highly connected graphs or very larg
 
 - `tapered`: fastest rendering because it is a single triangle instead of two triangles for the `line` renderer.
 
-## Canvas optimizations
+### Canvas optimizations
 
 
 #### Edge Renderers
