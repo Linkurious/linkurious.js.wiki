@@ -35,11 +35,23 @@ Set the `colors` key of nodes as an array of hexadecimal values. For instance:
 
 See the [example file](https://github.com/Linkurious/sigma.js/blob/linkurious-version/examples/renderers-linkurious-pie-charts.html) to display pie charts on nodes.
 
-#### Icons
+#### Font-icons
+
+The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) can display font-icons in nodes. [Font Awesome](http://fortawesome.github.io/Font-Awesome/) is particularly suited:
+
+![icon1](https://github.com/Linkurious/sigma.js/wiki/media/node-icon1.png)
+![icon2](https://github.com/Linkurious/sigma.js/wiki/media/node-icon2.png)
+![icon3](https://github.com/Linkurious/sigma.js/wiki/media/node-icon3.png)
+![icon4](https://github.com/Linkurious/sigma.js/wiki/media/node-icon4.png)
 
 Adjust the **level of details** according to the size of nodes to display icons when zooming in.
 
 #### Images
+
+The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) can display images in nodes.
+
+![image1](https://github.com/Linkurious/sigma.js/wiki/media/node-image1.png)
+![image2](https://github.com/Linkurious/sigma.js/wiki/media/node-image2.png)
 
 Adjust the **level of details** according to the size of nodes to display images when zooming in.
 
