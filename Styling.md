@@ -1,29 +1,29 @@
-Visual variables are handled by [renderers](Rendering). You may develop your own renderers, or use the [custom node renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) and [custom edge renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes) provided by the toolkit.
+Visual variables are handled by [renderers](Rendering). You may develop your own renderers, or use the [custom node renderers](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) and [custom edge renderers](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes) provided by the toolkit.
 
-Manage style configurations and color palettes with the [`sigma.plugins.designer`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.designer) plugin, see the live example using the `sigma.plugins.designer` API below:
+Manage style configurations and color palettes with the [`sigma.plugins.designer`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.designer) plugin, see the live example using the `sigma.plugins.designer` API below:
 
-![Designer](https://github.com/Linkurious/sigma.js/wiki/media/designer-live.gif)
+![Designer](https://github.com/Linkurious/linkurious.js/wiki/media/designer-live.gif)
 
 ### Texts
 
-Text displayed along nodes and edges are called *labels*. [Node label renderers](Settings) are provided by the core, [edge label renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.edgeLabels) are provided by a plugin.
+Text displayed along nodes and edges are called *labels*. [Node label renderers](Settings) are provided by the core, [edge label renderers](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.edgeLabels) are provided by a plugin.
 
 ### Nodes
 
 #### Stroke
 
-Node stroke is displayed on hover only. You may use an external stroke using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/sigma.js/wiki/media/node-external-stroke.png)
+Node stroke is displayed on hover only. You may use an external stroke using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/linkurious.js/wiki/media/node-external-stroke.png)
 
 #### Shapes
 
-Set the `type` key of nodes to assign shapes. Sigma provides the `circle` shapes. More shapes are provided by the [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin.
+Set the `type` key of nodes to assign shapes. Sigma provides the `circle` shapes. More shapes are provided by the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin.
 
-![Circle](https://github.com/Linkurious/sigma.js/wiki/media/node-circle.png)
-![cross](https://github.com/Linkurious/sigma.js/wiki/media/node-cross.png)
-![equilateral](https://github.com/Linkurious/sigma.js/wiki/media/node-equilateral.png)
-![square](https://github.com/Linkurious/sigma.js/wiki/media/node-square.png)
-![diamond](https://github.com/Linkurious/sigma.js/wiki/media/node-diamond.png)
-![star](https://github.com/Linkurious/sigma.js/wiki/media/node-star.png)
+![Circle](https://github.com/Linkurious/linkurious.js/wiki/media/node-circle.png)
+![cross](https://github.com/Linkurious/linkurious.js/wiki/media/node-cross.png)
+![equilateral](https://github.com/Linkurious/linkurious.js/wiki/media/node-equilateral.png)
+![square](https://github.com/Linkurious/linkurious.js/wiki/media/node-square.png)
+![diamond](https://github.com/Linkurious/linkurious.js/wiki/media/node-diamond.png)
+![star](https://github.com/Linkurious/linkurious.js/wiki/media/node-star.png)
 
 #### Colors
 
@@ -31,9 +31,9 @@ Set the `color` key of nodes with an hexadecimal, rgb or rgba string to set the 
 
 #### Pie charts
 
-The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) can display node colors as pie charts.
+The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) can display node colors as pie charts.
 
-![Pie charts](https://github.com/Linkurious/sigma.js/wiki/media/node-pie-charts.png)
+![Pie charts](https://github.com/Linkurious/linkurious.js/wiki/media/node-pie-charts.png)
 
 Set the `colors` key of nodes as an array of hexadecimal values. For instance:
 
@@ -44,25 +44,25 @@ Set the `colors` key of nodes as an array of hexadecimal values. For instance:
 }
 ```
 
-See the [example file](https://github.com/Linkurious/sigma.js/blob/linkurious-version/examples/renderers-linkurious-pie-charts.html) to display pie charts on nodes.
+See the [example file](https://github.com/Linkurious/linkurious.js/blob/linkurious-version/examples/renderers-linkurious-pie-charts.html) to display pie charts on nodes.
 
 #### Font-icons
 
-The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) can display font-icons in nodes. [Font Awesome](http://fortawesome.github.io/Font-Awesome/) is particularly suited:
+The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) can display font-icons in nodes. [Font Awesome](http://fortawesome.github.io/Font-Awesome/) is particularly suited:
 
-![icon1](https://github.com/Linkurious/sigma.js/wiki/media/node-icon1.png)
-![icon2](https://github.com/Linkurious/sigma.js/wiki/media/node-icon2.png)
-![icon3](https://github.com/Linkurious/sigma.js/wiki/media/node-icon3.png)
-![icon4](https://github.com/Linkurious/sigma.js/wiki/media/node-icon4.png)
+![icon1](https://github.com/Linkurious/linkurious.js/wiki/media/node-icon1.png)
+![icon2](https://github.com/Linkurious/linkurious.js/wiki/media/node-icon2.png)
+![icon3](https://github.com/Linkurious/linkurious.js/wiki/media/node-icon3.png)
+![icon4](https://github.com/Linkurious/linkurious.js/wiki/media/node-icon4.png)
 
 Adjust the **level of details** according to the size of nodes to display icons when zooming in.
 
 #### Images
 
-The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) can display images in nodes.
+The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) can display images in nodes.
 
-![image1](https://github.com/Linkurious/sigma.js/wiki/media/node-image1.png)
-![image2](https://github.com/Linkurious/sigma.js/wiki/media/node-image2.png)
+![image1](https://github.com/Linkurious/linkurious.js/wiki/media/node-image1.png)
+![image2](https://github.com/Linkurious/linkurious.js/wiki/media/node-image2.png)
 
 Adjust the **level of details** according to the size of nodes to display images when zooming in.
 
@@ -72,21 +72,21 @@ Adjust the **level of details** according to the size of nodes to display images
 
 Set the `type` key of edges to assign shapes. Sigma provides the following edge shapes: `line` (default), `arrow`, `curve`, `curvedArrow`:
 
-![Lines](https://github.com/Linkurious/sigma.js/wiki/media/lines.png)
-![Arrows](https://github.com/Linkurious/sigma.js/wiki/media/arrows.png)
-![Curves](https://github.com/Linkurious/sigma.js/wiki/media/curves.png)
-![Curved Arrows](https://github.com/Linkurious/sigma.js/wiki/media/curved-arrows.png)
+![Lines](https://github.com/Linkurious/linkurious.js/wiki/media/lines.png)
+![Arrows](https://github.com/Linkurious/linkurious.js/wiki/media/arrows.png)
+![Curves](https://github.com/Linkurious/linkurious.js/wiki/media/curves.png)
+![Curved Arrows](https://github.com/Linkurious/linkurious.js/wiki/media/curved-arrows.png)
 
 Self-loops are supported:
 
-![Self Loops](https://github.com/Linkurious/sigma.js/wiki/media/self-loop.png)
+![Self Loops](https://github.com/Linkurious/linkurious.js/wiki/media/self-loop.png)
 
-More shapes are provided by the [`sigma.renderers.customEdgeShapes`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes) plugin: `dashed`, `dotted`, `parallel`, `tapered`:
+More shapes are provided by the [`sigma.renderers.customEdgeShapes`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes) plugin: `dashed`, `dotted`, `parallel`, `tapered`:
 
-![dashed](https://github.com/Linkurious/sigma.js/wiki/media/dashed1.png)
-![dotted](https://github.com/Linkurious/sigma.js/wiki/media/dotted1.png)
-![parallel](https://github.com/Linkurious/sigma.js/wiki/media/parallel1.png)
-![tapered](https://github.com/Linkurious/sigma.js/wiki/media/tapered1.png)
+![dashed](https://github.com/Linkurious/linkurious.js/wiki/media/dashed1.png)
+![dotted](https://github.com/Linkurious/linkurious.js/wiki/media/dotted1.png)
+![parallel](https://github.com/Linkurious/linkurious.js/wiki/media/parallel1.png)
+![tapered](https://github.com/Linkurious/linkurious.js/wiki/media/tapered1.png)
 
 #### Colors
 
