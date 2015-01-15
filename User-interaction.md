@@ -1,6 +1,12 @@
+### Zoom and pan
+
 Zoom in and out by scrolling or double-click. Pan by dragging the stage. Hover on nodes and edges, and using the mouse.
 
 ![Zoom and pan](https://github.com/Linkurious/sigma.js/wiki/media/zoom-and-pan.gif)
+
+Adjust the level of details according to the size of nodes and edges so that you see only the graph when zooming out, and get more details when zooming in.
+
+### Select nodes and edges
 
 Select and deselect single nodes and edges. Hold the <kbd>spacebar</kbd> key to select [multiple nodes and edges](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.select). You may also select multiple nodes with the [lasso tool](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.lasso).
 
