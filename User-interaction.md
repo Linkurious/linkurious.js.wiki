@@ -4,7 +4,7 @@ Zoom in and out by scrolling or double-click. Pan by dragging the stage. Hover o
 
 ![Zoom and pan](https://github.com/Linkurious/sigma.js/wiki/media/zoom-and-pan.gif)
 
-Adjust the **level of details** according to the size of nodes and edges so that you see only the graph when zooming out, and get more details when zooming in. For instance the edge labels are displayed of the edge thickness is above a given threshold, see the [example code](https://github.com/Linkurious/sigma.js/blob/linkurious-version/examples/edge-renderers.html):
+Adjust the **level of details** according to the size of nodes and edges so that you see only the graph when zooming out, and get more details when zooming in. For instance the labels are displayed of the node size and edge thickness is above a given threshold, see the [example code](https://github.com/Linkurious/sigma.js/blob/linkurious-version/examples/edge-renderers.html):
 
 ![Level of details](https://github.com/Linkurious/sigma.js/wiki/media/level-of-details-edges-labels.gif)
 
