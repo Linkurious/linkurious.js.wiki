@@ -17,7 +17,7 @@ The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js
 
 ![Pie charts](https://github.com/Linkurious/sigma.js/wiki/media/node-pie-charts.png)
 
-Set `node.colors` as an array of hexadecimal values. For instance:
+Set the `colors` key of nodes as an array of hexadecimal values. For instance:
 
 ```js
 {
