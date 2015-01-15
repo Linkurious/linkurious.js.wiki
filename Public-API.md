@@ -32,7 +32,7 @@ var s4 = new sigma({
 Here is an exhaustive list of the **parameters that are recognized in the configuration object**:
 
  * **id** : *string*
-   * The ID of the instance. It will be generated automatically if not specified, from 0 and getting incremented at each new instance. It is possible to retrieve any instance of sigma with the static method `sigma.instances`. And finally, if sigma is instantiated with the ID of an already existing instance, it will throw an error. Finally, killing an instance with its method `kill` will effectively dereference its ID.
+   * The ID of the instance. It will be generated automatically if not specified, from 0 and getting incremented at each new instance. It is possible to retrieve any instance of sigma with the static method `sigma.instances`. If sigma is instantiated with the ID of an already existing instance, it will throw an error. Finally, killing an instance with its method `kill` will effectively dereference its ID.
 
  * **renderers** : *array*
    * An array containing objects describing renderers.
