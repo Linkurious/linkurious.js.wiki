@@ -10,7 +10,7 @@ Adjust the **level of details** according to the size of nodes and edges so that
 
 ### Hover nodes and edges
 
-Change colors when hovering nodes and edges, for instance the hovered edge is darker and extremities are highlighted:
+Change colors and sizes when hovering nodes and edges, for instance the hovered edge is darker and extremities are highlighted:
 
 ![Hover](https://github.com/Linkurious/sigma.js/wiki/media/hover-edge.png)
 
