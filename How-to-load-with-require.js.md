@@ -12,3 +12,5 @@ require.config({
     }
 });
 ```
+
+source: <https://github.com/jacomyal/sigma.js/issues/396>
