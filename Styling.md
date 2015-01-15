@@ -1,6 +1,8 @@
 Visual variables are handled by [renderers](Rendering). You may develop your own renderers, or use the [custom node renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) and [custom edge renderers](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customEdgeShapes) provided by the toolkit.
 
-Manage style configurations and color palettes with the [designer](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.designer) plugin.
+Manage style configurations and color palettes with the [designer](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.plugins.designer) plugin:
+
+![Designer](https://github.com/Linkurious/sigma.js/wiki/media/designer-live.gif)
 
 ### Texts
 
