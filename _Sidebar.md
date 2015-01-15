@@ -30,4 +30,5 @@
 ## Others
 * [[Settings by Linkurious]]
 * [[Events list]]
+* [[Load with require.js]]
 * [[Dev tips]]
