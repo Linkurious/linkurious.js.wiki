@@ -3,6 +3,8 @@ Many visual variables are available through the [renderers](Rendering). Manage s
 
 ### Nodes
 
+#### Shapes
+
 #### Colors
 
 Set `node.color` with an hexadecimal value to set the color of a node.
@@ -24,14 +26,21 @@ Set `node.colors` as an array of hexadecimal values. For instance:
 
 See the [example file](https://github.com/Linkurious/sigma.js/blob/linkurious-version/examples/renderers-linkurious-pie-charts.html) to display pie charts on nodes.
 
-#### Shapes
-
 #### Icons
 
 ### Edges
 
+#### Shapes
+
+Set the `type` key of edges to assign shapes. Sigma provides the following edge shapes: `line` (default), `arrow`, `curve`, `curvedArrow`:
+
+![Lines](https://github.com/Linkurious/sigma.js/wiki/media/lines.png)
+![Arrows](https://github.com/Linkurious/sigma.js/wiki/media/arrows.png)
+![Curves](https://github.com/Linkurious/sigma.js/wiki/media/curves.png)
+![Curved Arrows](https://github.com/Linkurious/sigma.js/wiki/media/curved-arrows.png)
+
+More shapes are provided by the [`sigma.renderers.customShapes`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customShapes) plugin.
+
 #### Colors
 
 Set `edge.color` with an hexadecimal value to set the color of a edge.
-
-#### Shapes
