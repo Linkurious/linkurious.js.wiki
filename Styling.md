@@ -39,6 +39,10 @@ Set the `type` key of edges to assign shapes. Sigma provides the following edge 
 ![Curves](https://github.com/Linkurious/sigma.js/wiki/media/curves.png)
 ![Curved Arrows](https://github.com/Linkurious/sigma.js/wiki/media/curved-arrows.png)
 
+Self-loops are supported:
+
+![Self Loops](https://github.com/Linkurious/sigma.js/wiki/media/self-loop.png)
+
 More shapes are provided by the [`sigma.renderers.customShapes`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.customShapes) plugin.
 
 #### Colors
