@@ -3,6 +3,10 @@ Many visual variables are available through the [renderers](Rendering). Manage s
 
 ### Nodes
 
+#### Stroke
+
+Node stroke is displayed on hover only. You may use an external stroke using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/sigma.js/wiki/media/node-external-stroke.png)
+
 #### Shapes
 
 Set the `type` key of nodes to assign shapes. Sigma provides the `circle` shapes. More shapes are provided by the [`sigma.renderers.linkurious`](https://github.com/Linkurious/sigma.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin.
