@@ -20,3 +20,7 @@ Bind any key combinations, and control the camera zoom and position with the [ke
 ![Lasso](https://github.com/Linkurious/sigma.js/wiki/media/lasso.gif)
 
 ![Lasso LK](https://github.com/Linkurious/sigma.js/wiki/media/lasso-lk.gif)
+
+### Display information and actions on nodes and edges
+
+Use the [[tooltips]] plugin to bind contextual menus to nodes, edges and stage using `click`, `right-click` or `double-click` events.
