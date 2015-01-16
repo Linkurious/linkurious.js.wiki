@@ -24,6 +24,7 @@
 
 ## Guidelines
 * [[Performance]]
+* [[Compatibility table]]
 * [[How to fix bugs]]
 * [[How to develop plugins]]
 * [[How to load with require.js]]
