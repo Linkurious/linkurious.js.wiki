@@ -2,6 +2,8 @@ Layouts position nodes in the visualisation space. The force-based layout called
 
 [Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.layout.forceAtlas2)
 
+You may request more layout algorithms by [opening an issue](https://github.com/Linkurious/linkurious.js/issues).
+
 #### Toy example
 
 ![forceatlas1](https://github.com/Linkurious/linkurious.js/wiki/media/forceatlas1.gif)
@@ -15,6 +17,3 @@ Dataset of 1700 nodes and 6700 edges:
 ![layout-arctic](https://github.com/Linkurious/linkurious.js/wiki/media/layout-arctic.gif)
 
 See the [example code](https://github.com/Linkurious/linkurious.js/blob/linkurious-version/examples/force-graph-arctic.html).
----
-
-You may request more layout algorithms by [opening an issue](https://github.com/Linkurious/linkurious.js/issues).
