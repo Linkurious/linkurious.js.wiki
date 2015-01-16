@@ -12,6 +12,7 @@
 
 ## Features
 * [[Algorithms]]
+* [[Branding]]
 * [[Filters]]
 * [[Full-screen]]
 * [[Glyphs]]
