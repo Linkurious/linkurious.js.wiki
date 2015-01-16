@@ -6,12 +6,15 @@ Layouts position nodes in the visualisation space. The force-based layout called
 
 ![forceatlas1](https://github.com/Linkurious/linkurious.js/wiki/media/forceatlas1.gif)
 
+See the [example code](https://github.com/Linkurious/linkurious.js/blob/linkurious-version/examples/force-graph-community.html).
+
 #### Real-world example
 
 Dataset of 1700 nodes and 6700 edges:
 
 ![layout-arctic](https://github.com/Linkurious/linkurious.js/wiki/media/layout-arctic.gif)
 
+See the [example code](https://github.com/Linkurious/linkurious.js/blob/linkurious-version/examples/force-graph-arctic.html).
 ---
 
 You may request more layout algorithms by [opening an issue](https://github.com/Linkurious/linkurious.js/issues).
