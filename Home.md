@@ -15,8 +15,8 @@ Sigma is a JavaScript library to display graphs. It has been designed as an engi
 To get sigma's code locally, you first need to clone the repository and install development dependencies. Ensure that [node.js](http://nodejs.org/) is already installed on your computer.
 
 ```bash
-$ git clone https://github.com/Linkurious/sigma.js.git
-$ cd sigma.js
+$ git clone https://github.com/Linkurious/linkurious.js.git
+$ cd linkurious.js
 $ npm install
 ```
 For windows users please ensure the directory 'C:\Users\UserName\AppData\Roaming\npm' exists. If not, manually create it.
@@ -24,7 +24,7 @@ For windows users please ensure the directory 'C:\Users\UserName\AppData\Roaming
 Sigma provides many code examples to show you what it can do and how to use it. Some of these examples load external data files, and you need to access them through a local server to see the examples working. You can use `npm start` to start a node.js based local HTTP server, included in the development dependencies:
 
 ```bash
-$ cd sigma.js
+$ cd linkurious.js
 $ npm start
 ```
 
