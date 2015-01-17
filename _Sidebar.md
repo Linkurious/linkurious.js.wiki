@@ -33,4 +33,5 @@
 ## Others
 * [[Settings by Linkurious]]
 * [[Events list]]
+* [[Multi-instance support]]
 * [[Dev tips]]
