@@ -1,4 +1,4 @@
-**This repository is the Linkurious version of Sigma**.
+**Linkurious.js provides a collection of HTML5 features based on the Sigma.js library.** The pages under the menu called *Sigma official* comes from the [original repository](https://github.com/jacomyal/sigma.js/wiki).
 
 ## Introduction
 
