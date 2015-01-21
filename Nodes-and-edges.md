@@ -4,16 +4,26 @@ Nodes and edges are objects stored in `sigma.classes.graph`. See the [[Graph API
 
 Node objects must contain the following keys:
 
-- `id` (*string* or *integer*): the node identifier
-- `x` (*float*): the X coordinate of the node in the space
-- `y` (*float*): the Y coordinate of the node in the space
+- `id` (*string* or *integer*): the node identifier.
+- `x` (*float*): the X coordinate of the node in the space.
+- `y` (*float*): the Y coordinate of the node in the space.
 
+They optionally contain the following keys:
 
+- `type` (*string*): the shape of the node, e.g. `circle`. See [[Styling]].
+- `label` (*string*): the text displayed along the node.
+- `hidden` (*boolean*): the visibility state of the node. The adjacent edges of hidden nodes are hidden automatically.
 
 ## Edges
 
 Edge objects must contain the following keys:
 
-- `id` (*string* or *integer*): the edge identifier
-- `source` (*string* or *integer*): the identifier of the source node
-- `target` (*string* or *integer*): the identifier of the target node
+- `id` (*string* or *integer*): the edge identifier.
+- `source` (*string* or *integer*): the identifier of the source node.
+- `target` (*string* or *integer*): the identifier of the target node.
+
+They optionally contain the following keys:
+
+- `type` (*string*): the shape of the edge, e.g. `line`. See [[Styling]].
+- `label` (*string*): the text displayed along the edge.
+- `hidden` (*boolean*): the visibility state of the edge.
