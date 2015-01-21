@@ -6,15 +6,15 @@ setting: {
        * RENDERERS SETTINGS:
        * *******************
        */
-      defaultEdgeType: 'tapered',
+      defaultEdgeType: 'tapered', // require sigma.renderers.customEdgeShapes
 
       // Labels:
       font: 'robotoregular',
-      defaultLabelColor: '#2e2c2d',
+      defaultLabelColor: '#333333',
       defaultLabelSize: 12,
-      labelThreshold: 7,
+      labelThreshold: 5,
       defaultEdgeLabelSize: 12,
-      edgeLabelThreshold: 9,
+      edgeLabelThreshold: 7,
       labelHoverShadow: '',
 
       // Edges:
@@ -22,7 +22,7 @@ setting: {
       defaultEdgeColor: '#a9a9a9',
 
       // Nodes:
-      defaultNodeColor: '#2e2c2d',
+      defaultNodeColor: '#333333',
 
       // Hovered nodes:
       hoverFontStyle: 'bold',
@@ -35,7 +35,7 @@ setting: {
       // Actve nodes and edges:
       activeFontStyle: 'bold',
       nodeActiveColor: 'node',
-      defaultNodeActiveColor: '#2e2c2d',
+      defaultNodeActiveColor: '#333333',
       edgeActiveColor: 'default',
       defaultEdgeActiveColor: '#f65565',
       edgeHoverExtremities: true,
@@ -55,8 +55,8 @@ setting: {
        */
       zoomingRatio: 1.382,
       doubleClickZoomingRatio: 1,
-      zoomMin: 0.01,
-      zoomMax: 2,
+      zoomMin: 0.05,
+      zoomMax: 5,
       doubleClickZoomDuration: 0,
 
       /**
@@ -72,8 +72,8 @@ setting: {
        * CAMERA SETTINGS:
        * ****************
        */
-      nodesPowRatio: 1,
-      edgesPowRatio: 1,
+      nodesPowRatio: 0.8,
+      edgesPowRatio: 0.8,
 
       /**
        * ANIMATIONS SETTINGS:
