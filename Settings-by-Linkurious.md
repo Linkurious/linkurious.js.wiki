@@ -9,7 +9,7 @@ setting: {
       defaultEdgeType: 'tapered', // require sigma.renderers.customEdgeShapes
 
       // Labels:
-      font: 'robotoregular',
+      font: 'robotoregular', // Helvetica is fine too
       defaultLabelColor: '#333333',
       defaultLabelSize: 12,
       labelThreshold: 5,
