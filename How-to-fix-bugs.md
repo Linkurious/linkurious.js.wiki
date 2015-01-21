@@ -6,7 +6,7 @@ Where to provide a fix depends on where the source code is located. Please follo
 
 1. Create a new branch from `master`.
 - Create a PR to [jacomyal/sigma.js](/jacomyal/sigma.js).
-- Eventually create a PR to [Linkurious/sigma.js](/Linkurious/sigma.js) to integrate the fix quickly (**NOT RECOMMENDED**).
+- Create a PR to [Linkurious/sigma.js](/Linkurious/sigma.js) to integrate the fix quickly (**NOT RECOMMENDED**).
 - Delete the new branch once the PR is merged into [jacomyal/sigma.js](/jacomyal/sigma.js).
 - Close the related issue.
 
@@ -14,7 +14,7 @@ Where to provide a fix depends on where the source code is located. Please follo
 
 1. Create a new branch from `master`.
 - Create a PR to [jacomyal/sigma.js](/jacomyal/sigma.js).
-- Eventually create a PR to [Linkurious/sigma.js](/Linkurious/sigma.js) to integrate the fix quickly.
+- Create a PR to [Linkurious/sigma.js](/Linkurious/sigma.js) to integrate the fix quickly.
 - Delete the new branch once the PR is merged into [jacomyal/sigma.js](/jacomyal/sigma.js).
 - Close the related issue.
 
