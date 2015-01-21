@@ -13,6 +13,7 @@ They optionally contain the following keys:
 - `type` (*string*): the shape of the node, e.g. `circle`. See [[Styling]].
 - `label` (*string*): the text displayed along the node.
 - `hidden` (*boolean*): the visibility state of the node. The adjacent edges of hidden nodes are hidden automatically.
+- `active` (*boolean*): the active state of the node. See [`sigma.plugins.activeState`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.activeState).
 
 ## Edges
 
@@ -27,3 +28,4 @@ They optionally contain the following keys:
 - `type` (*string*): the shape of the edge, e.g. `line`. See [[Styling]].
 - `label` (*string*): the text displayed along the edge.
 - `hidden` (*boolean*): the visibility state of the edge.
+- `active` (*boolean*): the active state of the edge. See [`sigma.plugins.activeState`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.activeState).
