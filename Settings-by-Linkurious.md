@@ -10,7 +10,7 @@ setting: {
 
       // Labels:
       font: 'robotoregular', // Helvetica is fine too
-      defaultLabelColor: '#333333',
+      defaultLabelColor: '#2e2c2d',
       defaultLabelSize: 12,
       labelThreshold: 5,
       defaultEdgeLabelSize: 12,
