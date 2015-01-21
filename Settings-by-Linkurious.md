@@ -1,3 +1,5 @@
+The default settings of Sigma are not optimal. The following settings make it ready for integration:
+
 ```js
 setting: {
       /**
@@ -37,10 +39,6 @@ setting: {
       edgeActiveColor: 'default',
       defaultEdgeActiveColor: '#f65565',
       edgeHoverExtremities: true,
-
-      // Halo plugin:
-      nodeHaloSize: 40,
-      edgeHaloSize: 25,
 
       /**
        * RESCALE SETTINGS:
