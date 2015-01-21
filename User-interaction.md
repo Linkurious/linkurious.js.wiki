@@ -8,7 +8,7 @@ Adjust the **level of details** according to the size of nodes and edges so that
 
 ![Level of details](https://github.com/Linkurious/linkurious.js/wiki/media/level-of-details-edges-labels.gif)
 
-### Hover nodes and edges
+### Hover effects
 
 Change colors and sizes when hovering nodes and edges, for instance the hovered edge is darker and extremities are highlighted:
 
