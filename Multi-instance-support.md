@@ -15,6 +15,7 @@ sigma.plugins.designer | ✓
 sigma.plugins.dragNodes | ✓
 sigma.plugins.edgeSiblings | ✓
 sigma.plugins.filter | ✓
+sigma.plugins.fullScreen | ✓
 sigma.plugins.image | ✓
 sigma.plugins.keyboard | ✓
 sigma.plugins.lasso | ✓
