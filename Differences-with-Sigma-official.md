@@ -1,4 +1,4 @@
-Linkurious.js adds more than 20 plugins developed to work together.
+Linkurious.js adds more than 20 plugins that an be combined to work together.
 
 Plugin | Author | License | Sigma | Linkurious
 -------|--------|---------|-------|--------------
