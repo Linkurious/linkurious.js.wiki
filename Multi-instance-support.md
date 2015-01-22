@@ -18,7 +18,7 @@ sigma.plugins.filter | ✓
 sigma.plugins.image | ✓
 sigma.plugins.keyboard | ✓
 sigma.plugins.lasso | ✓
-sigma.plugins.locate | 
+sigma.plugins.locate | ✓
 sigma.plugins.neighborhoods | ✓
 sigma.plugins.poweredBy | ✓
 sigma.plugins.relativeSize | ✓
