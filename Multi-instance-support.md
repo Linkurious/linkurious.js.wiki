@@ -23,7 +23,7 @@ sigma.plugins.neighborhoods | ✓
 sigma.plugins.poweredBy | ✓
 sigma.plugins.relativeSize | ✓
 sigma.plugins.select | ✓
-sigma.plugins.tooltips | 
+sigma.plugins.tooltips | ✓
 sigma.renderers.customEdgeShapes | ✓
 sigma.renderers.customShapes | ✓
 sigma.renderers.edgeLabels | ✓
