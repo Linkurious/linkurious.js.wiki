@@ -32,6 +32,7 @@
 * [[How to load with require.js]]
 
 ## Others
+* [[Differences with Sigma official]]
 * [[Settings by Linkurious]]
 * [[Events list]]
 * [[Multi-instance support]]
