@@ -33,7 +33,7 @@ sigma.parsers.json | ✓ | ✓ | ✓
 sigma.plugins.activeState | ✓ | ✓ | ✓
 sigma.plugins.animate | ✓ | ✓ | ✓
 sigma.plugins.colorbrewer | ✓ | ✓ | ✓
-sigma.plugins.designer | ✓ | ✓ | 
+sigma.plugins.design | ✓ | ✓ | 
 sigma.plugins.dragNodes | ✓ |  | 
 sigma.plugins.edgeSiblings | ✓ | ✓ | ✓
 sigma.plugins.filter | ✓ | ✓ | ✓
