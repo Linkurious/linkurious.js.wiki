@@ -13,7 +13,7 @@ Plugin | Author | License | Sigma | Linkurious
 `plugins.activeState` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `plugins.animate` | [jacomyal](https://github.com/jacomyal) | MIT | ✓ | ✓
 `plugins.colorbrewer` | ColorBrewer | Apache 2 |  | ✓
-`plugins.designer` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
+`plugins.design` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `plugins.dragNodes` | * | MIT | ✓ | ✓
 `plugins.edgeSiblings` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `plugins.filter` | [sheymann](https://github.com/sheymann) | GPLv3 | ✓ | modified
