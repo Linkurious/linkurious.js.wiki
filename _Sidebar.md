@@ -37,3 +37,4 @@
 * [[Events list]]
 * [[Multi-instance support]]
 * [[Dev tips]]
+* [[How to craft colors]]
