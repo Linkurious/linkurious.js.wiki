@@ -6,6 +6,12 @@ Generate color gradients using [http://gka.github.io/palettes](http://gka.github
 
 You may create a consistent set of gradients by varying the *hue* of the color extremities, e.g. <http://gka.github.io/palettes/#colors=#161344,#f35371|steps=7|bez=1|coL=1>
 
+The extremities of these example are in the form: `h,56,17` (left), `h,87,64` (right).
+
+Some tools to convert colors into HSL:
+* http://serennu.com/colour/hsltorgb.php
+* http://rgb.to/hsl/243,56,17
+
 ## For diverging data
 
 Same as above with a third control color in the middle.
