@@ -8,7 +8,7 @@ You may create a consistent set of gradients by varying the *hue* of the color e
 
 The extremities of these example are in the form: `h,56,17` (left), `h,87,64` (right).
 
-Some tools to convert colors into HSL:
+Tools to convert colors to HSL:
 * http://serennu.com/colour/hsltorgb.php
 * http://rgb.to/hsl/243,56,17
 
