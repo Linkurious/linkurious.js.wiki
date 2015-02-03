@@ -14,6 +14,7 @@
 ## Features
 * [[Algorithms]]
 * [[Branding]]
+* [[Camera]]
 * [[Filters]]
 * [[Full-screen]]
 * [[Glyphs]]
