@@ -19,14 +19,14 @@ Alternatively, you may animate the zoom and position of the camera as follows:
 
 ```js
 sigma.misc.animation.camera(
-  s.camera, 
+  sigmaInstance.camera, 
   {
     x: 0,
     y: 0,
     angle: 0,
     ratio: 1
   }, 
-  {duration: s.settings('animationsTime') || 300}
+  {duration: sigmaInstance.settings('animationsTime') || 300}
 );
 ```
 
