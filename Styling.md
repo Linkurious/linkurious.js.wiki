@@ -6,7 +6,21 @@ Manage style configurations and color palettes with the [`sigma.plugins.design`]
 
 ### Texts
 
-Text displayed along nodes and edges are called *labels*. [Node label renderers](Settings) are provided by the core, [edge label renderers](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.edgeLabels) are provided by a plugin.
+Text displayed along nodes and edges are called *labels*. [Node label renderers](Settings) are provided by the core and by [the sigma.renderers.linkurious plugin](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious), edge label renderers are provided by the sigma.renderers.linkurious plugin and by the [sigma.renderers.edgeLabels](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.edgeLabels) plugin.
+
+#### Node text alignment
+
+The default text alignment is on the right hand of nodes. Other positions are available using the `labelAlignment` setting:
+* `left`
+* `right`
+* `top`
+* `bottom`
+* `center`
+* `inside`: will center the label if it fits inside the node.
+
+#### Text hover background
+
+When hovering nodes, a white text background appears by default. You may set another color in RGB or RGBA using the `defaultHoverLabelBGColor` setting, or use the node color using `labelHoverBGColor = 'node'`.
 
 ### Nodes
 
