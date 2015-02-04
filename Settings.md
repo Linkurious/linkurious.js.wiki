@@ -133,6 +133,10 @@ For everything else, here are the available settings:
    * type: *string*
    * default value: `""`
    * example: `"bold"`
+ * **labelAlignment**
+   * Indicates how to choose the position of node labels. Available values: `"left"`, `"right"`, `"top"`, `"bottom"`, `"center"`, `"inside"`
+   * type: *string*
+   * default value: `"right"`
  * **labelColor**
    * Indicates how to choose the labels color. Available values: `"node"`, `"default"`
    * type: *string*
