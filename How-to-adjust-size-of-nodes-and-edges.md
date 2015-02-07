@@ -1,6 +1,6 @@
 ### Set new size
 
-Size is a positive *number* stored as a key in node objects, e.g. for a node:
+Size is a positive *number* stored as a key in node and edge objects, e.g. for a node:
 
 ```js
 var n = sigmaInstance.graph.nodes('n1');
