@@ -57,4 +57,4 @@ Notice that if `minNodeSize == maxNodeSize` (respectively `minEdgeSize == maxEdg
 
 ### Mapping size to data property
 
-The plugins sigma.plugins.design helps you configure
+The plugins [sigma.plugins.design](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.design) helps you map the size of nodes and edges in function of a data property or a virtual property computed on the fly, such as the node degree (i.e. number of neighbors).
