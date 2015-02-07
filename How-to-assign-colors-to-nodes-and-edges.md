@@ -43,3 +43,7 @@ Edges may take the color of their source node or target node using the `edgeColo
    * Indicates how to choose the edges color. Available values: `"source"`, `"target"`, `"default"`
    * type: *string*
    * default value: `"source"`
+
+### Mapping color to data property
+
+The plugins [sigma.plugins.design](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.design) helps you map the color of nodes and edges in function of a data property or a virtual property computed on the fly, such as the node degree (i.e. number of neighbors). It also help you define color palettes for qualitative and sequential data.
