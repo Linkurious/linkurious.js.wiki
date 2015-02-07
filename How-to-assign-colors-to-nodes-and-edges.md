@@ -22,3 +22,24 @@ sigmaInstance.refresh({ skipIndexation: true });
 ```
 
 The `skipIndexation` parameter is optional but highly recommended. The `refresh` indeed triggers the spatial indexing of nodes and edges (depending on your settings), which is a slow operation. Because the position of nodes and edges has not changed, the current spatial index is still relevant.
+
+### Sigma settings
+
+If no color is set on the nodes objects, the `defaultNodeColor` is applied:
+
+ * **defaultNodeColor**
+   * type: *string*
+   * default value: `"#000"`
+
+If no color is set on the edges objects, the `defaultEdgeColor` is applied:
+
+ * **defaultEdgeColor**
+   * type: *string*
+   * default value: `"#000"`
+
+Edges may take the color of their source node or target node using the `edgeColor` setting:
+
+ * **edgeColor**
+   * Indicates how to choose the edges color. Available values: `"source"`, `"target"`, `"default"`
+   * type: *string*
+   * default value: `"source"`
