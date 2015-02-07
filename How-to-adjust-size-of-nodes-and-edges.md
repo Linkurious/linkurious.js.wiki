@@ -1,6 +1,6 @@
 ### Set new size
 
-The size of nodes and edges is a positive *number* stored as a key in node objects, e.g. for a node:
+Size is a positive *number* stored as a key in node objects, e.g. for a node:
 
 ```js
 var n = sigmaInstance.graph.nodes('n1');
@@ -21,7 +21,7 @@ The display won't be refreshed until you call the following method:
 sigmaInstance.refresh({ skipIndexation: true });
 ```
 
-The `skipIndexation` parameter is optional but highly recommended. The `refresh` indeed triggers a spatial indexing of nodes and edges (depending on your settings), which is a slow operation.
+The `skipIndexation` parameter is optional but highly recommended. The `refresh` indeed triggers the spatial indexing of nodes and edges (depending on your settings), which is a slow operation. Because the position of nodes and edges has not changed, the current spatial index is still relevant.
 
 ### Sigma settings
 
@@ -53,7 +53,7 @@ var s = new sigma({
 });
 ```
 
-Notice that if the min and max parameters are equals, then the minimal display size will be 0 and the maximal will be equal to the given value. And if they are both equal to 0, then there is no mapping, and the radius of the nodes will be their size.
+Notice that if `minNodeSize == maxNodeSize` (respectively `minEdgeSize == maxEdgeSize`), then the minimal display size will be 0 and the maximal will be equal to the given value. And if they are both equal to 0, then there is no mapping, and the radius of the nodes will be their size.
 
 ### Mapping size to data property
 
