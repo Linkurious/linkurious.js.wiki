@@ -26,8 +26,8 @@
 * [[User interaction]]
 
 ## FAQ
-* [[How to adjust size of nodes]]
-* [[How to assign colors to nodes]]
+* [[How to adjust size of nodes and edges]]
+* [[How to assign colors to nodes and edges]]
 * [[How to select and drag multiple nodes]]
 
 ## Guidelines
