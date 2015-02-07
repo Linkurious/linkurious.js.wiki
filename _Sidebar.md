@@ -25,6 +25,11 @@
 * [[Tooltips]]
 * [[User interaction]]
 
+## FAQ
+* [[How to adjust size of nodes]]
+* [[How to assign colors to nodes]]
+* [[How to select and drag multiple nodes]]
+
 ## Guidelines
 * [[Performance]]
 * [[Compatibility table]]
