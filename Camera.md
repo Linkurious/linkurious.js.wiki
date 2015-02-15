@@ -14,6 +14,16 @@ Set camera to the coordinates {x:100px, y:100px}:
 sigma.misc.animation.camera(sigmaInstance.camera, { x:100, y:100 });
 ```
 
+### Move to the right
+
+```js
+var cam = sigmaInstance.camera;
+
+sigma.misc.animation.camera(cam, { 
+  x:cam.x + 100, 
+  y:cam.y 
+});
+```
 ### Move to a specified node
 
 ```js
