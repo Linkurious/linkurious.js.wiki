@@ -1,3 +1,9 @@
+The camera object contains the following properties:
+* x: the X position (default: 0)
+* y: the Y position (default: 0)
+* ratio: the zoom ratio (default: 1)
+* angle: the rotation angle (default: 0)
+
 A default camera is provided by Sigma. You may set multiple cameras and bind them to renderers. See the [[Public API]] to learn more.
 
 Two core methods provide basic features to manipulate a specified camera:
