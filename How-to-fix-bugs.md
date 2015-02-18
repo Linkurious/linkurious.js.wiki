@@ -24,7 +24,7 @@ Where to provide a fix depends on where the source code is located. Please follo
 - Run `grunt test && grunt build`, make sure everything goes well.
 - Commit and push changes to the remote branch.
 - Merge the branch into the plugin branch.
-- A admin will merge the branch into the `linkurious-version` branch.
+- An admin will merge the branch into the `linkurious-version` branch.
 - Close the related issue.
 
 Notice that you should **never** fix `linkurious-version` directly.
