@@ -48,6 +48,19 @@ Finally, you may deactivate edge drawing on highly connected graphs or very larg
    * type: *boolean*
    * default value: `true`
 
+### Spatial indexing and the use of `.refresh()`
+
+Everytime the mouse pointer moves, the graphical engine checks whether the pointer is above a visual item to provide real-time feedback to the user by hovering the items. The problem is to find which node(s) or edge(s) visual items the pointer *hits*. A naïve approach is to check every node coordinates and dimensions (assuming the shape is a circle) and every edge coordinates and dimensions (e.g. if the pointer is on the segment or on the bezier curve). The naïve approach doesn't scale of course. The solution is to create and maintain spatial indexes, to index the visual items in 2d regions. The search is thus limited to the closest regions from the pointer position, making search much faster. Many techniques already exist. Sigma implements a [quadtree](http://en.wikipedia.org/wiki/Quadtree) data structure to perform spatial indexing and searching operations.
+
+The rendering engine of Sigma doesn't listen for changes in the graph for performance reasons. You have thus to call the `.refresh()` method of the sigma instance when nodes or edges were added or dropped, or when their coordinates have changed. This method calls the `render` method of each renderer, with the same arguments, but will also check if the renderer has a `process` method, and call it if it exists.
+The `.refresh()` method will also trigger the spatial indexing of the nodes if the sigma setting **enableHovering** is `true`, and will trigger the spatial indexing of the edges if **enableEdgeHovering** is `true` (see settings above).
+
+Spatial indexing is a costly process, and you may need to refresh the display when visual variables such as colors, shapes, and icons have changed. In this case, you may pass the option **skipIndexation** to `true` to the method to avoid updating the spatial indexes as follows:
+
+```js
+sigmaInstance.refresh({skipIndexation: true});
+```
+
 ### WebGL vs Canvas vs SVG
 
 * **Canvas** is supported in all modern browsers. It is a great tradeoff between flexibility and performance. We recommend to display up to 5 000 nodes and 8 000 edges with this technology.
