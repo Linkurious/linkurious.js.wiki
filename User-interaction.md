@@ -29,7 +29,7 @@ Bind any key combinations, and control the camera zoom and position with the [ke
 
 ### Drag nodes
 
-Drag selected nodes using the mouse with the [dragNodes](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.dragNodes) plugin.
+Drag selected nodes using the mouse with the [dragNodes](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.dragNodes) plugin. Combined with a lasso selection like in the following example, it provides an intuitive experience to the users:
 
 ![Drag](https://github.com/Linkurious/linkurious.js/wiki/media/drag-multiple-nodes.gif)
 
