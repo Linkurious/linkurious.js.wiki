@@ -31,7 +31,7 @@ Bind any key combinations, and control the camera zoom and position with the [ke
 
 Drag selected nodes using the mouse with the [dragNodes](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.dragNodes) plugin.
 
-![Drag](drag-multiple-nodes.gif)
+![Drag](https://github.com/Linkurious/linkurious.js/wiki/media/drag-multiple-nodes.gif)
 
 ### Display information and actions on nodes and edges
 
