@@ -27,6 +27,12 @@ Bind any key combinations, and control the camera zoom and position with the [ke
 
 ![Lasso LK](https://github.com/Linkurious/linkurious.js/wiki/media/lasso-lk.gif)
 
+### Drag nodes
+
+Drag selected nodes using the mouse with the [dragNodes](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.dragNodes) plugin.
+
+![Drag](drag-multiple-nodes.gif)
+
 ### Display information and actions on nodes and edges
 
 Use the [[tooltips]] plugin to bind contextual menus to nodes, edges and stage using `click`, `right-click` or `double-click` events.
