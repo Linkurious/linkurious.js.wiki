@@ -15,17 +15,20 @@
 * [[Algorithms]]
 * [[Branding]]
 * [[Camera]]
-* [[Community Detection]]
 * [[Filters]]
 * [[Full-screen]]
 * [[Glyphs]]
 * [[Halo]]
 * [[Layouts]]
 * [[Locate]]
-* [[Shortest path]]
 * [[Styling]]
 * [[Tooltips]]
 * [[User interaction]]
+
+## Statistics
+* [[Community Detection]]
+* [[HITS]]
+* [[Shortest path]]
 
 ## FAQ
 * [[How to adjust size of nodes and edges]]
