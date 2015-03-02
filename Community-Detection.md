@@ -10,5 +10,5 @@ The Louvain community detection algorithm, one of the popular algorithms, is pre
 
 [2] V.D. Blondel, J.-L. Guillaume, R. Lambiotte, E. Lefebvre. "Fast unfolding of communities in large networks." J. Stat. Mech., 2008: 1008.
 
-![Before](https://github.com/Linkurious/linkurious.js/wiki/media/louvain-before-400.png)
-![After](https://github.com/Linkurious/linkurious.js/wiki/media/louvain-after-400.png)
+<img src="https://github.com/Linkurious/linkurious.js/wiki/media/louvain-before-400.png" alt="Before" width="300">
+<img src="https://github.com/Linkurious/linkurious.js/wiki/media/louvain-after-400.png" alt="After" width="300">
