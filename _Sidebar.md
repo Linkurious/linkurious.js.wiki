@@ -12,7 +12,6 @@
 * [[Image export]]
 
 ## Features
-* [[Algorithms]]
 * [[Branding]]
 * [[Camera]]
 * [[Filters]]
