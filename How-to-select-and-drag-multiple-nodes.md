@@ -33,9 +33,6 @@ var lasso = new sigma.plugins.lasso(sigmaInstance, sigmaInstance.renderers[0], {
   'cursor': 'crosshair'
 });
 
-// Enable the lasso tool right now (may be triggered anywhere in the code):
-lasso.activate();
-
 // Listen for selectedNodes event from the lasso instance:
 lasso.bind('selectedNodes', function (event) {
 
@@ -58,6 +55,9 @@ lasso.bind('selectedNodes', function (event) {
     sigmaInstance.refresh({ skipIdexation: true });
   }, 0);
 });
+
+// Enable the lasso tool right now (may be triggered anywhere in the code):
+lasso.activate();
 ```
 
 ### Complete example
