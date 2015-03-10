@@ -59,6 +59,10 @@ lasso.bind('selectedNodes', function (event) {
 
 ### Complete example
 
+This example demonstrate a combinaison of multiple plugins to enhance user selection.
+
+[See the example here.](https://github.com/Linkurious/linkurious.js/blob/linkurious-version/examples/select-and-drag-nodes.html)
+
 ### Limitations
 
 The dragNodes and lasso plugins require to be initialized on a Canvas renderer.
