@@ -12,9 +12,9 @@ var sigmaInstance = new sigma({
   },
   settings: {
     borderSize: 2,
-    outerBorderSize: 3,
+    outerBorderSize: 3, // stroke size of active nodes
     defaultNodeBorderColor: '#fff',
-    defaultNodeOuterBorderColor: 'rgb(236, 81, 72)'
+    defaultNodeOuterBorderColor: 'rgb(236, 81, 72)' // stroke color of active nodes
   }
 });
 
