@@ -43,16 +43,17 @@ lasso.bind('selectedNodes', function (event) {
   // nodes within the lasso area:
   var nodes = event.data;
 
+  // set all nodes as "inactive" if no node is selected:
   if (!nodes.length) activeState.dropNodes();
 
-  // set the selected nodes as "active":
+  // add the selected nodes to the "active" nodes:
   activeState.addNodes(nodes.map(function(n) { return n.id; }));
 
   setTimeout(function() {
     // disable the lasso tool after a selection:
     lasso.deactivate();
     // refresh the display to see the active nodes:
-    s.refresh({ skipIdexation: true });
+    sigmaInstance.refresh({ skipIdexation: true });
   }, 0);
 });
 ```
