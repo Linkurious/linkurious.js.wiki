@@ -5,20 +5,16 @@
 ```js
 // Initialize sigma:
 var sigmaInstance = new sigma({
-  graph: g,
+  graph: g, // contains an array of nodes and an array of edges
   renderer: {
     container: document.getElementById('graph-container'),
     type: 'canvas' // required
   },
   settings: {
-    enableEdgeHovering: false,
     borderSize: 2,
     outerBorderSize: 3,
     defaultNodeBorderColor: '#fff',
-    defaultNodeOuterBorderColor: 'rgb(236, 81, 72)',
-    edgeHoverHighlightNodes: 'circle',
-    nodeHaloColor: 'rgba(236, 81, 72, 0.2)',
-    nodeHaloSize: 50,
+    defaultNodeOuterBorderColor: 'rgb(236, 81, 72)'
   }
 });
 
