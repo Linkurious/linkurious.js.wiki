@@ -38,6 +38,8 @@ lasso.activate();
 
 // Listen for selectedNodes event from the lasso instance:
 lasso.bind('selectedNodes', function (event) {
+
+  // set all edges as "inactive" to avoid mixing active nodes and edges:
   activeState.dropEdges();
 
   // nodes within the lasso area:
