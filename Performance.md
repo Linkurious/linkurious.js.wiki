@@ -89,11 +89,10 @@ Node images and icons makes rendering slower. Use node shapes instead if possibl
 
 Text rendering is a costly operation. Node text is rendered if the setting `drawLabels` is `true`. Edge text is rendered if the setting `drawEdgeLabels` is `true`. Set them to false while running a layout algorithm or an animation to lower the rendering time.
 
-Examples for the ForceAtlas2 layout:
+Examples for the ForceAtlas2 layout in automatic mode, which computes the nodes' positions on background then animates the changes:
 
 ```js
-// Automatic usage, run on background then interpolate the nodes' positions:
-sigma.layouts.configForceAtlas2(_sigmaInstance, {
+sigma.layouts.configForceAtlas2(sigmaInstance, {
     autoStop: true,
     background: true,
     easing: 'cubicInOut'
@@ -109,7 +108,6 @@ sigma.layouts.configForceAtlas2(_sigmaInstance, {
 });
 sigma.layouts.startForceAtlas2();
 ```
-
 
 Example for animation:
 
