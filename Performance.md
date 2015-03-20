@@ -77,6 +77,42 @@ See the [[Compatibility table]] of renderers and plugins.
 
 ### Canvas optimizations
 
+#### Minimize the canvas size
+
+Size matters for performance: the bigger the higher number of pixels to render. Try to reduce the with and height of the sigma container as small as possible.
+
+#### Deactivate label rendering on layout and on animation
+
+Text rendering is a costly operation. Node text is rendered if the setting `drawLabels` is `true`. Edge text is rendered if the setting `drawEdgeLabels` is `true`. Set them to false while running a layout algorithm or an animation to lower the rendering time.
+
+Example for the ForceAtlas2 layout:
+
+```js
+
+```
+
+
+Example for animation:
+
+```js
+sigmaInstance.settings('drawLabels', false);
+sigmaInstance.settings('drawEdgeLabels', false);
+
+sigma.plugins.animate(
+  sigmaInstance,
+  {
+    x: 'target_x',
+    y: 'target_y'
+  },
+  {
+    onComplete: function() {
+      sigmaInstance.settings('drawLabels', true);
+      sigmaInstance.settings('drawEdgeLabels', true);
+      sigmaInstance.refresh({ skipIndexation:true }); // draw labels
+    }
+  }
+);
+```
 
 #### Edge Renderers
 
