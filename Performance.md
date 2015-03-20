@@ -79,16 +79,31 @@ See the [[Compatibility table]] of renderers and plugins.
 
 #### Minimize the canvas size
 
-Size matters for performance: the bigger the higher number of pixels to render. Try to reduce the with and height of the sigma container as small as possible.
+Size matters for performance: the bigger the higher number of pixels to render. Try to reduce the width and height of the sigma container as small as possible.
 
 #### Deactivate label rendering on layout and on animation
 
 Text rendering is a costly operation. Node text is rendered if the setting `drawLabels` is `true`. Edge text is rendered if the setting `drawEdgeLabels` is `true`. Set them to false while running a layout algorithm or an animation to lower the rendering time.
 
-Example for the ForceAtlas2 layout:
+Examples for the ForceAtlas2 layout:
 
 ```js
-
+// Automatic usage, run on background then interpolate the nodes' positions:
+sigma.layouts.configForceAtlas2(_sigmaInstance, {
+    autoStop: true,
+    background: true,
+    easing: 'cubicInOut'
+  })
+  .bind('interpolate', function(){
+    sigmaInstance.settings('drawLabels', false);
+    sigmaInstance.settings('drawEdgeLabels', false);
+  })
+  .bind('stop', function(){
+    sigmaInstance.settings('drawLabels', true);
+    sigmaInstance.settings('drawEdgeLabels', true);
+    sigmaInstance.refresh({ skipIndexation:true });
+});
+sigma.layouts.startForceAtlas2();
 ```
 
 
