@@ -1,6 +1,6 @@
 ### Browser performance
 
-We have observed in general that linkurious.js runs faster on Chrome 23+, Chromium 23+ and Internet Explorer 10+.
+We have observed in general that linkurious.js runs faster on Chrome/Chromium 23+ and Internet Explorer 10+.
 
 ### Settings
 
@@ -71,17 +71,21 @@ See the [[Compatibility table]] of renderers and plugins.
 
 ### WebGL optimizations
 
-#### Edge Renderers
+##### Edge Renderers
 
 - `tapered`: fastest rendering because it is a single triangle instead of two triangles for the `line` renderer.
 
 ### Canvas optimizations
 
-#### Minimize the canvas size
+##### Minimize the canvas size
 
 Size matters for performance: the bigger the higher number of pixels to render. Try to reduce the width and height of the sigma container as small as possible.
 
-#### Deactivate label rendering on layout and on animation
+##### Do not render node images and icons
+
+Node images and icons makes rendering slower. Use node shapes instead if possible, see [[Styling]].
+
+##### Deactivate label rendering on layout and on animation
 
 Text rendering is a costly operation. Node text is rendered if the setting `drawLabels` is `true`. Edge text is rendered if the setting `drawEdgeLabels` is `true`. Set them to false while running a layout algorithm or an animation to lower the rendering time.
 
@@ -129,7 +133,7 @@ sigma.plugins.animate(
 );
 ```
 
-#### Edge Renderers
+##### Edge Renderers
 
 - `line`: fastest rendering.
 - `dashed` and `dotted` lines: slow rendering.
