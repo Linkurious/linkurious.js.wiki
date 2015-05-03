@@ -28,6 +28,13 @@ When hovering nodes, a white text background appears by default. You may set ano
 
 Node stroke is displayed on hover only. You may use an external stroke using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/linkurious.js/wiki/media/node-external-stroke.png)
 
+#### Levels
+
+Node levels simulate layers of nodes using shadows to create depth. Shadows with different offset and blur are used to simulate depth. Inspired by [Google Material Design](https://www.google.com/design/spec/what-is-material/environment.html#environment-3d-world), 5 levels are available:
+
+![nodelevels](https://github.com/Linkurious/linkurious.js/wiki/media/node-levels.png)
+
+Node levels can be assigned on each node. They may be used to reinforce a highligh effect on hover or selected nodes.
 #### Shapes
 
 Set the `type` key of nodes to assign shapes. Sigma provides the `circle` shapes. More shapes are provided by the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin.
