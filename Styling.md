@@ -24,6 +24,10 @@ When hovering nodes, a white text background appears by default. You may set ano
 
 ### Nodes
 
+#### Size
+
+Set the `size` key of nodes to define a base value. The final node size is proportional to the max and min of the `size` values. If the Sigma setting `autoRescale` is `true` or is an array containing `'nodeSize'`, the node size is then linearly interpolated on screen on the range `[minNodeSize, maxNodeSize]` defined in Sigma settings. Finally, a power ratio relative to the zooming level is applied, as defined by the Sigma setting `nodesPowRatio` (no effect if `nodesPowRatio = 1`).
+
 #### Stroke
 
 Node stroke is displayed on hover only. You may use an external stroke using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/linkurious.js/wiki/media/node-external-stroke.png)
@@ -88,6 +92,10 @@ The plugin [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurio
 Adjust the **level of details** according to the size of nodes to display images when zooming in.
 
 ### Edges
+
+#### Size
+
+Set the `size` key of edges to define a base value. The final edge size is proportional to the max and min of the `size` values. If the Sigma setting `autoRescale` is `true` or is an array containing `'edgeSize'`, the edge size is then linearly interpolated on screen on the range `[minEdgeSize, maxEdgeSize]` defined in Sigma settings. Finally, a power ratio relative to the zooming level is applied, as defined by the Sigma setting `edgesPowRatio` (no effect if `edgesPowRatio = 1`).
 
 #### Shapes
 
