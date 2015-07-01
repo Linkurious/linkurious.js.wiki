@@ -70,6 +70,20 @@ Spatial indexing is a costly process, and you may need to refresh the display wh
 sigmaInstance.refresh({skipIndexation: true});
 ```
 
+You may tune quad tree settings to increase indexing speed:
+
+ * **nodeQuadtreeMaxLevel**
+   * Max height of the node quad tree.
+   * type: *number*
+   * default value: `4`
+
+ * **edgeQuadtreeMaxLevel**
+   * Max height of the edge quad tree.
+   * type: *number*
+   * default value: `4`
+
+Decrease `nodeQuadtreeMaxLevel` and `edgeQuadtreeMaxLevel` for small graphs (e.g. < 1000 nodes and 1000 edges), or increase them (up to 8) for large graphs.
+
 ### WebGL vs Canvas vs SVG
 
 * **Canvas** is supported in all modern browsers. It is a great tradeoff between flexibility and performance. We recommend to display up to 5 000 nodes and 8 000 edges with this technology.
