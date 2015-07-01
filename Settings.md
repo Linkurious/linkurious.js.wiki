@@ -402,6 +402,18 @@ The following settings determine the size of the smallest and the biggest node /
    * type: *boolean*
    * default value: `false`
 
+### Spatial indexing settings
+
+ * **nodeQuadtreeMaxLevel**
+   * Max height of the node quad tree.
+   * type: *number*
+   * default value: `4`
+
+ * **edgeQuadtreeMaxLevel**
+   * Max height of the edge quad tree.
+   * type: *number*
+   * default value: `4`
+
 ### Camera settings
 
 The power degrees applied to the nodes / edges size relatively to the zooming level. Basically:
