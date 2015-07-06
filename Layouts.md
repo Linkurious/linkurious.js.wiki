@@ -27,3 +27,9 @@ See the [example code](https://github.com/Linkurious/linkurious.js/blob/linkurio
 This layout is a classic, since 1991! It is efficient for small graphs of less than 500 nodes.
 
 [Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.layout.fruchtermanReingold)
+
+## Dagre (hierarchical graphs)
+
+The [dagre layout](https://github.com/cpettitt/dagre) organises the graph using a DAG (directed acyclic graph) system, written by [Chris Pettitt](https://www.linkedin.com/in/chrismpettitt). It is especially suitable for DAGs and trees. For more information, please refer to its [Dagre's documentation](https://github.com/cpettitt/dagre/wiki).
+
+[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.layout.dagre)
