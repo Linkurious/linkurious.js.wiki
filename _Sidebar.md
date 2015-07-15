@@ -40,6 +40,7 @@
 * [[How to fix bugs]]
 * [[How to develop plugins]]
 * [[How to load with require.js]]
+* [[How to integrate with Angular.js?]]
 
 ## Others
 * [[Differences with Sigma official]]
