@@ -143,7 +143,7 @@ function SigmaLinkService() {
    * Function to be executed at runtime after sigma has been instantiated. 
    * It allows to set bindings between the different plugin instances
    *
-   * @param {Function} link - link function. Is executed with 4 parameters: sigma,
+   * @param {Function} link - link function. Is executed with 4 parameters:sigma,
    * sigmaPlugins,the sigma DOM container and some options. The sigma object is 
    * an instance of sigma. The sigmaPlugins object is an object containing all 
    * the plugins instances that have been initialized with their names as keys.
@@ -227,7 +227,9 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
       // The callback function is where all the bindings and links will happen.
       // The way the plugin should behave is dependent on the app. This logic
       // should be too.
-      SigmaLink.execute(sigmaInstance, plugins, element[0], SigmaLink.executeOptions);
+      SigmaLink.execute(
+        sigmaInstance, plugins, element[0], SigmaLink.executeOptions
+      );
     }
   }
 }
@@ -269,7 +271,10 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
       //
       // if a plugin doesn't require any settings, just set its name to true.
       // ex: pluginSettings.activateState = true
-      if((!pluginsSettings || _.keys(pluginsSettings).length == 0) && sigma.plugins){
+      if(
+        (!pluginsSettings || _.keys(pluginsSettings).length == 0) &&
+        sigma.plugins
+      ) {
 
         plugins.activeState = sigma.plugins.activeState(sigmaInstance);
 
@@ -294,11 +299,15 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
           plugins.activeState = sigma.plugins.activeState(sigmaInstance);
         }
         if (pluginsSettings.locate) {
-          plugins.locate = sigma.plugins.locate(sigmaInstance, pluginsSettings.locate);
+          plugins.locate = sigma.plugins.locate(
+            sigmaInstance, pluginsSettings.locate
+          );
         }
         if (pluginsSettings.select && plugins.activeState) {
           if ((plugins.keyboard && sigma.helpers.graph) || !plugins.keyboard){
-            plugins.select = sigma.plugins.select(sigmaInstance, plugins.activeState);
+            plugins.select = sigma.plugins.select(
+              sigmaInstance, plugins.activeState
+            );
           } else {
             throw Error('Sigma select plugin dependency error');
           }
