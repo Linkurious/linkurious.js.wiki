@@ -398,9 +398,9 @@ angular
         // do something
       });
       sigmaPlugins.select.bindDragNodes(sigmaPlugins.dragNodes);
-    });
 
-    SigmaLink.clearLinkOptions();
+      SigmaLink.clearLinkOptions();
+    });
   });
 ```
 
