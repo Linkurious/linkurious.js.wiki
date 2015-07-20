@@ -177,7 +177,162 @@ angular
   .service('SigmaLink', SigmaLinkService);
 ```
 
+### 3. Write the HTML markup
+
+This is the DOM node that will contain the Sigma graph visualization.
+
+```html
+<sigma-directive></sigma-directive>
+```
+
+The directive takes two *optional* attributes:
+
+* **settings:** Overrides the default Sigma settings provided by the `DefaultSigmaConfig` service.
+* **plugins-settings** Overrides the default Sigma plugins settings provided by the `DefaultSigmaConfig` service. If this is used, only the plugins with specified settings will be instantiated. If a plugin doesn't need settings but still needs to be instantiated, set the setting value to `true`.
+
 **Example:**
+
+```html
+<sigma-directive
+	settings="{key1: value1}"
+	plugins-settings="{pluginName1: settings, pluginName2: true}">
+</sigma-directive>
+```
+
+### 4. Write the directive
+
+**Minimal directive without plugin:**
+```js
+'use strict';
+
+function sigmaDirective(DefaultSigmaConfig, SigmaLink){
+  return {
+    restrict: 'E',
+    scope: {
+      settings: '=',
+      pluginsSettings: '@'
+    },
+    link: function(scope, element){
+
+      var sigmaSettings = (scope.settings) ? 
+        scope.settings : DefaultSigmaConfig.getSigmaConfig();
+
+      sigmaSettings.renderer.container = element[0];
+
+      var pluginsSettings = scope.pluginsSettings;
+      // Variable declaration for plugins dependencies
+      var plugins = {};
+      var sigmaInstance = new sigma(sigmaSettings);
+
+      // The callback function is where all the bindings and links will happen.
+      // The way the plugin should behave is dependent on the app. This logic
+      // should be too.
+      SigmaLink.execute(sigmaInstance, plugins, element[0], SigmaLink.executeOptions);
+    }
+  }
+}
+
+angular
+  .module('sigma')
+  .directive('sigmaDirective', sigmaDirective);
+```
+
+
+**More complete example of directive:**
+```js
+'use strict';
+
+function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
+  return {
+    restrict: 'E',
+    scope: {
+      settings: '=',
+      pluginsSettings: '@'
+    },
+    link: function(scope, element){
+
+      var sigmaSettings = (scope.settings) ? 
+        scope.settings : DefaultSigmaConfig.getSigmaConfig();
+
+      sigmaSettings.renderer.container = element[0];
+
+      var pluginsSettings = scope.pluginsSettings;
+      // Variable declaration for plugins dependencies
+      var plugins = {};
+      var sigmaInstance = new sigma(sigmaSettings);
+
+      // By default, we enable all plugins provided by the SDK, unless
+      // some plugins settings are specified as attributes.
+      //
+      // If some plugins settings are specified, only the plugins set
+      // will be activated with the settings provided
+      //
+      // if a plugin doesn't require any settings, just set its name to true.
+      // ex: pluginSettings.activateState = true
+      if((!pluginsSettings || _.keys(pluginsSettings).length == 0) && sigma.plugins){
+
+        plugins.activeState = sigma.plugins.activeState(sigmaInstance);
+
+        plugins.locate = sigma.plugins.locate(sigmaInstance,
+          DefaultSigmaConfig.getPluginConfig('locate'));
+
+        plugins.select = sigma.plugins.select(sigmaInstance, plugins.activeState);
+        plugins.filter = sigma.plugins.filter(sigmaInstance);
+        plugins.dragNodes = sigma.plugins.dragNodes(
+          sigmaInstance, sigmaInstance.renderers[0], plugins.activeState
+        );
+
+        plugins.tooltips = sigma.plugins.tooltips(
+          sigmaInstance,
+          sigmaInstance.renderers[0], 
+          DefaultSigmaConfig.getPluginConfig('tooltips')
+        );
+
+      } else {
+
+        if (pluginsSettings.activeState){
+          plugins.activeState = sigma.plugins.activeState(sigmaInstance);
+        }
+        if (pluginsSettings.locate){
+          plugins.locate = sigma.plugins.locate(sigmaInstance, pluginsSettings.locate);
+        }
+        if (pluginsSettings.select && plugins.activeState){
+          if ((plugins.keyboard && sigma.helpers.graph) || !plugins.keyboard){
+            plugins.select = sigma.plugins.select(sigmaInstance, plugins.activeState);
+          } else {
+            throw Error('Sigma select plugin dependency error');
+          }
+        }
+        if (pluginsSettings.filter){
+          plugins.filter = sigma.plugins.filter(sigmaInstance);
+        }
+        if (pluginsSettings.dragNodes){
+          plugins.dragNodes = sigma.plugins.dragNodes(
+            sigmaInstance, sigmaInstance.renderers[0]
+          );
+        }
+        if (pluginsSettings.tooltips) {
+          plugins.tooltips = sigma.plugins.tooltips(
+            sigmaInstance, pluginsSettings.tooltips
+          );
+        }
+      }
+
+      // The callback function is where all the bindings and links will happen.
+      // The way the plugin should behave is dependent on the app. This logic
+      // should be too.
+      SigmaLink.execute(sigmaInstance, plugins, element[0], SigmaLink.executeOptions);
+    }
+  }
+}
+
+angular
+  .module('sigma')
+  .directive('sigmaDirective', sigmaDirective);
+```
+
+# Integration Services
+
 
 ```js
 angular
@@ -228,144 +383,3 @@ angular
     });
   });
 ```
-
-### 3. Write the HTML markup
-
-This is the DOM node that will contain the Sigma graph visualization.
-
-```html
-<sigma-directive></sigma-directive>
-```
-
-The directive takes two *optional* attributes:
-
-* **settings:** Overrides the default Sigma settings provided by the `DefaultSigmaConfig` service.
-* **plugins-settings** Overrides the default Sigma plugins settings provided by the `DefaultSigmaConfig` service. If this is used, only the plugins with specified settings will be instantiated. If a plugin doesn't need settings but still needs to be instantiated, set the setting value to `true`.
-
-**Example:**
-
-```html
-<sigma-directive
-	settings="{key1: value1}"
-	plugins-settings="{pluginName1: settings, pluginName2: true}">
-</sigma-directive>
-```
-
-### 4. Write the directive
-
-**Minimal directive without plugin:**
-```js
-'use strict';
-
-function sigmaDirective(DefaultSigmaConfig, SigmaLink){
-  return {
-    restrict: 'E',
-    scope: {
-      settings: '=',
-      pluginsSettings: '@'
-    },
-    link: function(scope, element){
-
-      var sigmaSettings = (scope.settings) ? scope.settings : DefaultSigmaConfig.getSigmaConfig();
-      sigmaSettings.renderer.container = element[0];
-
-      var pluginsSettings = scope.pluginsSettings;
-      // Variable declaration for plugins dependencies
-      var plugins = {};
-      var sigmaInstance = new sigma(sigmaSettings);
-
-      // The callback function is where all the bindings and links will happen. As, the way the
-      // plugin should behave is dependant on the app. this logic should be too.
-      SigmaLink.execute(sigmaInstance, plugins, element[0], SigmaLink.executeOptions);
-    }
-  }
-}
-
-angular
-  .module('sigma')
-  .directive('sigmaDirective', sigmaDirective);
-```
-
-
-**More complete example of directive:**
-```js
-'use strict';
-
-function sigmaDirective(DefaultSigmaConfig, SigmaLink){
-  return {
-    restrict: 'E',
-    scope: {
-      settings: '=',
-      pluginsSettings: '@'
-    },
-    link: function(scope, element){
-
-      var sigmaSettings = (scope.settings) ? scope.settings : DefaultSigmaConfig.getSigmaConfig();
-      sigmaSettings.renderer.container = element[0];
-
-      var pluginsSettings = scope.pluginsSettings;
-      // Variable declaration for plugins dependencies
-      var plugins = {};
-      var sigmaInstance = new sigma(sigmaSettings);
-
-      // By default, we enable all plugins provided by the SDK, unless some plugins settings are
-      // specified as attributes.
-      //
-      // If some plugins settings are specified, only the plugins set
-      // will be activated with the settings provided
-      //
-      // if a plugin doesn't require any settings, just set its name to true.
-      // ex: pluginSettings.activateState = true
-      if((!pluginsSettings || _.keys(pluginsSettings).length == 0) && sigma.plugins){
-
-        plugins.activeState = sigma.plugins.activeState(sigmaInstance);
-
-        plugins.locate = sigma.plugins.locate(sigmaInstance,
-          DefaultSigmaConfig.getPluginConfig('locate'));
-
-        plugins.select = sigma.plugins.select(sigmaInstance, plugins.activeState);
-        plugins.filter = sigma.plugins.filter(sigmaInstance);
-        plugins.dragNodes = sigma.plugins.dragNodes(sigmaInstance, sigmaInstance.renderers[0], plugins.activeState);
-
-        plugins.tooltips = sigma.plugins.tooltips(sigmaInstance,
-          sigmaInstance.renderers[0], DefaultSigmaConfig.getPluginConfig('tooltips'))
-
-      } else {
-
-        if (pluginsSettings.activeState){
-          plugins.activeState = sigma.plugins.activeState(sigmaInstance);
-        }
-        if (pluginsSettings.locate){
-          plugins.locate = sigma.plugins.locate(sigmaInstance, pluginsSettings.locate);
-        }
-        if (pluginsSettings.select && plugins.activeState){
-          if ((plugins.keyboard && sigma.helpers.graph) || !plugins.keyboard){
-            plugins.select = sigma.plugins.select(sigmaInstance, plugins.activeState);
-          } else {
-            throw Error('Sigma select plugin dependency error, check sigma.plugins.select README');
-          }
-        }
-        if (pluginsSettings.filter){
-          plugins.filter = sigma.plugins.filter(sigmaInstance);
-        }
-        if (pluginsSettings.dragNodes){
-          plugins.dragNodes = sigma.plugins.dragNodes(sigmaInstance, sigmaInstance.renderers[0]);
-        }
-        if (pluginsSettings.tooltips) {
-          plugins.tooltips = sigma.plugins.tooltips(sigmaInstance, pluginsSettings.tooltips);
-        }
-      }
-
-      // The callback function is where all the bindings and links will happen. As, the way the
-      // plugin should behave is dependant on the app. this logic should be too.
-      SigmaLink.execute(sigmaInstance, plugins, element[0], SigmaLink.executeOptions);
-    }
-  }
-}
-
-angular
-  .module('sigma')
-  .directive('sigmaDirective', sigmaDirective);
-```
-
-# Integration Services
