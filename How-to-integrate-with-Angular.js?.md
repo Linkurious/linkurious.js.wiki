@@ -78,8 +78,8 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
   /**
    * Sets the default configuration for the specified plugin
    *
-   * @throw {Error} Will throw an exception if the specified plugin is not handled
-   *                by this module
+   * @throw {Error} Will throw an exception if the specified plugin is not 
+   *                handled by this module
    * @param {String} pluginIdentifier - plugin name
    * @param {Object} pluginsConf - configuration
    */
@@ -103,8 +103,8 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
   /**
    * Gets the default configuration for the specified plugin
    *
-   * @throw {Error} Will throw an exception if the specified plugin is not handled
-   *                by this module
+   * @throw {Error} Will throw an exception if the specified plugin is not 
+   *                handled by this module
    * @param {String} pluginIdentifier - plugin name
    * @returns {Object} - plugin settings
    */
@@ -186,11 +186,11 @@ function SigmaLinkService(){
    * Function to be executed at runtime after sigma has been instantiated. 
    * It allows to set bindings between the different plugin instances
    *
-   * @param {Function} link - link function. Is executed with 4 parameters: sigma, 
-   * sigmaPlugins,the sigma DOM container and some options. The sigma object is an 
-   * instance of sigma. The sigmaPlugins object is an object containing all the 
-   * plugins instances that have been initialized with their names as keys. The last
-   * argument of the link function will be the executeOption object.
+   * @param {Function} link - link function. Is executed with 4 parameters: sigma,
+   * sigmaPlugins,the sigma DOM container and some options. The sigma object is 
+   * an instance of sigma. The sigmaPlugins object is an object containing all 
+   * the plugins instances that have been initialized with their names as keys.
+   * The last argument of the link function will be the executeOption object.
    */
   this.setLink = function(link){
      self.execute = link;
@@ -266,4 +266,3 @@ The directive takes two *optional* attributes:
 </sigma-directive>
 ```
 # Integration Services
-
