@@ -34,6 +34,8 @@ We use a constant to declare the Sigma plugins integrated in the application.
 
 **Example:**
 ```js
+'use strict';
+
 angular
   .module('sigma', [])
 
@@ -170,7 +172,7 @@ angular
 
 The Link function will be executed right after the Sigma instantiation during the Link phase of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in a *run block*.
 
-#### Link Service
+#### SigmaLinkService
 
 ```js
 'use strict';
