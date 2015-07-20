@@ -473,7 +473,7 @@ angular
   .service('SigmaLifeCycleService', SigmaLifeCycleService);
 ```
 
-### myVizCleanupService
+### MyVizCleanupService
 
 This service is used to clean the instance variables of services on state leave.
 
