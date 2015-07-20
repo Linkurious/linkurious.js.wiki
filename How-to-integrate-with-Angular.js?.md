@@ -29,6 +29,25 @@ Angular is a framework that handles the complete application lifecycle, modifica
 :warning: This directive is suited for graph visualization, if you need more in depth interaction with the graph like adding and removing nodes, you should write your own business service (see below).
 
 ## Usage
+### 0. Declare the module
+We use a constant to declare the Sigma plugins integrated in the application.
+
+**Example:**
+```js
+angular
+  .module('sigma', [])
+
+  // Here we define all the sigma plugins that have been integrated into the Angular Wrapper.
+  .constant('CONFIGURED_PLUGINS', {
+    activeState: true,
+    locate: true,
+    select: true,
+    filter: true,
+    dragNodes: true,
+    tooltips: true
+  });
+```
+
 ### 1. Set default settings
 Configure the options that will be used to instantiate Sigma and its plugins.
 To do so, you have to use the `DefaultSigmaConfig` service with the `setSigma` and `setPlugin` methods.
@@ -39,14 +58,24 @@ The Objects you will set will be directly passed to the corresponding constructo
 
 #### DefaultSigmaConfig
 
-**API**
 ```js
+'use strict';
+
+function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
+
+  var _sigmaConfig = {
+    renderer: {}
+  };
+  var _pluginsConfig = {};
+
   /**
    * Sets the default configuration for sigma instances throughout the project.
    *
    * @param {Object} sigmaConf - sigma settings
    */
-   DefaultSigmaConfig.setSigma = function(sigmaConf)
+  this.setSigma = function(sigmaConf){
+    _sigmaConfig = sigmaConf;
+  };
 
   /**
    * Sets the default configuration for the specified plugin
@@ -55,14 +84,22 @@ The Objects you will set will be directly passed to the corresponding constructo
    * @param {String} pluginIdentifier - plugin name
    * @param {Object} pluginsConf - configuration
    */
-  DefaultSigmaConfig.setPlugin = function(pluginIdentifier, pluginsConf)
+  this.setPlugin = function(pluginIdentifier, pluginsConf){
+    if (CONFIGURED_PLUGINS[pluginIdentifier]){
+      _pluginsConfig[pluginIdentifier] = pluginsConf;
+    } else {
+     throw Error('Unknown plugin '+ pluginIdentifier);
+    }
+  };
 
   /**
    * Gets the default configuration for sigma
    *
    * @returns {Object} - sigma settings
    */
-  DefaultSigmaConfig.getSigmaConfig = function()
+  this.getSigmaConfig = function(){
+    return _sigmaConfig;
+  };
 
   /**
    * Gets the default configuration for the specified plugin
@@ -71,7 +108,18 @@ The Objects you will set will be directly passed to the corresponding constructo
    * @param {String} pluginIdentifier - plugin name
    * @returns {Object} - plugin settings
    */
-  DefaultSigmaConfig.getPluginConfig = function(pluginIdentifier)
+  this.getPluginConfig = function(pluginIdentifier){
+    if (CONFIGURED_PLUGINS[pluginIdentifier]){
+      return _pluginsConfig[pluginIdentifier];
+    } else {
+      throw Error('Unknown plugin '+ pluginIdentifier);
+    }
+  };
+}
+
+angular
+  .module('sigma')
+  .service('DefaultSigmaConfig',DefaultSigmaConfigService);
 ```
 
 **Example:**
@@ -122,11 +170,18 @@ angular
 
 The Link function will be executed right after the Sigma instantiation during the Link phase of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in a *run block*.
 
-#### SigmaLinkService
-
-**API:**
+#### Link Service
 
 ```js
+'use strict';
+
+function SigmaLinkService(){
+
+  var self = this;
+
+  self.execute = function(){};
+  self.executeOptions = {};
+
   /**
    * Function to be executed at runtime after sigma has been instantiated. It allows to set
    * bindings between the different plugin instances
@@ -137,19 +192,37 @@ The Link function will be executed right after the Sigma instantiation during th
    * initialized with their names as keys. The last argument of the link function will be the
    * executeOption object.
    */
-  this.setLink = function(link)
+  this.setLink = function(link){
+     self.execute = link;
+  };
 
   /**
-   * This method allows to store options reference in the service. This option object will be passed to the link function as last argument.
+   * This method allows to store options reference in the service. This option object will be passed
+   * to the link function as last argument.
    *
    * @param {Object} linkOptions - Object passed as last argument of the link function
    */
-  this.setLinkOptions = function(linkOptions)
+  this.setLinkOptions = function(linkOptions){
+    self.executeOptions = linkOptions;
+  };
+
+  /**
+   * Cleans up Link options.
+   */
+  this.clearLinkOptions = function(){
+    self.executeOptions = {}
+  };
+}
+
+angular
+  .module('sigma')
+  .service('SigmaLink', SigmaLinkService);
 ```
+
 **Example:**
 ```js
 angular
-  .module('workspace', [])
+  .module('myModule', [])
   .run(function(DefaultSigmaConfig){
     SigmaLink.setLink(function(sigmaInstance, sigmaPlugins, sigmaDOMElement, options){
       // KEYBOARD
