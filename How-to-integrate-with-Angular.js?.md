@@ -36,11 +36,7 @@ We use a constant to declare the Sigma plugins integrated in the application.
 ```js
 'use strict';
 
-angular
-  .module('sigma', [])
-
-  // Here we define all the sigma plugins that have been integrated into the Angular Wrapper.
-  .constant('CONFIGURED_PLUGINS', {
+angular.module('sigma', []).constant('CONFIGURED_PLUGINS', {
     activeState: true,
     locate: true,
     select: true,
@@ -82,7 +78,8 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
   /**
    * Sets the default configuration for the specified plugin
    *
-   * @throw {Error} Will throw an exception if the specified plugin is not handled by this module
+   * @throw {Error} Will throw an exception if the specified plugin is not handled
+   *                by this module
    * @param {String} pluginIdentifier - plugin name
    * @param {Object} pluginsConf - configuration
    */
@@ -106,7 +103,8 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
   /**
    * Gets the default configuration for the specified plugin
    *
-   * @throw {Error} Will throw an exception if the specified plugin is not handled by this module
+   * @throw {Error} Will throw an exception if the specified plugin is not handled
+   *                by this module
    * @param {String} pluginIdentifier - plugin name
    * @returns {Object} - plugin settings
    */
@@ -185,24 +183,25 @@ function SigmaLinkService(){
   self.executeOptions = {};
 
   /**
-   * Function to be executed at runtime after sigma has been instantiated. It allows to set
-   * bindings between the different plugin instances
+   * Function to be executed at runtime after sigma has been instantiated. 
+   * It allows to set bindings between the different plugin instances
    *
-   * @param {Function} link - link function. Is executed with 4 parameters: sigma, sigmaPlugins,
-   * the sigma DOM container and some options. The sigma object is an instance of sigma. The
-   * sigmaPlugins object is an object containing all the plugins instances that have been
-   * initialized with their names as keys. The last argument of the link function will be the
-   * executeOption object.
+   * @param {Function} link - link function. Is executed with 4 parameters: sigma, 
+   * sigmaPlugins,the sigma DOM container and some options. The sigma object is an 
+   * instance of sigma. The sigmaPlugins object is an object containing all the 
+   * plugins instances that have been initialized with their names as keys. The last
+   * argument of the link function will be the executeOption object.
    */
   this.setLink = function(link){
      self.execute = link;
   };
 
   /**
-   * This method allows to store options reference in the service. This option object will be passed
-   * to the link function as last argument.
+   * This method allows to store options reference in the service. This option
+   * object will be passed to the link function as last argument.
    *
-   * @param {Object} linkOptions - Object passed as last argument of the link function
+   * @param {Object} linkOptions - Object passed as last argument of the link
+   * function
    */
   this.setLinkOptions = function(linkOptions){
     self.executeOptions = linkOptions;
@@ -228,7 +227,9 @@ angular
   .run(function(DefaultSigmaConfig){
     SigmaLink.setLink(function(sigmaInstance, sigmaPlugins, sigmaDOMElement, options){
       // KEYBOARD
-      sigmaPlugins.select.bindKeyboard(sigmaPlugins.keyboard).bindDragNodes(sigmaPlugins.dragNodes);
+      sigmaPlugins.select
+        .bindKeyboard(sigmaPlugins.keyboard)
+        .bindDragNodes(sigmaPlugins.dragNodes);
 
       //"spacebar" + "s" keys pressed binding for the lasso tool
       sigmaPlugins.keyboard.bind('32+83', function(){
