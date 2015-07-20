@@ -59,7 +59,7 @@ The objects set here will be directly passed to the corresponding constructors o
 ```js
 'use strict';
 
-function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
+function DefaultSigmaConfigService (CONFIGURED_PLUGINS) {
 
   var _sigmaConfig = {
     renderer: {}
@@ -71,7 +71,7 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
    *
    * @param {Object} sigmaConf - sigma settings
    */
-  this.setSigma = function(sigmaConf){
+  this.setSigma = function(sigmaConf) {
     _sigmaConfig = sigmaConf;
   };
 
@@ -83,8 +83,8 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
    * @param {String} pluginIdentifier - plugin name
    * @param {Object} pluginsConf - configuration
    */
-  this.setPlugin = function(pluginIdentifier, pluginsConf){
-    if (CONFIGURED_PLUGINS[pluginIdentifier]){
+  this.setPlugin = function(pluginIdentifier, pluginsConf) {
+    if (CONFIGURED_PLUGINS[pluginIdentifier]) {
       _pluginsConfig[pluginIdentifier] = pluginsConf;
     } else {
      throw Error('Unknown plugin '+ pluginIdentifier);
@@ -96,7 +96,7 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
    *
    * @returns {Object} - sigma settings
    */
-  this.getSigmaConfig = function(){
+  this.getSigmaConfig = function() {
     return _sigmaConfig;
   };
 
@@ -108,8 +108,8 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
    * @param {String} pluginIdentifier - plugin name
    * @returns {Object} - plugin settings
    */
-  this.getPluginConfig = function(pluginIdentifier){
-    if (CONFIGURED_PLUGINS[pluginIdentifier]){
+  this.getPluginConfig = function(pluginIdentifier) {
+    if (CONFIGURED_PLUGINS[pluginIdentifier]) {
       return _pluginsConfig[pluginIdentifier];
     } else {
       throw Error('Unknown plugin '+ pluginIdentifier);
@@ -119,7 +119,7 @@ function DefaultSigmaConfigService (CONFIGURED_PLUGINS){
 
 angular
   .module('sigma')
-  .service('DefaultSigmaConfig',DefaultSigmaConfigService);
+  .service('DefaultSigmaConfig', DefaultSigmaConfigService);
 ```
 
 
@@ -132,11 +132,11 @@ The Link function will be executed right after the Sigma instantiation during th
 ```js
 'use strict';
 
-function SigmaLinkService(){
+function SigmaLinkService() {
 
   var self = this;
 
-  self.execute = function(){};
+  self.execute = function() {};
   self.executeOptions = {};
 
   /**
@@ -149,7 +149,7 @@ function SigmaLinkService(){
    * the plugins instances that have been initialized with their names as keys.
    * The last argument of the link function will be the executeOption object.
    */
-  this.setLink = function(link){
+  this.setLink = function(link) {
      self.execute = link;
   };
 
@@ -160,14 +160,14 @@ function SigmaLinkService(){
    * @param {Object} linkOptions - Object passed as last argument of the link
    * function
    */
-  this.setLinkOptions = function(linkOptions){
+  this.setLinkOptions = function(linkOptions) {
     self.executeOptions = linkOptions;
   };
 
   /**
    * Cleans up Link options.
    */
-  this.clearLinkOptions = function(){
+  this.clearLinkOptions = function() {
     self.executeOptions = {}
   };
 }
@@ -205,14 +205,14 @@ The directive takes two *optional* attributes:
 ```js
 'use strict';
 
-function sigmaDirective(DefaultSigmaConfig, SigmaLink){
+function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
   return {
     restrict: 'E',
     scope: {
       settings: '=',
       pluginsSettings: '@'
     },
-    link: function(scope, element){
+    link: function(scope, element) {
 
       var sigmaSettings = (scope.settings) ? 
         scope.settings : DefaultSigmaConfig.getSigmaConfig();
@@ -249,7 +249,7 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
       settings: '=',
       pluginsSettings: '@'
     },
-    link: function(scope, element){
+    link: function(scope, element) {
 
       var sigmaSettings = (scope.settings) ? 
         scope.settings : DefaultSigmaConfig.getSigmaConfig();
@@ -290,20 +290,20 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
 
       } else {
 
-        if (pluginsSettings.activeState){
+        if (pluginsSettings.activeState) {
           plugins.activeState = sigma.plugins.activeState(sigmaInstance);
         }
-        if (pluginsSettings.locate){
+        if (pluginsSettings.locate) {
           plugins.locate = sigma.plugins.locate(sigmaInstance, pluginsSettings.locate);
         }
-        if (pluginsSettings.select && plugins.activeState){
+        if (pluginsSettings.select && plugins.activeState) {
           if ((plugins.keyboard && sigma.helpers.graph) || !plugins.keyboard){
             plugins.select = sigma.plugins.select(sigmaInstance, plugins.activeState);
           } else {
             throw Error('Sigma select plugin dependency error');
           }
         }
-        if (pluginsSettings.filter){
+        if (pluginsSettings.filter) {
           plugins.filter = sigma.plugins.filter(sigmaInstance);
         }
         if (pluginsSettings.dragNodes){
@@ -337,7 +337,7 @@ angular
 ```js
 angular
   .module('myModule', [])
-  .run(function(DefaultSigmaConfig){
+  .run(function(DefaultSigmaConfig) {
 
     DefaultSigmaConfig.setSigma({
       renderer: {
@@ -375,7 +375,7 @@ angular
       }
     });
 
-    SigmaLink.setLink(function(sigmaInstance, sigmaPlugins, sigmaDOMElement, options){
+    SigmaLink.setLink(function(sigmaInstance, sigmaPlugins, sigmaDOMElement, options) {
       sigmaInstance.bind('doubleClickNode', function (event) {
         // do something
       });
