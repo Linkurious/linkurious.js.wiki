@@ -14,7 +14,7 @@ Plugin | Author | License | Sigma | Linkurious
 `parsers.cypher` | [sim51](https://github.com/sim51) | GPLv3 | ✓ | ✓
 `parsers.gexf` | [jacomyal](https://github.com/jacomyal) | MIT | ✓ | ✓
 `parsers.json` | [jacomyal](https://github.com/jacomyal) | MIT | ✓ | ✓
-`pathfinding.astar` | [A----](https://github.com/A----) | PublicDomain | ✓ | ✓
+`pathfinding.astar` | [A----](https://github.com/A----) | Public Domain | ✓ | ✓
 `plugins.activeState` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `plugins.animate` | [jacomyal](https://github.com/jacomyal) | MIT | ✓ | ✓
 `plugins.colorbrewer` | ColorBrewer | Apache 2 |  | ✓
