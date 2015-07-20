@@ -424,9 +424,11 @@ All Sigma plugins will be registered in `SigmaLifeCycleService`. This service wi
 /**
  * Holds the Life Cycle of the Angular services that encapsulate Sigma plugins.
  */
-function SigLifeCycleService (SigmaGraphService, SigmaStatesService, SigmaLayoutService,
-                              SigmaTooltipsService, SigmaLocateService,
-                              SigmaFilterService, MyVizCleanupService){
+function SigLifeCycleService (
+  SigmaGraphService, SigmaStatesService, SigmaLayoutService,
+  SigmaTooltipsService, SigmaLocateService,
+  SigmaFilterService, MyVizCleanupService
+){
 
   var
     self = this,
