@@ -330,7 +330,9 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
       // The callback function is where all the bindings and links will happen.
       // The way the plugin should behave is dependent on the app. This logic
       // should be too.
-      SigmaLink.execute(sigmaInstance, plugins, element[0], SigmaLink.executeOptions);
+      SigmaLink.execute(
+        sigmaInstance, plugins, element[0], SigmaLink.executeOptions
+      );
     }
   }
 }
