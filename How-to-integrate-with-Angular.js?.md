@@ -1,8 +1,8 @@
-Angular.js is a web framework to build single-page applications (SPA). We propose an approach to integrate Linkurious.js into Angular.js by avoiding common pitfalls. We assume a basic understanding of Linkurious.js and you should be familiar with building applications with Angular.js.
+[Angular.js](https://angularjs.org/) is a web framework to build single-page applications (SPA). We propose an approach to integrate Linkurious.js into Angular.js by avoiding common pitfalls. We assume a basic understanding of Linkurious.js and you should be familiar with Angular.js.
 
-In this approach a custom Angular directive handles Linkurious.js instantiation, event binding, and lifecycle. As Linkurious.js is responsible for the display and interaction with visualization, a layer of business services is necessary to handle operations specific to your application. A specific service handles the lifecycle of the business layer for a flexible and safe integration into the application.
+In this approach a custom Angular.js directive handles Linkurious.js instantiation, event binding, and lifecycle. As Linkurious.js is responsible for the display and interaction with visualization, a layer of business services is necessary to handle operations specific to your application. A specific service handles the lifecycle of the business layer for a flexible and safe integration into the application.
 
-This approach has been tested with Angular 1.3.17 and Linkurious.js 1.0.10. The aim is not to provide a ready-to-use directive, as the directive should be crafted to fit your own needs.
+This approach has been tested with Angular.js v1.3.17 and Linkurious.js v1.0.10. **The aim is not to provide a ready-to-use directive, as the directive should be crafted to fit the features of your application.**
 
 # Directive
 
@@ -10,16 +10,16 @@ This approach has been tested with Angular 1.3.17 and Linkurious.js 1.0.10. The 
 
 The directive is made of the 4 following files:
 
-* **sigma.module.js** Define the module. It needs to be loaded to get the directive and associated services.
+* **sigma.module.js** Define the module called *sigma*. It needs to be loaded to get the directive and associated services.
 * **sigma.directive.js** Define the directive `sigmaDirective` itself.
 * **link.service.js** This service provides the ability to set a function that will be executed during the link phase of the directive instantiation. We use a service so that this function can be set from another service with all the peculiar dependencies that it could need.
 * **defaultSigmaConfig.service.js** This service is used to set default arguments for the instantiation of Sigma and its plugins. We use a service so that the configuration can be set at the route resolve time. Directives can only be instantiated synchronously. We need sigma configuration to be retrieved from the server in an async manner. We can do this during the resolve phase of a route transition and set the configuration with the service. It serves as a model for the sigma settings.
 
 ## Why a directive?
 
-Linkurious.js is a set of plugins built around an improved Sigma.js, and some other core plugins. This library is written in pure Javascript and directly modifies the DOM.
+Linkurious.js is a set of plugins built around an enhanced version of Sigma.js. This library is written in pure Javascript and directly modifies the DOM.
 
-Angular is a framework that handles the complete application lifecycle, modifications to the DOM and page routing. DOM binding is usually performed into Angular directives, so we will build a new directive to handle Sigma.js and the desired plugins.
+Angular is a framework that handles the complete application lifecycle, modifications to the DOM and page routing. DOM binding is usually performed into Angular directives, so we will build a new directive to manage Sigma.js and the desired plugins.
 
 ## The idea
 - The HTML markup of the directive will contain the DOM element required for Sigma to be instantiated.
@@ -30,7 +30,7 @@ Angular is a framework that handles the complete application lifecycle, modifica
 
 ## Usage
 ### 0. Declare the module
-We use a constant to declare the Sigma plugins integrated in the application.
+Instantiate a module called *sigma* and use a constant to declare the Sigma plugins that will be integrated into the application.
 
 **Example:**
 ```js
@@ -48,9 +48,9 @@ angular.module('sigma', []).constant('CONFIGURED_PLUGINS', {
 
 ### 1. Set default settings
 Configure the options that will be used to instantiate Sigma and its plugins.
-To do so, you have to use the `DefaultSigmaConfig` service with the `setSigma` and `setPlugin` methods.
+To do so, use the `DefaultSigmaConfig` service with the `setSigma` and `setPlugin` methods.
 
-The Objects you will set will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available.
+The objects set here will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available.
 
 :warning: With exception of the renderer container which will be set automatically by the directive.
 
@@ -267,6 +267,41 @@ The directive takes two *optional* attributes:
 
 ### 4. Write the directive
 
+**Minimal directive without plugin:**
+```js
+'use strict';
+
+function sigmaDirective(DefaultSigmaConfig, SigmaLink){
+  return {
+    restrict: 'E',
+    scope: {
+      settings: '=',
+      pluginsSettings: '@'
+    },
+    link: function(scope, element){
+
+      var sigmaSettings = (scope.settings) ? scope.settings : DefaultSigmaConfig.getSigmaConfig();
+      sigmaSettings.renderer.container = element[0];
+
+      var pluginsSettings = scope.pluginsSettings;
+      // Variable declaration for plugins dependencies
+      var plugins = {};
+      var sigmaInstance = new sigma(sigmaSettings);
+
+      // The callback function is where all the bindings and links will happen. As, the way the
+      // plugin should behave is dependant on the app. this logic should be too.
+      SigmaLink.execute(sigmaInstance, plugins, element[0], SigmaLink.executeOptions);
+    }
+  }
+}
+
+angular
+  .module('sigma')
+  .directive('sigmaDirective', sigmaDirective);
+```
+
+
+**More complete example of directive:**
 ```js
 'use strict';
 
