@@ -333,12 +333,15 @@ angular
 
 # Integration Services
 
+Let's use the directive in the application now. A module called *myVizModule* will contain the graph visualization.
 
+**Example:**
 ```js
 angular
-  .module('myModule', [])
-  .run(function(DefaultSigmaConfig) {
+  .module('myVizModule', [])
+  .run(function(SigmaLink, DefaultSigmaConfig) {
 
+    // Instantiate Sigma:
     DefaultSigmaConfig.setSigma({
       renderer: {
         type: 'canvas'
@@ -360,6 +363,7 @@ angular
       }
     })
 
+    // Instantiate the locate plugin
     DefaultSigmaConfig.setPlugin('locate', {
       zoomDef: 0.3,
       animation: {
@@ -374,6 +378,8 @@ angular
         }
       }
     });
+
+    // ...
 
     SigmaLink.setLink(function(sigmaInstance, sigmaPlugins, sigmaDOMElement, options) {
       sigmaInstance.bind('doubleClickNode', function (event) {
