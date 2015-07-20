@@ -108,6 +108,10 @@ Size matters for performance: the bigger the higher number of pixels to render. 
 
 Node images and icons makes rendering slower. Use node shapes instead if possible, see [[Styling]].
 
+##### Render labels faster
+
+If a latin font is used to display labels, approximate the computation of label lengths (used to create label backgrounds and to position labels) with the setting `approximateLabelWidth` to `true`.
+
 ##### Deactivate label rendering on layout and on animation
 
 Text rendering is a costly operation. Node text is rendered if the setting `drawLabels` is `true`. Edge text is rendered if the setting `drawEdgeLabels` is `true`. Set them to false while running a layout algorithm or an animation to lower the rendering time.
