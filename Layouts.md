@@ -4,7 +4,7 @@ You may request more layout algorithms by [opening an issue](https://github.com/
 
 ## ForceLink
 
-The force-based layout called **ForceLink** is available as a web worker for very fast computation. Linkurious has added the options to run on background and to stop automatically when an optimal nodes position is reached.
+The force-based layout called **ForceLink** is available as a web worker for very fast computation. It is derived from the **ForceAtlas2** layout. Linkurious has added the options to run on background and to stop automatically when an optimal nodes position is reached.
 
 [Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.layout.forceLink)
 
