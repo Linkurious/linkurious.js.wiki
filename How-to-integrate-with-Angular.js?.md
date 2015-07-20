@@ -430,9 +430,8 @@ function SigLifeCycleService (
   SigmaFilterService, MyVizCleanupService
 ) {
 
-  var
-    self = this,
-    _initialized = false;
+  var self = this,
+      _initialized = false;
 
   /**
    * Called on the sigma directive and plugin instantiation
@@ -485,9 +484,8 @@ All Service in *myVizModule* that have instances variable that need reinitializa
 
 function MyVizCleanupService() {
 
-  var
-    self = this,
-    _services = [];
+  var self = this,
+      _services = [];
 
   /**
    * Called on all registered services
