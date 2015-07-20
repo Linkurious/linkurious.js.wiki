@@ -281,7 +281,7 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
         plugins.locate = sigma.plugins.locate(sigmaInstance,
           DefaultSigmaConfig.getPluginConfig('locate'));
 
-        plugins.select = sigma.plugins.select(sigmaInstance, plugins.activeState);
+        plugins.select = sigma.plugins.select(sigmaInstance,plugins.activeState);
         plugins.filter = sigma.plugins.filter(sigmaInstance);
         plugins.dragNodes = sigma.plugins.dragNodes(
           sigmaInstance, sigmaInstance.renderers[0], plugins.activeState
