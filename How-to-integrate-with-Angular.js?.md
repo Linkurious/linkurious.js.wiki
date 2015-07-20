@@ -122,49 +122,6 @@ angular
   .service('DefaultSigmaConfig',DefaultSigmaConfigService);
 ```
 
-**Example:**
-
-```js
-angular
-  .module('myModule', [])
-  .run(function(DefaultSigmaConfig){
-
-    DefaultSigmaConfig.setSigma({
-      renderer: {
-        type: 'canvas'
-      },
-      settings: {
-        /**
-         * RENDERERS SETTINGS:
-         * *******************
-         */
-        defaultEdgeType: 'tapered',
-        // Labels:
-        font: 'robotoregular',
-        defaultLabelColor: '#2e2c2d',
-        defaultLabelSize: 12,
-        labelThreshold: 5,
-        defaultEdgeLabelSize: 12,
-        edgeLabelThreshold: 7,
-        labelHoverShadow: ''
-      }
-    })
-
-    DefaultSigmaConfig.setPlugin('locate', {
-      zoomDef: 0.3,
-      animation: {
-        node: {
-          duration: 400
-        },
-        edge: {
-          duration: 400
-        },
-        center: {
-          duration: 300
-        }
-      }
-    });
-```
 
 ### 2. Set the link function
 
@@ -221,24 +178,53 @@ angular
 ```
 
 **Example:**
+
 ```js
 angular
   .module('myModule', [])
   .run(function(DefaultSigmaConfig){
-    SigmaLink.setLink(function(sigmaInstance, sigmaPlugins, sigmaDOMElement, options){
-      // KEYBOARD
-      sigmaPlugins.select
-        .bindKeyboard(sigmaPlugins.keyboard)
-        .bindDragNodes(sigmaPlugins.dragNodes);
 
-      //"spacebar" + "s" keys pressed binding for the lasso tool
-      sigmaPlugins.keyboard.bind('32+83', function(){
-        if (sigmaPlugins.lasso.isActive){
-          sigmaPlugins.lasso.deactivate();
-        } else {
-          sigmaPlugins.lasso.activate();
+    DefaultSigmaConfig.setSigma({
+      renderer: {
+        type: 'canvas'
+      },
+      settings: {
+        /**
+         * RENDERERS SETTINGS:
+         * *******************
+         */
+        defaultEdgeType: 'tapered',
+        // Labels:
+        font: 'robotoregular',
+        defaultLabelColor: '#2e2c2d',
+        defaultLabelSize: 12,
+        labelThreshold: 5,
+        defaultEdgeLabelSize: 12,
+        edgeLabelThreshold: 7,
+        labelHoverShadow: ''
+      }
+    })
+
+    DefaultSigmaConfig.setPlugin('locate', {
+      zoomDef: 0.3,
+      animation: {
+        node: {
+          duration: 400
+        },
+        edge: {
+          duration: 400
+        },
+        center: {
+          duration: 300
         }
+      }
+    });
+
+    SigmaLink.setLink(function(sigmaInstance, sigmaPlugins, sigmaDOMElement, options){
+      sigmaInstance.bind('doubleClickNode', function (event) {
+        // do something
       });
+      sigmaPlugins.select.bindDragNodes(sigmaPlugins.dragNodes);
     });
   });
 ```
