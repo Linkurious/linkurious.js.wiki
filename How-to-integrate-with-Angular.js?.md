@@ -2,8 +2,192 @@ Angular.js is a web framework to build single-page applications (SPA). We propos
 
 In this approach a custom Angular directive handles Linkurious.js instantiation, event binding, and lifecycle. As Linkurious.js is responsible for the display and interaction with visualization, a layer of business services is necessary to handle operations specific to your application. A specific service handles the lifecycle of the business layer for a flexible and safe integration into the application.
 
-This approach has been tested with Angular 1.3.17 and Linkurious 1.0.10.
+This approach has been tested with Angular 1.3.17 and Linkurious.js 1.0.10. The aim is not to provide a ready-to-use directive, as the directive should be crafted to fit your own needs.
 
-## Directive
+# Directive
 
-## Services
+## Structure
+
+The directive is made of the 4 following files:
+
+* **sigma.module.js** Define the module. It needs to be loaded to get the directive and associated services.
+* **sigma.directive.js** Define the directive `sigmaDirective` itself.
+* **link.service.js** This service provides the ability to set a function that will be executed during the link phase of the directive instantiation. We use a service so that this function can be set from another service with all the peculiar dependencies that it could need.
+* **defaultSigmaConfig.service.js** This service is used to set default arguments for the instantiation of Sigma and its plugins. We use a service so that the configuration can be set at the route resolve time. Directives can only be instantiated synchronously. We need sigma configuration to be retrieved from the server in an async manner. We can do this during the resolve phase of a route transition and set the configuration with the service. It serves as a model for the sigma settings.
+
+## Why a directive?
+
+Linkurious.js is a set of plugins built around an improved Sigma.js, and some other core plugins. This library is written in pure Javascript and directly modifies the DOM.
+
+Angular is a framework that handles the complete application lifecycle, modifications to the DOM and page routing. DOM binding is usually performed into Angular directives, so we will build a new directive to handle Sigma.js and the desired plugins.
+
+## The idea
+- The HTML markup of the directive will contain the DOM element required for Sigma to be instantiated.
+- Sigma will be instantiated by the directive during the link phase after the HTML markup of the directive has been inserted in the DOM. The instantiation will be made using the settings provided either with the `defaultSigmaConfig` service or as directive parameters.
+- Finally the link function will be executed at the end of all the instantiations. The link function should be used to link the plugins behavior together, set bindings to the DOM events and pass sigma instances to services that may need them.
+
+:warning: This directive is suited for graph visualization, if you need more in depth interaction with the graph like adding and removing nodes, you should write your own business service (see below).
+
+## Usage
+### 1. Set default settings
+Configure the options that will be used to instantiate Sigma and its plugins.
+To do so, you have to use the `DefaultSigmaConfig` service with the `setSigma` and `setPlugin` methods.
+
+The Objects you will set will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available.
+
+:warning: With exception of the renderer container which will be set automatically by the directive.
+
+#### DefaultSigmaConfig
+
+**API**
+```js
+  /**
+   * Sets the default configuration for sigma instances throughout the project.
+   *
+   * @param {Object} sigmaConf - sigma settings
+   */
+   DefaultSigmaConfig.setSigma = function(sigmaConf)
+
+  /**
+   * Sets the default configuration for the specified plugin
+   *
+   * @throw {Error} Will throw an exception if the specified plugin is not handled by this module
+   * @param {String} pluginIdentifier - plugin name
+   * @param {Object} pluginsConf - configuration
+   */
+  DefaultSigmaConfig.setPlugin = function(pluginIdentifier, pluginsConf)
+
+  /**
+   * Gets the default configuration for sigma
+   *
+   * @returns {Object} - sigma settings
+   */
+  DefaultSigmaConfig.getSigmaConfig = function()
+
+  /**
+   * Gets the default configuration for the specified plugin
+   *
+   * @throw {Error} Will throw an exception if the specified plugin is not handled by this module
+   * @param {String} pluginIdentifier - plugin name
+   * @returns {Object} - plugin settings
+   */
+  DefaultSigmaConfig.getPluginConfig = function(pluginIdentifier)
+```
+
+**Example:**
+
+```js
+angular
+  .module('myModule', [])
+  .run(function(DefaultSigmaConfig){
+
+    DefaultSigmaConfig.setSigma({
+      renderer: {
+        type: 'canvas'
+      },
+      settings: {
+        /**
+         * RENDERERS SETTINGS:
+         * *******************
+         */
+        defaultEdgeType: 'tapered',
+        // Labels:
+        font: 'robotoregular',
+        defaultLabelColor: '#2e2c2d',
+        defaultLabelSize: 12,
+        labelThreshold: 5,
+        defaultEdgeLabelSize: 12,
+        edgeLabelThreshold: 7,
+        labelHoverShadow: ''
+      }
+    })
+
+    DefaultSigmaConfig.setPlugin('locate', {
+      zoomDef: 0.3,
+      animation: {
+        node: {
+          duration: 400
+        },
+        edge: {
+          duration: 400
+        },
+        center: {
+          duration: 300
+        }
+      }
+    });
+```
+
+### 2. Set the link function
+
+The Link function will be executed right after the Sigma instantiation during the Link phase of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in a *run block*.
+
+#### SigmaLinkService
+
+**API:**
+
+```js
+  /**
+   * Function to be executed at runtime after sigma has been instantiated. It allows to set
+   * bindings between the different plugin instances
+   *
+   * @param {Function} link - link function. Is executed with 4 parameters: sigma, sigmaPlugins,
+   * the sigma DOM container and some options. The sigma object is an instance of sigma. The
+   * sigmaPlugins object is an object containing all the plugins instances that have been
+   * initialized with their names as keys. The last argument of the link function will be the
+   * executeOption object.
+   */
+  this.setLink = function(link)
+
+  /**
+   * This method allows to store options reference in the service. This option object will be passed to the link function as last argument.
+   *
+   * @param {Object} linkOptions - Object passed as last argument of the link function
+   */
+  this.setLinkOptions = function(linkOptions)
+```
+**Example:**
+```js
+angular
+  .module('workspace', [])
+  .run(function(DefaultSigmaConfig){
+    SigmaLink.setLink(function(sigmaInstance, sigmaPlugins, sigmaDOMElement, options){
+      // KEYBOARD
+      sigmaPlugins.select.bindKeyboard(sigmaPlugins.keyboard).bindDragNodes(sigmaPlugins.dragNodes);
+
+      //"spacebar" + "s" keys pressed binding for the lasso tool
+      sigmaPlugins.keyboard.bind('32+83', function(){
+        if (sigmaPlugins.lasso.isActive){
+          sigmaPlugins.lasso.deactivate();
+        } else {
+          sigmaPlugins.lasso.activate();
+        }
+      });
+    });
+  });
+```
+
+
+### 3. Write the HTML markup
+
+This is the DOM node that will contain the Sigma graph visualization.
+
+```html
+<sigma-directive></sigma-directive>
+```
+
+The directive takes two *optional* attributes:
+
+* **settings:** Overrides the default Sigma settings provided by the `DefaultSigmaConfig` service.
+* **plugins-settings** Overrides the default Sigma plugins settings provided by the `DefaultSigmaConfig` service. If this is used, only the plugins with specified settings will be instantiated. If a plugin doesn't need settings but still needs to be instantiated, set the setting value to `true`.
+
+**Example:**
+
+```html
+<sigma-directive
+	settings="{key1: value1}"
+	plugins-settings="{pluginName1: settings, pluginName2: true}">
+</sigma-directive>
+```
+# Integration Services
+
