@@ -428,7 +428,7 @@ function SigLifeCycleService (
   SigmaGraphService, SigmaStatesService, SigmaLayoutService,
   SigmaTooltipsService, SigmaLocateService,
   SigmaFilterService, MyVizCleanupService
-){
+) {
 
   var
     self = this,
@@ -441,7 +441,7 @@ function SigLifeCycleService (
    * @param sigma
    * @param sigmaPlugins
    */
-  self.init = function(sigma, sigmaPlugins){
+  self.init = function(sigma, sigmaPlugins) {
     SigGraphService.init(sigma)   
     SigStatesService.init(sigma, sigmaPlugins.activeState, sigmaPlugins.lasso);
     SigLayoutService.init(sigma);
@@ -454,7 +454,7 @@ function SigLifeCycleService (
   /**
    * Called to clean up memory of all variable instances in the sigma services.
    */
-  self.clean = function(){
+  self.clean = function() {
     if (_initialized) {
       SigGraphService.destroy();
       SigStatesService.destroy();
@@ -483,7 +483,7 @@ All Service in *myVizModule* that have instances variable that need reinitializa
 ```js
 'use strict';
 
-function MyVizCleanupService(){
+function MyVizCleanupService() {
 
   var
     self = this,
@@ -492,8 +492,8 @@ function MyVizCleanupService(){
   /**
    * Called on all registered services
    */
-  self.clean = function(){
-    _.forEach(_services, function(service){
+  self.clean = function() {
+    _.forEach(_services, function(service) {
       service.clean();
     })
   };
@@ -503,7 +503,7 @@ function MyVizCleanupService(){
    *
    * @param {Function} service to be cleaned up on leaving.
    */
-  self.register = function(service){
+  self.register = function(service) {
     _services.push(service);
   }
 }
