@@ -408,7 +408,7 @@ angular
 
 ## Add Sigma Services
 
-TODO
+TODO GraphService and LayoutService
 
 ## Manage the Lifecycle
 
