@@ -43,12 +43,9 @@ Notice that some plugins do not require to be instantiated because they take ben
 'use strict';
 
 angular.module('sigma', []).constant('CONFIGURED_PLUGINS', {
-    activeState: true,
     locate: true,
-    select: true,
     filter: true,
-    dragNodes: true,
-    tooltips: true
+    dragNodes: true
   });
 ```
 
@@ -282,41 +279,21 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
         sigma.plugins
       ) {
 
-        plugins.activeState = sigma.plugins.activeState(sigmaInstance);
-
         plugins.locate = sigma.plugins.locate(sigmaInstance,
           DefaultSigmaConfig.getPluginConfig('locate'));
 
-        plugins.select = sigma.plugins.select(sigmaInstance,plugins.activeState);
         plugins.filter = sigma.plugins.filter(sigmaInstance);
+
         plugins.dragNodes = sigma.plugins.dragNodes(
           sigmaInstance, sigmaInstance.renderers[0], plugins.activeState
         );
 
-        plugins.tooltips = sigma.plugins.tooltips(
-          sigmaInstance,
-          sigmaInstance.renderers[0], 
-          DefaultSigmaConfig.getPluginConfig('tooltips')
-        );
-
       } else {
 
-        if (pluginsSettings.activeState) {
-          plugins.activeState = sigma.plugins.activeState(sigmaInstance);
-        }
         if (pluginsSettings.locate) {
           plugins.locate = sigma.plugins.locate(
             sigmaInstance, pluginsSettings.locate
           );
-        }
-        if (pluginsSettings.select && plugins.activeState) {
-          if ((plugins.keyboard && sigma.helpers.graph) || !plugins.keyboard){
-            plugins.select = sigma.plugins.select(
-              sigmaInstance, plugins.activeState
-            );
-          } else {
-            throw Error('Sigma select plugin dependency error');
-          }
         }
         if (pluginsSettings.filter) {
           plugins.filter = sigma.plugins.filter(sigmaInstance);
@@ -324,11 +301,6 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
         if (pluginsSettings.dragNodes){
           plugins.dragNodes = sigma.plugins.dragNodes(
             sigmaInstance, sigmaInstance.renderers[0]
-          );
-        }
-        if (pluginsSettings.tooltips) {
-          plugins.tooltips = sigma.plugins.tooltips(
-            sigmaInstance, pluginsSettings.tooltips
           );
         }
       }
@@ -429,8 +401,7 @@ All Sigma plugins will be registered in `SigmaLifeCycleService`. This service wi
  * Holds the Life Cycle of the Angular services that encapsulate Sigma plugins.
  */
 function SigLifeCycleService (
-  SigmaGraphService, SigmaStatesService, SigmaLayoutService,
-  SigmaTooltipsService, SigmaLocateService,
+  SigmaGraphService, SigmaLayoutService, SigmaLocateService, 
   SigmaFilterService, MyVizCleanupService
 ) {
 
@@ -446,9 +417,7 @@ function SigLifeCycleService (
    */
   self.init = function(sigma, sigmaPlugins) {
     SigGraphService.init(sigma)   
-    SigStatesService.init(sigma, sigmaPlugins.activeState, sigmaPlugins.lasso);
     SigLayoutService.init(sigma);
-    SigTooltipsService.init(sigmaPlugins.tooltips);
     SigLocateService.init(sigma, sigmaPlugins.locate);
     SigFilterService.init(sigmaPlugins.filter);
     _initialized = true;
@@ -460,9 +429,7 @@ function SigLifeCycleService (
   self.clean = function() {
     if (_initialized) {
       SigGraphService.destroy();
-      SigStatesService.destroy();
       SigLayoutService.destroy();
-      SigTooltipsService.destroy();
       SigLocateService.destroy();
       SigFilterService.destroy();
     }
