@@ -514,7 +514,7 @@ angular
 
 # Reference
 
-Before your first commit to the codebase, it is strongly advocated that you take a look at these articles. They are the reason why the client is built this way. The architecture part of the wiki goes into further details on the implementation.
+This article is extracted from the internal documentation of Linkurious Enterprise. We strongly advocate that you take a look at these articles on JS and Angular.js best practices.
 
 * [JavaScript Best Practices](http://www.thinkful.com/learn/javascript-best-practices-1/)
 * [Angular.Js for Teams](http://toddmotto.com/opinionated-angular-js-styleguide-for-teams/)
@@ -530,4 +530,6 @@ Before your first commit to the codebase, it is strongly advocated that you take
 
 # Performance Issues
 
-For performance issues, follow the guidelines provided in the above articles. The [angular-performance](https://github.com/Linkurious/angular-performance) chrome extension that we have coded will help you identify bottlenecks.
+Never ever `$watch` for changes in `sigmaInstance.graph`. Watching objects kills performance.
+
+Track memory leaks and watchers using the [angular-performance](https://github.com/Linkurious/angular-performance) chrome extension.
