@@ -53,9 +53,8 @@ angular.module('sigma', []).constant('CONFIGURED_PLUGINS', {
 
 The `DefaultSigmaConfig` service will be responsible for managing the settings that will be used to instantiate Sigma and its plugins.
 
-The objects set with `setSigma` and `setPlugin` will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available. :warning: The container of the default render will be set automatically by the directive.
-
-#### DefaultSigmaConfig
+The objects set with `setSigma` and `setPlugin` will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available. 
+:warning: The container of the default render will be set automatically by the directive.
 
 ```js
 'use strict';
@@ -127,8 +126,6 @@ angular
 ### 2. Set the link function
 
 The Link function will be executed right after the Sigma instantiation during the [Link phase](https://code.angularjs.org/1.3.17/docs/guide/compiler) of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in the *run block* of a business module ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#bind-the-directive)).
-
-#### SigmaLinkService
 
 The SigmaLink service is responsible for setting the custom link functions, and for handling the options consumed by this function. It is then possible to set link options in an Angular.js route ([see below]()).
 
