@@ -510,3 +510,24 @@ angular
   .module('myVizModule')
   .service('MyVizCleanupService', MyVizCleanupService);
 ```
+
+
+# Reference
+
+Before your first commit to the codebase, it is strongly advocated that you take a look at these articles. They are the reason why the client is built this way. The architecture part of the wiki goes into further details on the implementation.
+
+* [JavaScript Best Practices](http://www.thinkful.com/learn/javascript-best-practices-1/)
+* [Angular.Js for Teams](http://toddmotto.com/opinionated-angular-js-styleguide-for-teams/)
+* [Scalable folder structure](https://medium.com/opinionated-angularjs/scalable-code-organization-in-angularjs-9f01b594bf06)
+* [Top 10 mistakes Angular Js Developper make](https://www.airpair.com/angularjs/posts/top-10-mistakes-angularjs-developers-make)
+* [Performance in Angular.js](https://www.airpair.com/angularjs/posts/angularjs-performance-large-applications)
+* [Angular 10 000 word guide](https://www.airpair.com/angularjs/posts/angularjs-tutorial)
+* [Digging into the controllerAs Synthax](http://toddmotto.com/digging-into-angulars-controller-as-syntax/)
+* [Authentication techniques for Angular](https://medium.com/opinionated-angularjs/techniques-for-authentication-in-angularjs-applications-7bbf0346acec)
+* [Writing Fast and efficient Js](http://www.smashingmagazine.com/2012/11/05/writing-fast-memory-efficient-javascript/)
+* [We have problem with promises](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html)
+* [Errors in nodeJs](https://www.joyent.com/developers/node/design/errors)
+
+# Performance Issues
+
+For performance issues, follow the guidelines provided in the above articles. The [angular-performance](https://github.com/Linkurious/angular-performance) chrome extension that we have coded will help you identify bottlenecks.
