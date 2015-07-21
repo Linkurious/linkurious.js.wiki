@@ -195,7 +195,7 @@ The directive takes two *optional* attributes:
 ```html
 <sigma-directive
 	settings="{key1: value1}"
-	plugins-settings="{pluginName1: settings, pluginName2: true}"
+	plugins-settings="{pluginName1: settings, pluginName2: true}">
 </sigma-directive>
 ```
 
