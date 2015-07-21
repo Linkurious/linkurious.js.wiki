@@ -49,13 +49,11 @@ angular.module('sigma', []).constant('CONFIGURED_PLUGINS', {
   });
 ```
 
-### 1. Set default settings
-Configure the options that will be used to instantiate Sigma and its plugins.
-To do so, use the `DefaultSigmaConfig` service with the `setSigma` and `setPlugin` methods.
+### 1. Handle default settings
 
-The objects set here will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available.
+The `DefaultSigmaConfig` service is responsible for managing the options that will be used to instantiate Sigma and its plugins.
 
-:warning: With exception of the renderer container which will be set automatically by the directive.
+The objects set here will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available. :warning: With exception of the renderer container which will be set automatically by the directive.
 
 #### DefaultSigmaConfig
 
@@ -128,9 +126,11 @@ angular
 
 ### 2. Set the link function
 
-The Link function will be executed right after the Sigma instantiation during the Link phase of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in the *run block* of a business module ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#bind-the-directive)).
+The Link function will be executed right after the Sigma instantiation during the [Link phase](https://code.angularjs.org/1.3.17/docs/guide/compiler) of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in the *run block* of a business module ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#bind-the-directive)).
 
 #### SigmaLinkService
+
+The SigmaLink service is responsible for setting the custom link functions, and for handling the options consumed by this function. It is then possible to set link options in an Angular.js route ([see below]()).
 
 ```js
 'use strict';
@@ -148,7 +148,7 @@ function SigmaLinkService() {
    *
    * @param {Function} link - link function. Is executed with 4 parameters:sigma,
    * sigmaPlugins,the sigma DOM container and some options. The sigma object is 
-   * an instance of sigma. The sigmaPlugins object is an object containing all 
+   * an instance of Sigma. The sigmaPlugins object is an object containing all 
    * the plugins instances that have been initialized with their names as keys.
    * The last argument of the link function will be the executeOption object.
    */
@@ -324,7 +324,41 @@ angular
 
 Let's use the directive in the application now. A module called *myVizModule* will contain the graph visualization. This module will also contain various services to access the Sigma API and its plugins to create a business layer.
 
-## Bind the directive
+## Module route
+
+In this example we use [ui-router](https://github.com/angular-ui/ui-router) instead of the standard router.
+
+**Example of route:**
+```js
+'use strict';
+
+angular.module('myVizModule')
+  .config(function($stateProvider){
+
+    $stateProvider
+      .state('myviz', {
+        parent: 'app',
+        url: '/myviz/:id',
+        templateUrl: '/app/components/myviz/myviz.html',
+        controller: 'myVizCtrl',
+        controllerAs: 'myVizCtrl',
+        resolve: {
+          init: function($stateParams, Promise, SigmaLink) {
+            var graphData; 
+            // ... get graph data corresponding to $stateParams
+            SigmaLink.setLinkOptions(graphData);
+            return Promise.resolve();
+          }
+        },
+        onExit: function (MyVizCleanupService) {
+          MyVizCleanupService.clean();
+        }
+      }
+```
+
+## Set default settings and use the link service
+
+Instantiate Sigma and its plugins with the `setSigma` and `setPlugin` methods of the `DefaultSigmaConfig` service. Then write the link function that bind the events of the Sigma instance and its plugins.
 
 **Example:**
 ```js
