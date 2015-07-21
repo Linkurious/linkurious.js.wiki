@@ -201,7 +201,7 @@ The directive takes two *optional* attributes:
 
 ### 4. Write the directive
 
-The Sigma directive creates an instance of Sigma, set the container of the default renderer, eventually creates the instances of the Sigma plugins, and execute the link function.
+**The Sigma directive will create an instance of Sigma**, set the container of the default renderer, eventually **create the instances of the Sigma plugins**, and execute the link function.
 
 Write the Sigma directive according to the features of your application.
 
@@ -316,7 +316,7 @@ angular
   .directive('sigmaDirective', sigmaDirective);
 ```
 
-# Integration services
+# Integration
 
 Let's use the directive in the application now. A module called *myVizModule* will contain the graph visualization. This module will also contain various services to access the Sigma API and its plugins to create a business layer.
 
@@ -354,9 +354,9 @@ angular.module('myVizModule')
       }
 ```
 
-## Init Sigma and bind events
+## Configure Sigma and its plugins
 
-Instantiate Sigma and its plugins with the `setSigma` and `setPlugin` methods of the `DefaultSigmaConfig` service. Then write the link function that bind the events of the Sigma instance and its plugins.
+Configure Sigma and its plugins with the `setSigma` and `setPlugin` methods of the `DefaultSigmaConfig` service. Then write the link function that bind the events of the Sigma instance and its plugins.
 
 **Example:**
 ```js
@@ -414,11 +414,15 @@ angular
   });
 ```
 
+## Add Sigma services
+
+TODO GraphService and LayoutService
+
 ## Manage the lifecycle
 
-In Angular.js, services are instantiated once at application load. Thus, switching between states doesn't clean them up. We thus need to manage the lifecycle manually.
+In Angular.js, services are instantiated once at application load. Thus, switching between states doesn't clean them up. We need to manage the lifecycle manually.
 
-All Sigma plugins will be registered in *SigmaLifeCycleService*. This service will initialize all references to Sigma and its plugins across their services and clean everything up on *myVizModule* leave. The cleanup will be called by *MyVizCleanupService* (see below) whereas the initialization will be called from the `sigmaLinks` function.
+All Sigma services will be registered in *SigmaLifeCycleService*. This service will initialize all references to Sigma and its plugins across their services and clean everything up on *myVizModule* leave. The cleanup will be called by *MyVizCleanupService* (see below) whereas the initialization will be called from the `sigmaLinks` function.
 
 ### MyVizCleanupService
 
@@ -458,10 +462,6 @@ angular
   .module('myVizModule')
   .service('MyVizCleanupService', MyVizCleanupService);
 ```
-
-## Add Sigma services
-
-TODO GraphService and LayoutService
 
 ### SigmaLifeCycleService
 
