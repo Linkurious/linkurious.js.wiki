@@ -179,7 +179,7 @@ angular
 
 ### 3. Write the HTML markup
 
-This is the DOM node that will contain the Sigma graph visualization.
+This is the DOM element that will contain the Sigma graph visualization.
 
 ```html
 <sigma-directive></sigma-directive>
@@ -195,11 +195,15 @@ The directive takes two *optional* attributes:
 ```html
 <sigma-directive
 	settings="{key1: value1}"
-	plugins-settings="{pluginName1: settings, pluginName2: true}">
+	plugins-settings="{pluginName1: settings, pluginName2: true}"
 </sigma-directive>
 ```
 
 ### 4. Write the directive
+
+The Sigma directive creates an instance of Sigma, set the container of the default renderer, eventually creates the instances of the Sigma plugins, and execute the link function.
+
+Write the Sigma directive according to the features of your application.
 
 **Example of a minimal directive without plugin:**
 ```js
@@ -219,16 +223,12 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
 
       sigmaSettings.renderer.container = element[0];
 
-      var pluginsSettings = scope.pluginsSettings;
-      // Variable declaration for plugins dependencies
-      var plugins = {};
       var sigmaInstance = new sigma(sigmaSettings);
 
       // The callback function is where all the bindings and links will happen.
-      // The way the plugin should behave is dependent on the app. This logic
-      // should be too.
+      // The way the plugin should behave depends on the app.
       SigmaLink.execute(
-        sigmaInstance, plugins, element[0], SigmaLink.executeOptions
+        sigmaInstance, {}, element[0], SigmaLink.executeOptions
       );
     }
   }
@@ -303,8 +303,7 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
       }
 
       // The callback function is where all the bindings and links will happen.
-      // The way the plugin should behave is dependent on the app. This logic
-      // should be too.
+      // The way the plugin should behave depends on the app.
       SigmaLink.execute(
         sigmaInstance, plugins, element[0], SigmaLink.executeOptions
       );
