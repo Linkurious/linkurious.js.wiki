@@ -127,7 +127,7 @@ angular
 
 The SigmaLink service will bind a custom link functions, and manage the options consumed by this function. It is then possible to set link options in an Angular.js route ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#module-route)).
 
-The Link function will be executed right after the Sigma instantiation during the [Link phase](https://code.angularjs.org/1.3.17/docs/guide/compiler) of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in the *run block* of a business module ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#set-default-settings-and-use-the-link-service)).
+The Link function will be executed right after the Sigma instantiation during the [Link phase](https://code.angularjs.org/1.3.17/docs/guide/compiler) of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events in the *run block* of a business module ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#init-sigma-and-bind-events)).
 
 ```js
 'use strict';
