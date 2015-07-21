@@ -530,6 +530,6 @@ This article is extracted from the internal documentation of Linkurious Enterpri
 
 # Performance Issues
 
-Never ever `$watch` for changes in `sigmaInstance.graph`. Watching objects kills performance.
+Never ever `$watch` for changes in `sigmaInstance.graph`. It kill performances because the graph object will be hashed each time the `$digest` cycle is triggered, which may be several times per second. Do not rely on StackOverflow to help you because you will find such [shitty solutions](http://stackoverflow.com/questions/25035027/sigma-js-in-angularjs).
 
-Track memory leaks and watchers using the [angular-performance](https://github.com/Linkurious/angular-performance) chrome extension.
+Track memory leaks and watchers using the [angular-performance](https://github.com/Linkurious/angular-performance) Chrome extension.
