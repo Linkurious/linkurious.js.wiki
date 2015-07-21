@@ -28,7 +28,7 @@ Angular is a framework that handles the complete application lifecycle, page rou
 - Sigma will be instantiated by the directive during the link phase after the HTML markup of the directive has been inserted in the DOM. The instantiation will be made using the settings provided either with the `defaultSigmaConfig` service or as directive parameters.
 - Finally the link function will be executed at the end of all the instantiations. The link function should be used to link the plugins behavior together, set bindings to the DOM events and pass sigma instances to services that may need them.
 
-:warning: This directive handles graph visualization and user interaction. If you need more in depth interaction with the graph such as the addition and removal of nodes and edges, you should write your own business service (see below).
+:warning: This directive handles graph visualization and user interaction. If you need more in depth interaction with the graph such as the addition and removal of nodes and edges, you should write your own business service ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#add-sigma-services)).
 
 ## Source code
 
@@ -131,7 +131,7 @@ angular
 
 ### 2. Set the link function
 
-The Link function will be executed right after the Sigma instantiation during the Link phase of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in a *run block*.
+The Link function will be executed right after the Sigma instantiation during the Link phase of the directive. In that function you have access to the instance of Sigma and the instances of its plugins. Use it to link the behavior of the plugins together and to bind events. Do it in the *run block* of a business module ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#bind-the-directive)).
 
 #### SigmaLinkService
 
@@ -207,7 +207,7 @@ The directive takes two *optional* attributes:
 
 ### 4. Write the directive
 
-**Minimal directive without plugin:**
+**Example of a minimal directive without plugin:**
 ```js
 'use strict';
 
@@ -246,7 +246,7 @@ angular
 ```
 
 
-**More complete example of directive:**
+**Example of a more complete directive:**
 ```js
 'use strict';
 
