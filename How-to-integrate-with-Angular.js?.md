@@ -38,14 +38,12 @@ This module will contain our directive. Create an Angular.js module called *sigm
 
 Notice that some plugins do not require to be instantiated because they take benefit of Sigma *monkey patching* system to override existing features. For instance, the plugin [sigma.renderers.linkurious](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) is working just by including its files. Please read the documentation of each plugin.
 
-**Example:**
+**Example with the plugin sigma.plugins.locate:**
 ```js
 'use strict';
 
 angular.module('sigma', []).constant('CONFIGURED_PLUGINS', {
-    locate: true,
-    filter: true,
-    dragNodes: true
+    locate: true
   });
 ```
 
@@ -279,25 +277,11 @@ function sigmaDirective(DefaultSigmaConfig, SigmaLink) {
         plugins.locate = sigma.plugins.locate(sigmaInstance,
           DefaultSigmaConfig.getPluginConfig('locate'));
 
-        plugins.filter = sigma.plugins.filter(sigmaInstance);
-
-        plugins.dragNodes = sigma.plugins.dragNodes(
-          sigmaInstance, sigmaInstance.renderers[0], plugins.activeState
-        );
-
       } else {
 
         if (pluginsSettings.locate) {
           plugins.locate = sigma.plugins.locate(
             sigmaInstance, pluginsSettings.locate
-          );
-        }
-        if (pluginsSettings.filter) {
-          plugins.filter = sigma.plugins.filter(sigmaInstance);
-        }
-        if (pluginsSettings.dragNodes){
-          plugins.dragNodes = sigma.plugins.dragNodes(
-            sigmaInstance, sigmaInstance.renderers[0]
           );
         }
       }
@@ -407,7 +391,6 @@ angular
       sigmaInstance.bind('doubleClickNode', function (event) {
         // do something
       });
-      sigmaPlugins.select.bindDragNodes(sigmaPlugins.dragNodes);
 
       SigmaLink.clearLinkOptions();
     });
@@ -587,10 +570,7 @@ This service will handle the lifecycle of Sigma services (i.e. the business laye
 /**
  * Holds the Life Cycle of the Angular services that encapsulate Sigma plugins.
  */
-function SigmaLifeCycleService (
-  SigmaGraphService, SigmaLayoutService, SigmaLocateService, 
-  SigmaFilterService, MyVizCleanupService
-) {
+function SigmaLifeCycleService (SigmaLocateService, MyVizCleanupService) {
 
   var self = this,
       _initialized = false;
@@ -603,10 +583,7 @@ function SigmaLifeCycleService (
    * @param sigmaPlugins
    */
   self.init = function(sigma, sigmaPlugins) {
-    SigGraphService.init(sigma)   
-    SigLayoutService.init(sigma);
     SigLocateService.init(sigma, sigmaPlugins.locate);
-    SigFilterService.init(sigmaPlugins.filter);
     _initialized = true;
   };
 
@@ -615,10 +592,7 @@ function SigmaLifeCycleService (
    */
   self.clean = function() {
     if (_initialized) {
-      SigGraphService.destroy();
-      SigLayoutService.destroy();
       SigLocateService.destroy();
-      SigFilterService.destroy();
     }
     _initialized = false;
   };
