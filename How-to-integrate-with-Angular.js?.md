@@ -322,6 +322,8 @@ Let's use the directive in the application now. A module called *myVizModule* wi
 
 ## Module route
 
+The application has a state **'myviz'**. On entering this state, we set the link options that are needed to initialize the graph visualization (e.g. after retrieving the graph data). On leaving this state, we clean the services of *myVizModule* ([see below](/Linkurious/linkurious.js/wiki/How-to-integrate-with-Angular.js%3F#myvizcleanupservice)).
+
 In this example we use [ui-router](https://github.com/angular-ui/ui-router) instead of the standard router.
 
 **Example of route:**
@@ -422,6 +424,44 @@ In Angular.js, services are instantiated once at application load. Thus, switchi
 
 All Sigma plugins will be registered in `SigmaLifeCycleService`. This service will initialize all references to Sigma and its plugins across their services and clean everything up on *myVizModule* leave. The cleanup will be called by *MyVizCleanupService* (see below) whereas the initialization will be called from the `sigmaLinks` function.
 
+### MyVizCleanupService
+
+This service is used to clean the instance variables of services on leaving the state **'myviz'**.
+
+All Service in *myVizModule* that have instances variable that need reinitialization on state load should implement a `clean` method, and then register to the cleanup service. The `clean` method will be automatically called on state leave.
+
+```js
+'use strict';
+
+function MyVizCleanupService() {
+
+  var self = this,
+      _services = [];
+
+  /**
+   * Called on all registered services
+   */
+  self.clean = function() {
+    _.forEach(_services, function(service) {
+      service.clean();
+    })
+  };
+
+  /**
+   * Adds a service to the clean up routine.
+   *
+   * @param {Function} service to be cleaned up on leaving.
+   */
+  self.register = function(service) {
+    _services.push(service);
+  }
+}
+
+angular
+  .module('myVizModule')
+  .service('MyVizCleanupService', MyVizCleanupService);
+```
+
 ### SigmaLifeCycleService
 
 ```js
@@ -472,44 +512,6 @@ function SigLifeCycleService (
 angular
   .module('myVizModule')
   .service('SigmaLifeCycleService', SigmaLifeCycleService);
-```
-
-### MyVizCleanupService
-
-This service is used to clean the instance variables of services on state leave.
-
-All Service in *myVizModule* that have instances variable that need reinitialization on state load should implement a clean function, and then register to the cleanup service. The clean method will be automatically called on state leave.
-
-```js
-'use strict';
-
-function MyVizCleanupService() {
-
-  var self = this,
-      _services = [];
-
-  /**
-   * Called on all registered services
-   */
-  self.clean = function() {
-    _.forEach(_services, function(service) {
-      service.clean();
-    })
-  };
-
-  /**
-   * Adds a service to the clean up routine.
-   *
-   * @param {Function} service to be cleaned up on leaving.
-   */
-  self.register = function(service) {
-    _services.push(service);
-  }
-}
-
-angular
-  .module('myVizModule')
-  .service('MyVizCleanupService', MyVizCleanupService);
 ```
 
 
