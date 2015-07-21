@@ -414,15 +414,11 @@ angular
   });
 ```
 
-## Add Sigma services
-
-TODO GraphService and LayoutService
-
 ## Manage the lifecycle
 
 In Angular.js, services are instantiated once at application load. Thus, switching between states doesn't clean them up. We thus need to manage the lifecycle manually.
 
-All Sigma plugins will be registered in `SigmaLifeCycleService`. This service will initialize all references to Sigma and its plugins across their services and clean everything up on *myVizModule* leave. The cleanup will be called by *MyVizCleanupService* (see below) whereas the initialization will be called from the `sigmaLinks` function.
+All Sigma plugins will be registered in *SigmaLifeCycleService*. This service will initialize all references to Sigma and its plugins across their services and clean everything up on *myVizModule* leave. The cleanup will be called by *MyVizCleanupService* (see below) whereas the initialization will be called from the `sigmaLinks` function.
 
 ### MyVizCleanupService
 
@@ -430,6 +426,7 @@ This service is used to clean the instance variables of services on leaving the 
 
 All Service in *myVizModule* that have instances variable that need reinitialization on state load should implement a `clean` method, and then register to the cleanup service. The `clean` method will be automatically called on state leave.
 
+**Example:**
 ```js
 'use strict';
 
@@ -462,15 +459,22 @@ angular
   .service('MyVizCleanupService', MyVizCleanupService);
 ```
 
+## Add Sigma services
+
+TODO GraphService and LayoutService
+
 ### SigmaLifeCycleService
 
+This service will handle the lifecycle of Sigma services (i.e. the business layer).
+
+**Example:**
 ```js
 'use strict';
 
 /**
  * Holds the Life Cycle of the Angular services that encapsulate Sigma plugins.
  */
-function SigLifeCycleService (
+function SigmaLifeCycleService (
   SigmaGraphService, SigmaLayoutService, SigmaLocateService, 
   SigmaFilterService, MyVizCleanupService
 ) {
