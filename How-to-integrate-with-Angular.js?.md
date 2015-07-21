@@ -436,11 +436,12 @@ function SigmaLocateService(){
     _locate;
 
   /**
-   * To be called before ANY method can be called to initialize services. Should be handled
-   * by the SigmaLifeCycleService.
+   * To be called before ANY method can be called to initialize services.
+   * Should be handled by the SigmaLifeCycleService.
    *
    * @param {Object} sigma  - sigma instance.
-   * @param {Object} locate - sigma locate plugin instance used in the visualization
+   * @param {Object} locate - sigma locate plugin instance used in the
+   *                          visualization
    */
   self.init = function(sigma, locate){
     _sigmaInstance = sigma;
