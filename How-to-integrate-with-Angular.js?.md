@@ -36,7 +36,7 @@ Angular is a framework that handles the complete application lifecycle, page rou
 
 This module will contain our directive. Create an Angular.js module called *sigma*, and use a constant to declare the Sigma plugins that need to be instantiated. 
 
-Notice that some plugins do not require to be instantiated because they take benefit of Sigma *monkey patching* system to override existing features. For instance, [sigma.renderers.linkurious](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) is working just by including its files. Read the documentation of each plugin.
+Notice that some plugins do not require to be instantiated because they take benefit of Sigma *monkey patching* system to override existing features. For instance, the plugin [sigma.renderers.linkurious](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) is working just by including its files. Please read the documentation of each plugin.
 
 **Example:**
 ```js
@@ -51,9 +51,9 @@ angular.module('sigma', []).constant('CONFIGURED_PLUGINS', {
 
 ### 1. Handle default settings
 
-The `DefaultSigmaConfig` service is responsible for managing the options that will be used to instantiate Sigma and its plugins.
+The `DefaultSigmaConfig` service will be responsible for managing the settings that will be used to instantiate Sigma and its plugins.
 
-The objects set here will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available. :warning: With exception of the renderer container which will be set automatically by the directive.
+The objects set with `setSigma` and `setPlugin` will be directly passed to the corresponding constructors of Sigma and of the plugins. Read the Linkurious.js documentation to know which parameters are available. :warning: The container of the default render will be set automatically by the directive.
 
 #### DefaultSigmaConfig
 
