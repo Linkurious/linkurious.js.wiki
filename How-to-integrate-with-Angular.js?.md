@@ -583,7 +583,7 @@ function SigmaLifeCycleService (SigmaLocateService, MyVizCleanupService) {
    * @param sigmaPlugins
    */
   self.init = function(sigma, sigmaPlugins) {
-    SigLocateService.init(sigma, sigmaPlugins.locate);
+    SigmaLocateService.init(sigma, sigmaPlugins.locate);
     _initialized = true;
   };
 
@@ -592,7 +592,7 @@ function SigmaLifeCycleService (SigmaLocateService, MyVizCleanupService) {
    */
   self.clean = function() {
     if (_initialized) {
-      SigLocateService.destroy();
+      SigmaLocateService.destroy();
     }
     _initialized = false;
   };
