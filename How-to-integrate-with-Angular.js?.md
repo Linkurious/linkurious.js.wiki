@@ -34,9 +34,9 @@ Angular is a framework that handles the complete application lifecycle, page rou
 
 ### 0. Declare the module
 
-This module will contain our directive. Instantiate an Angular.js module called *sigma* and use a constant to declare the Sigma plugins that will be instantiated. 
+This module will contain our directive. Create an Angular.js module called *sigma*, and use a constant to declare the Sigma plugins that need to be instantiated. 
 
-Notice that some plugins do not require to be instantiated because they take benefit of Sigma *monkey patching* system to override existing features. For instance, [sigma.renderers.linkurious](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) is working just by including its files.
+Notice that some plugins do not require to be instantiated because they take benefit of Sigma *monkey patching* system to override existing features. For instance, [sigma.renderers.linkurious](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) is working just by including its files. Read the documentation of each plugin.
 
 **Example:**
 ```js
