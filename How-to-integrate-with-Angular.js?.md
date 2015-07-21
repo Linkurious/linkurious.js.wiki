@@ -6,7 +6,7 @@ In this approach a custom Angular.js directive instantiates Linkurious.js, binds
 
 This approach has been tested with Angular.js v1.3.17 and Linkurious.js v1.0.10. **The aim is not to provide a ready-to-use directive, as the directive should be crafted to fit the features of your application.**
 
-# Directive
+# Sigma Directive
 
 ## Structure
 
@@ -21,18 +21,22 @@ The directive is made of the 4 following files:
 
 Linkurious.js is a set of plugins built around an enhanced version of Sigma.js. This library is written in pure Javascript and directly modifies the DOM.
 
-Angular is a framework that handles the complete application lifecycle, modifications to the DOM and page routing. DOM binding is usually performed into Angular directives, so we will build a new directive to manage Sigma.js and the desired plugins.
+Angular is a framework that handles the complete application lifecycle, page routing, and also modifications to the DOM. It is best practice to alter the DOM on Angular directives only, so we will build a new directive to manage Sigma.js and the desired plugins.
 
 ## The idea
 - The HTML markup of the directive will contain the DOM element required for Sigma to be instantiated.
 - Sigma will be instantiated by the directive during the link phase after the HTML markup of the directive has been inserted in the DOM. The instantiation will be made using the settings provided either with the `defaultSigmaConfig` service or as directive parameters.
 - Finally the link function will be executed at the end of all the instantiations. The link function should be used to link the plugins behavior together, set bindings to the DOM events and pass sigma instances to services that may need them.
 
-:warning: This directive is suited for graph visualization, if you need more in depth interaction with the graph like adding and removing nodes, you should write your own business service (see below).
+:warning: This directive handles graph visualization and user interaction. If you need more in depth interaction with the graph such as the addition and removal of nodes and edges, you should write your own business service (see below).
 
-## Usage
+## Source code
+
 ### 0. Declare the module
-Instantiate a module called *sigma* and use a constant to declare the Sigma plugins that will be integrated into the application.
+
+This module will contain our directive. Instantiate an Angular.js module called *sigma* and use a constant to declare the Sigma plugins that will be instantiated. 
+
+Notice that some plugins do not require to be instantiated because they take benefit of Sigma *monkey patching* system to override existing features. For instance, [sigma.renderers.linkurious](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.renderers.linkurious) is working just by including its files.
 
 **Example:**
 ```js
@@ -344,7 +348,7 @@ angular
   .directive('sigmaDirective', sigmaDirective);
 ```
 
-# Integration Services
+# Integration services
 
 Let's use the directive in the application now. A module called *myVizModule* will contain the graph visualization. This module will also contain various services to access the Sigma API and its plugins to create a business layer.
 
@@ -406,11 +410,11 @@ angular
   });
 ```
 
-## Add Sigma Services
+## Add Sigma services
 
 TODO GraphService and LayoutService
 
-## Manage the Lifecycle
+## Manage the lifecycle
 
 In Angular.js, services are instantiated once at application load. Thus, switching between states doesn't clean them up. We thus need to manage the lifecycle manually.
 
@@ -528,7 +532,7 @@ This article is extracted from the internal documentation of Linkurious Enterpri
 * [We have problem with promises](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html)
 * [Errors in nodeJs](https://www.joyent.com/developers/node/design/errors)
 
-# Performance Issues
+# Performance issues
 
 Never ever `$watch` for changes in `sigmaInstance.graph`. It kill performances because the graph object will be hashed each time the `$digest` cycle is triggered, which may be several times per second. Do not rely on StackOverflow to help you because you will find such [shitty solutions](http://stackoverflow.com/questions/25035027/sigma-js-in-angularjs).
 
