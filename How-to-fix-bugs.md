@@ -12,7 +12,7 @@ Where to provide a fix depends on where the source code is located. Please follo
 
 ### I want to patch a plugin
 
-1. Create a branch from `develop` and reference the issue in the name, e.g. `fix/123-filter`. 
+1. Create a branch from `develop` and reference the issue in the name, e.g. `fix/123-filter` if the issue has id 123. 
 - Edit the soure code.
 - Run `grunt test && grunt build`, make sure everything goes well.
 - Commit, push changes to the remote branch and create a pull request to `develop`.
