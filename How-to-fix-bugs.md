@@ -5,26 +5,19 @@ Where to provide a fix depends on where the source code is located. Please follo
 ### I want to patch `src/`
 
 1. Create a new branch from `master`.
-- Create a PR to [jacomyal/sigma.js](/jacomyal/sigma.js).
-- Create a PR to [Linkurious/sigma.js](/Linkurious/sigma.js) to integrate the fix quickly (**NOT RECOMMENDED**).
+- Create a PR to [jacomyal/sigma.js/master](/jacomyal/sigma.js).
+- Create a PR to [Linkurious/sigma.js/develop](/Linkurious/sigma.js) to integrate the fix quickly (**NOT RECOMMENDED**).
 - Delete the new branch once the PR is merged into [jacomyal/sigma.js](/jacomyal/sigma.js).
 - Close the related issue.
 
-### I want to patch a plugin available in jacomyal/sigma.js
+### I want to patch a plugin
 
-1. Create a new branch from `master`.
-- Create a PR to [jacomyal/sigma.js](/jacomyal/sigma.js).
-- Create a PR to [Linkurious/sigma.js](/Linkurious/sigma.js) to integrate the fix quickly.
-- Delete the new branch once the PR is merged into [jacomyal/sigma.js](/jacomyal/sigma.js).
-- Close the related issue.
-
-### I want to patch a plugin available in Linkurious/sigma.js only
-
-1. Edit the soure code in the plugin branch, e.g. [plugin/filter](https://github.com/Linkurious/sigma.js/tree/plugin/filter).
+1. Open an issue 
+- Create a branch from `develop` and reference the issue in the name, e.g. `fix/123-filter`. 
+- Edit the soure code.
 - Run `grunt test && grunt build`, make sure everything goes well.
-- Commit and push changes to the remote branch.
-- Merge the branch into the plugin branch.
-- The reviewer will merge the branch into the `linkurious-version` branch.
+- Commit, push changes to the remote branch and create a pull request to `develop`.
+- The reviewer will merge the branch into the `develop` branch.
 - Close the related issue.
 
-Notice that you should **never** fix `linkurious-version` directly.
+Notice that you should **never** fix `develop` directly.
