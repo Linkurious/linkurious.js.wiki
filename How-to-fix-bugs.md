@@ -19,4 +19,4 @@ Where to provide a fix depends on where the source code is located. Please follo
 - The reviewer will merge the branch into the `develop` branch.
 - Close the related issue.
 
-Notice that you should **never** fix `develop` directly.
+Notice that you should **never** fix the branch `develop` directly.
