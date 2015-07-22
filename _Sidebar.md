@@ -37,6 +37,7 @@
 ## Guidelines
 * [[Performance]]
 * [[Compatibility table]]
+* [[How to sync with Sigma]]
 * [[How to fix bugs]]
 * [[How to develop plugins]]
 * [[How to load with require.js]]
