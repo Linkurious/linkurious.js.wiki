@@ -1,5 +1,5 @@
 **FOR MAINTAINERS ONLY**
 
-1. Run `grunt release`
-- Override /dist with /build
-- Run `npm publish dist`
+1. Run `grunt build`
+2. Rename `build/` as `dist/`
+3. Run `npm publish`
