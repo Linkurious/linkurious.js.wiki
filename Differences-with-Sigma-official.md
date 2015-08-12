@@ -1,4 +1,4 @@
-Linkurious.js adds more than 20 plugins that an be combined to work together. We also provide critical bug fixes on the core of Sigma.
+Linkurious.js adds more than 25 plugins that an be combined to work together. We also provide critical bug fixes on the core of Sigma.
 
 Plugin | Author | License | Sigma | Linkurious
 -------|--------|---------|-------|--------------
