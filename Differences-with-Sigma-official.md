@@ -1,8 +1,9 @@
-Linkurious.js adds more than 20 plugins that an be combined to work together.
+Linkurious.js adds more than 20 plugins that an be combined to work together. We also provide critical bug fixes on the core of Sigma.
 
 Plugin | Author | License | Sigma | Linkurious
 -------|--------|---------|-------|--------------
 `exporters.gexf` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
+`exporters.json` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
 `exporters.spreadsheet` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `exporters.svg` | [Yomguithereal](https://github.com/Yomguithereal) | MIT | ✓ | ✓
 `exporters.xlsx` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
@@ -23,6 +24,7 @@ Plugin | Author | License | Sigma | Linkurious
 `plugins.edgeSiblings` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `plugins.filter` | [sheymann](https://github.com/sheymann) | GPLv3 | ✓ | modified
 `plugins.fullScreen` | [martindelataille](https://github.com/martindelataille) | MIT |  | ✓
+`plugins.generators` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
 `plugins.image` | [martindelataille](https://github.com/martindelataille) | MIT |  | ✓
 `plugins.keyboard` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
 `plugins.lasso` | [Flo-Schield-Bobby](https://github.com/Flo-Schield-Bobby) | MIT |  | ✓
