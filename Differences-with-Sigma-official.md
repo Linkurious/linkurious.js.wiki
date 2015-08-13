@@ -1,4 +1,4 @@
-Linkurious.js adds more than 25 plugins that an be combined to work together. We also provide critical bug fixes on the core of Sigma.
+Linkurious.js is a fork of Sigma.js that contain multiple critical issues fixed. It adds more than 25 plugins that an be combined to work together.
 
 Plugin | Author | License | Sigma | Linkurious
 -------|--------|---------|-------|--------------
