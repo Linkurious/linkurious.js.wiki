@@ -1,4 +1,7 @@
-**Linkurious.js provides a collection of HTML5 features based on the Sigma.js library.** The pages under the menu called *Sigma official* comes from the [original repository](https://github.com/jacomyal/sigma.js/wiki).
+
+Linkurious.js is developed in pure Javascript. It uses Sigma.js for its graph data structure and visualization engine, which provides both **Canvas**, **WebGL** and **SVG** renderers for nodes and edges. Sigma.js is highly flexible thanks to its modular architecture, and is extensible by plugins. The linkurious.js toolkit contains **more than 30 plugins**, combined to work together and tested for integration into modern Web applications.
+
+Content based on the [original repository wiki](https://github.com/jacomyal/sigma.js/wiki).
 
 ## Introduction
 
