@@ -71,12 +71,17 @@ src/
    - if autorescale: scale the graph to fit the canvas and be centered
    - else just copy the values to the camera prefix
 - re-index quadtree of the nodes and edges (if `skipIndexation` is false)
+- call `process()` for each webgl renderer to generate the nodes/edges
 - call each renderers (canvas, webgl, svg,.. + specific camera) *- example with canvas renderer*
-   1. `applyView`: apply camera tranform to nodes (to specific prefixes like 'cam2:x')
+   1. `resize`: if necessary, resize the canvas to the right size
+   - `applyView`: apply camera tranform to nodes (to specific prefixes like 'cam2:x')
    - clear scene
+   - get nodes on screen via the quadtree (for the edges, it's either via the nodes or via the quadtree for the edges depending on `edgesClippingWithNodes`)
    - draw edges (if `batchEdgesDrawing` is `true`, draw them by batches separated by a small timeout)
    - draw nodes
-   - dispatch `render` event: using by plugins like halo or glyphs
+   - dispatch `render` event: draw hovers and is used by plugins like halo or glyphs
+
+**About prefix**: Prefixes are used to have multiple coordinates per nodes. Camera coordinates are like `read_cam<N>:` and renderers coordinates are like `renderer<N>:`. Then it's `prefix+'size'` or `prefix+'x'` to access the values.
 
 ## What's going on during a `graph.read(g)` ?
 
