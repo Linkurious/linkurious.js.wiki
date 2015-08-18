@@ -77,3 +77,11 @@ src/
    - draw edges (if `batchEdgesDrawing` is `true`, draw them by batches separated by a small timeout)
    - draw nodes
    - dispatch `render` event: using by plugins like halo or glyphs
+
+## What's happening when you `s.graph.read(g)` ?
+
+1. Every node is added with `graph.addNode` and the edges with `graph.addEdge`
+- for `addNode`, it cleans the node property and add it to:
+    - the indexes: `inNeighborsIndex[id]`, `outNeighborsIndex[id]`, `allNeighborsIndex[id]`, `inNeighborsCount[id]`,` `outNeighborsCount[id]`,`allNeighborsCount[id]`,`nodesIndex[id]`
+    - the nodes array: `nodesArray`
+- and it's similar for `addEdge`
