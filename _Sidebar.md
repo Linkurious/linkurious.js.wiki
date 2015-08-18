@@ -4,7 +4,7 @@
 * [[Graph API]]
 * [[Renderers]]
 * [[Settings]]
-* [[How it works ?|Architecture Overview]]
+* [[How it works|Architecture Overview]]
 
 ## I/O
 * [[Nodes and edges]]
