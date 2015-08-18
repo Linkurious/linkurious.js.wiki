@@ -20,8 +20,8 @@ src/
 │   └── rescale               - adapt the graph coordinates to fit the bounds
 ├── misc/
 │   ├── animation             - animate coordinates
-│   ├── bindDOMEvents         - SVG events (click & hovers)
-│   ├── bindEvents            - canvas and webgl events (click & hovers)
+│   ├── bindDOMEvents         - SVG events (click, pan, hovers)
+│   ├── bindEvents            - canvas and webgl events (same events)
 │   └── drawHovers            - update the hover visuals
 ├── renderers/
 │   ├── renderers.def         - use webgl if available else use canvas
