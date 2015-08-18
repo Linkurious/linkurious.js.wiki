@@ -78,7 +78,7 @@ src/
    - draw nodes
    - dispatch `render` event: using by plugins like halo or glyphs
 
-## What's happening when you `graph.read(g)` ?
+## hat's going on during a `graph.read(g)` ?
 
 1. Every node is added with `graph.addNode` and the edges with `graph.addEdge`
 - for `addNode`, it cleans the node property and add it to:
