@@ -1,0 +1,63 @@
+# Architecture overview
+
+## Files
+
+```
+src/
+├── captors/                  - mouse and touch events
+│   ├── mouse
+│   └── touch
+├── classes/
+│   ├── camera                - handle coordinate system
+│   ├── configurable          - add a settings() object
+│   ├── dispatcher            - event system
+│   ├── graph                 - graph manipulation (add nodes, remove edge, find node,...)
+│   └── quad                  - quadtree indexation for nodes and edges
+├── conrad                    - job management system (only used when batching the edges drawing)
+├── middlewares/
+│   ├── copy                  - copy read prefix to write prefix
+│   └── rescale               - adapt the graph coordinates to fit the bounds
+├── misc/
+│   ├── animation             - animate coordinates
+│   ├── bindDOMEvents         - SVG events (click & hovers)
+│   ├── bindEvents            - canvas and webgl events (click & hovers)
+│   └── drawHovers            - update the hover visuals
+├── renderers/
+│   ├── renderers.def         - render using webgl if available else use canvas
+│   ├── renderers.canvas      - render a graph using canvas
+│   ├── canvas/               - here are all the specific renderers (nodes, node hovered, edges,...)
+|   |   |                     `def` being the default one
+│   │   ├── edgehovers.arrow
+│   │   ├── edgehovers.curvedArrow
+│   │   ├── edgehovers.curve
+│   │   ├── edgehovers.def
+│   │   ├── edges.arrow
+│   │   ├── edges.curvedArrow
+│   │   ├── edges.curve
+│   │   ├── edges.def
+│   │   ├── extremities.def
+│   │   ├── hovers.def
+│   │   ├── labels.def
+│   │   └── nodes.def
+│   ├── renderers.svg        - render using svg
+│   ├── svg/                 - svg specific renderers
+│   │   ├── svg.edges.curve
+│   │   ├── svg.edges.def
+│   │   ├── svg.hovers.def
+│   │   ├── svg.labels.def
+│   │   ├── svg.nodes.def
+│   │   └── svg.utils
+│   ├── renderers.webgl      - render using webgl
+│   └── webgl                - webgl specific renderers
+│       ├── webgl.edges.arrow
+│       ├── webgl.edges.def
+│       ├── webgl.edges.fast
+│       ├── webgl.nodes.def
+│       └── webgl.nodes.fast
+├── core                    - sigma lifecycle, renderers and camera management
+├── export                  - export module for require.js
+├── settings                - default settings
+└── utils
+    ├── polyfills           - polyfill requestAnimationFrame and bind
+    └── utils               - many small useful functions
+```
