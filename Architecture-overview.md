@@ -67,9 +67,9 @@ src/
 
 ## What's going on during a .refresh() ?
 
-1. call the middlewares
-   - copy: copy read prefix values to write prefix
-   - rescale: scale the graph to fit the canvas and be centered
+1. call the middlewares for each cameras
+   - if autorescale: scale the graph to fit the canvas and be centered
+   - else just copy the values to the camera prefix
 - re-index quadtree of the nodes and edges (if `skipIndexation` is false)
 - call each renderers (canvas, webgl, svg,.. + specific camera) *- example with canvas renderer*
    1. `applyView`: apply camera tranform to nodes (to specific prefixes like 'cam2:x')
