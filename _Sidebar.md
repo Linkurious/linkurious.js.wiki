@@ -1,9 +1,10 @@
-## Sigma official
+## Sigma
 * [[Home]]
 * [[Public API]]
 * [[Graph API]]
 * [[Renderers]]
 * [[Settings]]
+* [[How it works ?|Architecture Overview]]
 
 ## I/O
 * [[Nodes and edges]]
