@@ -68,11 +68,11 @@ src/
 ## What's going on during a .refresh() ?
 
 1. call the middlewares
-   - copy
-   - rescale
+   - copy: copy read prefix values to write prefix
+   - rescale: scale the graph to fit the canvas and be centered
 - re-index quadtree of the nodes and edges (if `skipIndexation` is false)
 - call each renderers (canvas, webgl, svg,.. + specific camera) *- example with canvas renderer*
-   1. apply camera view to nodes (to specific prefixes like 'cam2:x')
+   1. `applyView`: apply camera tranform to nodes (to specific prefixes like 'cam2:x')
    - clear scene
    - draw edges (if `batchEdgesDrawing` is `true`, draw them by batches separated by a small timeout)
    - draw nodes
