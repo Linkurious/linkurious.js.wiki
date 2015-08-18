@@ -64,3 +64,16 @@ src/
     ├── polyfills            - polyfill requestAnimationFrame and bind
     └── utils                - many small useful functions
 ```
+
+## What's going on during a .refresh() ?
+
+1. call the middlewares
+   - copy
+   - rescale
+- re-index quadtree of the nodes and edges (if `skipIndexation` is false)
+- call each renderers (canvas, webgl, svg,.. + specific camera) *- example with canvas renderer*
+   1. apply camera view to nodes (to specific prefixes like 'cam2:x')
+   - clear scene
+   - draw edges (if `batchEdgesDrawing` is `true`, draw them by batches separated by a small timeout)
+   - draw nodes
+   - dispatch `render` event: using by plugins like halo or glyphs
