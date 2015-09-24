@@ -1,6 +1,4 @@
-First, always create [new issues](/Linkurious/sigma.js/issues) when you report new bugs.
-
-Where to provide a fix depends on where the source code is located.
+First, always create [new issues](/Linkurious/sigma.js/issues) when you report new bugs. Where to provide a fix depends on where the source code is located.
 
 ### I want to patch `src/`
 
