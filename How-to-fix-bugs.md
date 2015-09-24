@@ -5,8 +5,8 @@ Where to provide a fix depends on where the source code is located. Please follo
 ### I want to patch `src/`
 
 1. Create a new branch from `master`.
-- Create a PR to [jacomyal/sigma.js/master](/jacomyal/sigma.js).
-- Create a PR to [Linkurious/sigma.js/develop](/Linkurious/sigma.js) to integrate the fix quickly (**NOT RECOMMENDED**).
+- Create a PR to [Linkurious/sigma.js/develop](/Linkurious/sigma.js).
+- Create a PR to [jacomyal/sigma.js/master](/jacomyal/sigma.js) (recommended).
 - Delete the new branch once the PR is merged into [jacomyal/sigma.js](/jacomyal/sigma.js).
 - Close the related issue.
 
