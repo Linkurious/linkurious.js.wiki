@@ -12,6 +12,7 @@ Node objects must contain the following keys:
 They optionally contain the following keys:
 
 - `type` (*string*): the shape of the node, e.g. `circle`. See [[Styling]].
+- `color` (*(r,g,b)* or *(r,g,b,a)*): the color of the node.
 - `label` (*string*): the text displayed along the node.
 - `fixed` (*boolean*): if true, the [[Layouts]] may not change the node coordinates.
 - `hidden` (*boolean*): the visibility state of the node. The adjacent edges of hidden nodes are hidden automatically.
@@ -29,6 +30,7 @@ They optionally contain the following keys:
 
 - `size` (*float*): the thickness of the edge in the space.
 - `type` (*string*): the shape of the edge, e.g. `line`. See [[Styling]].
+- `color` (*(r,g,b)* or *(r,g,b,a)*): the color of the edge.
 - `label` (*string*): the text displayed along the edge.
 - `hidden` (*boolean*): the visibility state of the edge.
 - `active` (*boolean*): the active state of the edge. See [`sigma.plugins.activeState`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.activeState).
