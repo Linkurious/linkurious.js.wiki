@@ -1,4 +1,4 @@
-First, always create [new issues](/Linkurious/sigma.js/issues) when you report new bugs. Where to provide a fix depends on where the source code is located.
+First, always create [new issues](/Linkurious/sigma.js/issues) when you report new bugs. Where to provide a fix depends on where the source code is located. Notice that we apply the [Git Flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) way of managing branches.
 
 ### I want to patch `src/`
 
