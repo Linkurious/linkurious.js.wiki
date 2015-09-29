@@ -7,10 +7,10 @@ The camera object contains the following properties:
 A default camera is provided by Sigma. You may set multiple cameras and bind them to renderers. See the [[Public API]] to learn more.
 
 Two core methods provide basic features to manipulate a specified camera:
-* [sigma.classes.camera.goTo](https://github.com/Linkurious/linkurious.js/blob/linkurious-version/src/classes/sigma.classes.camera.js#L50): update the camera in a single frame.
-* [sigma.misc.animation.camera](https://github.com/Linkurious/linkurious.js/blob/linkurious-version/src/misc/sigma.misc.animation.js#L47): update the camera in multiple frames (i.e. animation).
+* [sigma.classes.camera.goTo](https://github.com/Linkurious/linkurious.js/blob/develop/src/classes/sigma.classes.camera.js#L50): update the camera in a single frame.
+* [sigma.misc.animation.camera](https://github.com/Linkurious/linkurious.js/blob/develop/src/misc/sigma.misc.animation.js#L47): update the camera in multiple frames (i.e. animation).
 
-The [sigma.plugins.locate](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.locate) plugin provides higher level methods such as focusing on a set of nodes.
+The [sigma.plugins.locate](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.plugins.locate) plugin provides higher level methods such as focusing on a set of nodes.
 
 ### Move to the specified coordinates
 
