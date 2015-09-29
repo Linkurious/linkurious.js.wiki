@@ -16,7 +16,7 @@ They optionally contain the following keys:
 - `label` (*string*): the text displayed along the node.
 - `fixed` (*boolean*): if true, the [[Layouts]] may not change the node coordinates.
 - `hidden` (*boolean*): the visibility state of the node. The adjacent edges of hidden nodes are hidden automatically.
-- `active` (*boolean*): the active state of the node. See [`sigma.plugins.activeState`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.activeState).
+- `active` (*boolean*): the active state of the node. See [`sigma.plugins.activeState`](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.plugins.activeState).
 
 ## Edges
 
@@ -33,4 +33,4 @@ They optionally contain the following keys:
 - `color` (*(r,g,b)* or *(r,g,b,a)*): the color of the edge.
 - `label` (*string*): the text displayed along the edge.
 - `hidden` (*boolean*): the visibility state of the edge.
-- `active` (*boolean*): the active state of the edge. See [`sigma.plugins.activeState`](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.activeState).
+- `active` (*boolean*): the active state of the edge. See [`sigma.plugins.activeState`](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.plugins.activeState).
