@@ -1,6 +1,6 @@
 Locate nodes and edges in the visualization by animating the camera to move above the specified elements.
 
-[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/linkurious-version/plugins/sigma.plugins.locate)
+[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.plugins.locate)
 
 #### How to adjust the camera for the nodes to fit the canvas?
 
