@@ -1,8 +1,7 @@
 Current work:
 
-* [x] [examples gallery](https://rawgit.com/Linkurious/linkurious.js/develop/examples/index.html) 
-   * [x] add link to edit
-* [x] [plugins gallery](https://rawgit.com/Linkurious/linkurious.js/develop/plugins/list.html)
+* [examples gallery](https://rawgit.com/Linkurious/linkurious.js/develop/examples/index.html)
+* [plugins gallery](https://rawgit.com/Linkurious/linkurious.js/develop/plugins/list.html)
 
 **WIP**
 
