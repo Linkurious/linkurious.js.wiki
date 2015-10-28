@@ -32,7 +32,7 @@ Set the `size` key of nodes to define a base value. The final node size is propo
 
 Node borders are defined on each node using the following keys: `border_size`, `border_color`. They can be defined for all nodes with the node border [settings](https://github.com/Linkurious/linkurious.js/blob/develop/plugins/sigma.renderers.linkurious/settings.js).
 
-You may use an external border using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/linkurious.js/wiki/media/node-external-stroke.png)
+You may use an outer border using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/linkurious.js/wiki/media/node-external-stroke.png)
 
 #### Levels
 
