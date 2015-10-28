@@ -1,9 +1,7 @@
-Current work:
+**Work in progress**
 
 * [examples gallery](https://rawgit.com/Linkurious/linkurious.js/develop/examples/index.html)
 * [plugins gallery](https://rawgit.com/Linkurious/linkurious.js/develop/plugins/list.html)
-
-**WIP**
 
 ![image](https://cloud.githubusercontent.com/assets/1469823/9306352/0fae0064-44f8-11e5-87d2-5d853fefad08.png)
 
