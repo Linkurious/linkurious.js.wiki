@@ -51,3 +51,4 @@
 * [[Multi-instance support]]
 * [[Dev tips]]
 * [[How to craft colors]]
+* [[How to generate examples and plugins gallery]]
