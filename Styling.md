@@ -28,9 +28,11 @@ When hovering nodes, a white text background appears by default. You may set ano
 
 Set the `size` key of nodes to define a base value. The final node size is proportional to the max and min of the `size` values. If the Sigma setting `autoRescale` is `true` or is an array containing `'nodeSize'`, the node size is then linearly interpolated on screen on the range `[minNodeSize, maxNodeSize]` defined in Sigma settings. Finally, a power ratio relative to the zooming level is applied, as defined by the Sigma setting `nodesPowRatio` (no effect if `nodesPowRatio = 1`).
 
-#### Stroke
+#### Border (stroke)
 
-Node stroke is displayed on hover only. You may use an external stroke using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/linkurious.js/wiki/media/node-external-stroke.png)
+Node borders are defined on each node using the following keys: `border_size`, `border_color`. They can be defined for all nodes with the node border [settings](https://github.com/Linkurious/linkurious.js/blob/develop/plugins/sigma.renderers.linkurious/settings.js).
+
+You may use an external border using the [`sigma.renderers.linkurious`](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.renderers.linkurious) plugin, for instance: ![External stroke](https://github.com/Linkurious/linkurious.js/wiki/media/node-external-stroke.png)
 
 #### Levels
 
