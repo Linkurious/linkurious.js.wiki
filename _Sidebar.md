@@ -24,6 +24,7 @@
 * [[Styling]]
 * [[Tooltips]]
 * [[User interaction]]
+* [[Legends]]
 
 ## Statistics
 * [[Community Detection]]
