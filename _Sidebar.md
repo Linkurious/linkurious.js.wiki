@@ -20,11 +20,11 @@
 * [[Glyphs]]
 * [[Halo]]
 * [[Layouts]]
+* [[Legends]]
 * [[Locate]]
 * [[Styling]]
 * [[Tooltips]]
 * [[User interaction]]
-* [[Legends]]
 
 ## Statistics
 * [[Community Detection]]
