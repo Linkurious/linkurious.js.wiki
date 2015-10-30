@@ -5,7 +5,7 @@ sigma.exporters.spreadsheet | ✓
 sigma.exporters.svg | ✓
 sigma.exporters.xlsx | ✓
 sigma.helpers.graph | ✓
-sigma.layout.forceAtlas2 | ✓
+sigma.layouts.forceAtlas2 | ✓
 sigma.parsers.gexf | ✓
 sigma.parsers.json | ✓
 sigma.plugins.activeState | ✓
@@ -19,6 +19,7 @@ sigma.plugins.fullScreen | ✓
 sigma.plugins.image | ✓
 sigma.plugins.keyboard | ✓
 sigma.plugins.lasso | ✓
+sigma.plugins.legend| ✓
 sigma.plugins.locate | ✓
 sigma.plugins.neighborhoods | ✓
 sigma.plugins.poweredBy | ✓
