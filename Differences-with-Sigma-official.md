@@ -8,10 +8,10 @@ Plugin | Author | License | Sigma | Linkurious
 `exporters.svg` | [Yomguithereal](https://github.com/Yomguithereal) | MIT | ✓ | ✓
 `exporters.xlsx` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `helpers.graph` | [sheymann](https://github.com/sheymann)  | GPLv3 |  | ✓
-`layout.dagre` | * | MIT |  | ✓
-`layout.forceAtlas2` | [jacomyma](https://github.com/jacomyma) | MIT | ✓ | ✓
-`layout.forceLink` | * | MIT |  | ✓
-`layout.fruchtermanReingold` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
+`layouts.dagre` | * | MIT |  | ✓
+`layouts.forceAtlas2` | [jacomyma](https://github.com/jacomyma) | MIT | ✓ | ✓
+`layouts.forceLink` | * | MIT |  | ✓
+`layouts.fruchtermanReingold` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
 `parsers.cypher` | [sim51](https://github.com/sim51) | GPLv3 | ✓ | ✓
 `parsers.gexf` | [jacomyal](https://github.com/jacomyal) | MIT | ✓ | ✓
 `parsers.json` | [jacomyal](https://github.com/jacomyal) | MIT | ✓ | ✓
@@ -28,6 +28,7 @@ Plugin | Author | License | Sigma | Linkurious
 `plugins.image` | [martindelataille](https://github.com/martindelataille) | MIT |  | ✓
 `plugins.keyboard` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
 `plugins.lasso` | [Flo-Schield-Bobby](https://github.com/Flo-Schield-Bobby) | MIT |  | ✓
+`plugins.legend` | [Ytawo](https://github.com/Ytawo) | GPLv3 |  | ✓
 `plugins.locate` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `plugins.neighborhoods` | [jacomyal](https://github.com/jacomyal) | MIT | ✓ | ✓
 `plugins.poweredBy` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
