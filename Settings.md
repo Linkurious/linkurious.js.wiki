@@ -369,10 +369,6 @@ The following settings determine the size of the smallest and the biggest node /
 
 ### Global settings
 
- * **autoResize**
-   * Determines whether the instance has to refresh itself automatically when a "resize" event is dispatched from the window object.
-   * type: *boolean*
-   * default value: `true`
  * **autoRescale**
    * Determines whether the "rescale" middleware has to be called automatically for each camera on refresh.
    * type: *boolean*
