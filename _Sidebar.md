@@ -1,4 +1,4 @@
-## Sigma
+## Core
 * [[Home]]
 * [[Public API]]
 * [[Graph API]]
@@ -51,5 +51,6 @@
 * [[Events list]]
 * [[Multi-instance support]]
 * [[Dev tips]]
+* [[How to publish on npm]]
 * [[How to craft colors]]
 * [[How to generate examples and plugins gallery]]
