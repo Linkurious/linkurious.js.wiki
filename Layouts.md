@@ -6,7 +6,7 @@ You may request more layout algorithms by [opening an issue](https://github.com/
 
 The force-based layout called **ForceLink** is available as a web worker for very fast computation. It is derived from the **ForceAtlas2** layout. ForceLink has the options to run on background and to stop automatically when an optimal nodes position is reached.
 
-[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.layout.forceLink)
+[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.layouts.forceLink)
 
 #### Toy example
 
@@ -26,7 +26,7 @@ See the [example code](https://github.com/Linkurious/linkurious.js/blob/develop/
 
 This layout is a classic, since 1991! It is efficient for small graphs of less than 500 nodes.
 
-[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.layout.fruchtermanReingold)
+[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.layouts.fruchtermanReingold)
 
 ## Dagre (hierarchical graphs)
 
