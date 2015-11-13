@@ -32,6 +32,6 @@ This layout is a classic, since 1991! It is efficient for small graphs of less t
 
 The [dagre layout](https://github.com/cpettitt/dagre) organises the graph using a DAG (directed acyclic graph) system, written by [Chris Pettitt](https://www.linkedin.com/in/chrismpettitt). It is especially suitable for DAGs and trees. For more information, please refer to its [Dagre's documentation](https://github.com/cpettitt/dagre/wiki).
 
-[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.layout.dagre)
+[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.layouts.dagre)
 
 ![forceatlas1](https://github.com/Linkurious/linkurious.js/wiki/media/dagre.png)
