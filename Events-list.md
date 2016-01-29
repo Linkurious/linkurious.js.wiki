@@ -15,3 +15,4 @@
 * upNode
 * upNodes
 * render
+* coordinatesUpdated
