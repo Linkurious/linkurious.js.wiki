@@ -330,6 +330,10 @@ The following settings determine the size of the smallest and the biggest node /
    * The maximum zooming level.
    * type: *number*
    * default value: `2`
+ * **zoomOnLocation**
+   * Defines whether the zoom focuses on the mouse location.
+   * type: *boolean*
+   * default value: `true`
  * **mouseZoomDuration**
    * The duration of animations following a mouse scrolling.
    * type: *number*
