@@ -7,10 +7,10 @@ Node objects must contain the following keys:
 - `id` (*string* or *integer*): the node identifier.
 - `x` (*float*): the X coordinate of the node in the space.
 - `y` (*float*): the Y coordinate of the node in the space.
-- `size` (*float*): the size of the node in the space.
 
 They optionally contain the following keys:
 
+- `size` (*float*): the size of the node in the space.
 - `type` (*string*): the shape of the node, e.g. `circle`. See [[Styling]].
 - `color` (*(r,g,b)* or *(r,g,b,a)*): the color of the node.
 - `label` (*string*): the text displayed along the node.
