@@ -35,3 +35,9 @@ The [dagre layout](https://github.com/cpettitt/dagre) organises the graph using 
 [Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.layouts.dagre)
 
 ![forceatlas1](https://github.com/Linkurious/linkurious.js/wiki/media/dagre.png)
+
+## Noverlap
+
+The noverlap layout distributes nodes in the 2d space, ensuring that they do not overlap and providing a margin where specified.
+
+[Learn the API here.](https://github.com/Linkurious/linkurious.js/tree/develop/plugins/sigma.layouts.noverlap)
