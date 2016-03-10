@@ -25,6 +25,7 @@
 * [[Styling]]
 * [[Tooltips]]
 * [[User interaction]]
+* [[Geographical maps]]
 
 ## Statistics
 * [[Community Detection]]
