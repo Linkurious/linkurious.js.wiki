@@ -3,6 +3,8 @@ Linkurious.js is a fork of Sigma.js that contain multiple critical issues fixed.
 Plugin | Author | License | Sigma | Linkurious
 -------|--------|---------|-------|--------------
 `exporters.gexf` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
+`exporters.graphml` | [Ytawo](https://github.com/Ytawo) | MIT |  | ✓
+`exporters.image` | [martindelataille](https://github.com/martindelataille) | MIT |  | ✓
 `exporters.json` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
 `exporters.spreadsheet` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `exporters.svg` | [Yomguithereal](https://github.com/Yomguithereal) | MIT | ✓ | ✓
@@ -21,12 +23,11 @@ Plugin | Author | License | Sigma | Linkurious
 `plugins.animate` | [jacomyal](https://github.com/jacomyal) | MIT | ✓ | ✓
 `plugins.colorbrewer` | ColorBrewer | Apache 2 |  | ✓
 `plugins.design` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
-`plugins.dragNodes` | * | MIT | ✓ | ✓
+`plugins.dragNodes` | * | MIT | ✓ | modified
 `plugins.edgeSiblings` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
 `plugins.filter` | [sheymann](https://github.com/sheymann) | GPLv3 | ✓ | modified
 `plugins.fullScreen` | [martindelataille](https://github.com/martindelataille) | MIT |  | ✓
 `plugins.generators` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
-`plugins.image` | [martindelataille](https://github.com/martindelataille) | MIT |  | ✓
 `plugins.keyboard` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
 `plugins.lasso` | [Flo-Schield-Bobby](https://github.com/Flo-Schield-Bobby) | MIT |  | ✓
 `plugins.leaflet` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
@@ -42,6 +43,5 @@ Plugin | Author | License | Sigma | Linkurious
 `renderers.glyphs` | [Flo-Schield-Bobby](https://github.com/Flo-Schield-Bobby) | MIT |  | ✓
 `renderers.halo` | [sheymann](https://github.com/sheymann) | MIT |  | ✓
 `renderers.linkurious` | [sheymann](https://github.com/sheymann) | GPLv3 |  | ✓
-`renderers.parallelEdges` | [3ch01c](https://github.com/3ch01c) | MIT | ✓ | ✓
 `statistics.HITS` | [mef](https://github.com/mef) | MIT | ✓ | ✓
 `statistics.louvain` | * | MIT |  | ✓
