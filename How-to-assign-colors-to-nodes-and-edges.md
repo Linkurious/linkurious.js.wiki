@@ -7,7 +7,7 @@ var n = sigmaInstance.graph.nodes('n1');
 // n = { id:'n1', color:'#ccc' }
 ```
 
-You can assign a new size by setting its value:
+You can assign a new color by setting its value:
 
 ```js
 n.color = '#000';
