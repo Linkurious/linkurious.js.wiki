@@ -22,7 +22,7 @@ Use [I Want Hue](http://tools.medialab.sciences-po.fr/iwanthue/).
 
 ## References
 
-- http://earthobservatory.nasa.gov/blogs/elegantfigures/2013/08/05/subtleties-of-color-part-1-of-6/ (talk: https://www.youtube.com/watch?v=DjJr8D4Bxjw)
+- http://earthobservatory.nasa.gov/blogs/elegantfigures/2013/08/05/subtleties-of-color-part-1-of-6/ (talk by Robert Simmon: https://www.youtube.com/watch?v=DjJr8D4Bxjw)
 - https://vis4.net/blog/posts/mastering-multi-hued-color-scales/
 - https://research.tableau.com/paper/color-perception-size-matters
 - https://research.tableau.com/paper/color-naming-models-color-selection-image-editing-and-palette-design
