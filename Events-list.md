@@ -1,4 +1,4 @@
-[sigma.core.js](https://github.com/Linkurious/linkurious.js/blob/v1.5.1/src/sigma.core.js#L175) provides this list.
+[sigma.core.js](https://github.com/Linkurious/linkurious.js/blob/v1.5.1/src/sigma.core.js#L387) provides this list.
 
 
 * click
