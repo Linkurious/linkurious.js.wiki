@@ -20,6 +20,10 @@ Same as above with a third control color in the middle.
 
 Use [I Want Hue](http://tools.medialab.sciences-po.fr/iwanthue/).
 
+or existing palettes:
+- http://colorbrewer2.org/#type=sequential&scheme=BuGn&n=3
+- https://carto.com/carto-colors/
+
 ## References
 
 - http://earthobservatory.nasa.gov/blogs/elegantfigures/2013/08/05/subtleties-of-color-part-1-of-6/ (talk by Robert Simmon: https://www.youtube.com/watch?v=DjJr8D4Bxjw)
